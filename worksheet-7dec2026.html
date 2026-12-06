@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriQuest Worksheet 2: Daily Routines &amp; Work Duties | 714231-167</title>
+  <meta name="description" content="ใบงานเดี่ยวออนไลน์แบบเกม สัปดาห์ที่ 2 การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 รายวิชา 714231-167 English for Agribusiness Communication and Negotiation ส่งงานครบทั้ง 4 ตอนผ่าน Google Apps Script เข้าสู่ Google Sheets" />
+
+  <!-- Google Fonts: Sarabun (Thai) + Plus Jakarta Sans (English & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & AgriQuest Academy Color Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agri: {
+              forest: '#1b4332',
+              sage: '#40916c',
+              sageLight: '#e8f5ee',
+              terracotta: '#c85a32',
+              terraLight: '#fdf0ea',
+              cream: '#faf8f3',
+              charcoal: '#1f2933',
+              gold: '#e6a817',
+              goldLight: '#fef8e6',
+              border: '#e2ded3'
+            }
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+
+    .speaking-active {
+      outline: 3px solid #e6a817 !important;
+      background-color: #fef8e6 !important;
+      transition: all 0.2s ease;
+    }
+
+    .blank-chip-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 132px;
+      padding: 3px 11px;
+      margin: 2px 3px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      vertical-align: middle;
+    }
+
+    .vocab-detected {
+      background-color: #d8f3dc;
+      color: #1b4332;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: #1b4332;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print / Save PDF Evidence Styling */
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      body { background: #ffffff !important; color: #1f2933 !important; padding-bottom: 0 !important; }
+      .no-print { display: none !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-agri-cream text-agri-charcoal font-sans antialiased leading-relaxed selection:bg-agri-gold selection:text-agri-forest pb-16">
+
+  <!-- ==================== CONFETTI CELEBRATION CANVAS ==================== -->
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-[80] hidden no-print"></canvas>
+
+  <!-- ==================== FLOATING TOAST MESSAGE BOX ==================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[75] max-w-md w-[92vw] px-4 py-3 rounded-2xl bg-agri-forest text-white text-sm font-semibold shadow-2xl border border-agri-gold/70 flex items-center justify-between gap-3 no-print">
+    <span id="toast-text" class="truncate">AgriQuest Academy</span>
+    <button type="button" onclick="stopSpeechAndHideToast()" class="px-3 py-1 rounded-xl bg-agri-terracotta hover:bg-orange-700 text-white text-xs font-bold shrink-0 transition-colors">
+      ปิด / หยุดเสียง
+    </button>
+  </div>
+
+  <!-- ==================== STICKY TOP GAME HUD BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-agri-forest/95 backdrop-blur-md text-white border-b-2 border-agri-gold shadow-xl no-print">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Back to Lesson + Rank Badge -->
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-bold text-amber-200 transition-colors shrink-0">
+            <span>←</span>
+            <span>กลับบทเรียน</span>
+          </a>
+          <div class="hidden sm:block h-5 w-px bg-white/20"></div>
+          <div id="hud-rank-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-agri-gold/20 border border-agri-gold/60 text-xs sm:text-sm font-bold text-amber-200 truncate">
+            🌱 Seedling Trainee
+          </div>
+        </div>
+
+        <!-- 4 Mission Status Pills (Desktop) -->
+        <nav aria-label="สถานะภารกิจใบงาน" class="hidden md:flex items-center gap-1.5 font-en text-xs font-bold">
+          <a href="#part-1" id="pill-p1" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 border border-white/15 hover:bg-white/20 transition-all">P1</a>
+          <a href="#part-2" id="pill-p2" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 border border-white/15 hover:bg-white/20 transition-all">P2</a>
+          <a href="#part-3" id="pill-p3" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 border border-white/15 hover:bg-white/20 transition-all">P3</a>
+          <a href="#part-4" id="pill-p4" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 border border-white/15 hover:bg-white/20 transition-all">P4</a>
+        </nav>
+
+        <!-- US/UK Accent, SFX, Auto-Save -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="เลือกสำเนียงเสียงภาษาอังกฤษ">
+            <button type="button" id="btn-acc-us" onclick="setAccent('en-US')" class="px-2 py-1 rounded-lg text-[11px] font-en font-bold bg-agri-gold text-agri-forest transition-colors">US</button>
+            <button type="button" id="btn-acc-uk" onclick="setAccent('en-GB')" class="px-2 py-1 rounded-lg text-[11px] font-en font-semibold text-emerald-100 hover:text-white transition-colors">UK</button>
+          </div>
+          <button type="button" id="btn-sfx" onclick="toggleSfx()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-200 transition-colors" title="เปิด/ปิดเสียงเอฟเฟกต์เกม">
+            <span id="sfx-icon">🔔</span>
+          </button>
+          <span id="autosave-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-agri-sage/30 border border-emerald-300/40 text-[11px] sm:text-xs font-semibold text-emerald-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="autosave-text">บันทึกร่างอัตโนมัติ</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: XP Progress Bar + Mobile Mission Pills -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 flex items-center gap-2.5">
+          <span id="hud-xp-text" class="font-en font-extrabold text-xs sm:text-sm text-agri-gold whitespace-nowrap">0 / 500 XP</span>
+          <div class="flex-1 h-2.5 bg-black/30 rounded-full overflow-hidden border border-white/15">
+            <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-agri-sage via-agri-gold to-agri-terracotta rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="flex md:hidden items-center gap-1 font-en text-[11px] font-bold">
+          <a href="#part-1" id="mpill-p1" class="px-2 py-0.5 rounded bg-white/10 text-emerald-100">P1</a>
+          <a href="#part-2" id="mpill-p2" class="px-2 py-0.5 rounded bg-white/10 text-emerald-100">P2</a>
+          <a href="#part-3" id="mpill-p3" class="px-2 py-0.5 rounded bg-white/10 text-emerald-100">P3</a>
+          <a href="#part-4" id="mpill-p4" class="px-2 py-0.5 rounded bg-white/10 text-emerald-100">P4</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-agri-forest via-[#245943] to-[#133124] text-white border-b-4 border-agri-gold">
+    <div class="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-agri-gold/15 blur-3xl no-print"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-agri-terracotta/20 blur-3xl no-print"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-agri-gold/25 text-amber-200 border border-agri-gold/50">
+              🌾 AgriQuest Academy · ใบงานเดี่ยวออนไลน์ (Google Sheets)
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/20">
+              Week 2 · การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569
+            </span>
+            <span class="px-3 py-1 rounded-full bg-agri-terracotta text-white">
+              Total Raw Score: 20 Points
+            </span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-xs sm:text-sm font-en font-semibold text-emerald-200">
+              714231-167 English for Agribusiness Communication and Negotiation (Semester 2/2026)
+            </div>
+            <h1 class="font-en text-2xl sm:text-4xl font-extrabold leading-tight">
+              Worksheet 2: <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-agri-gold to-orange-300">Daily Routines and Work Duties in Agribusiness</span>
+            </h1>
+            <p class="text-sm sm:text-base text-emerald-100">
+              Agribusiness and Food Entrepreneurship (Year 2) · Silpakorn University (Phetchaburi IT Campus)
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-black/25 border border-white/15 p-3.5 text-xs sm:text-sm space-y-1.5">
+            <div>
+              <strong class="text-amber-200">ผู้สอน (Instructors):</strong>
+              อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ (Mrs. Kataya Mahachanawong Suvarnaphaet) &amp; Mr. Brian Anderson
+            </div>
+            <div class="text-emerald-100">
+              <strong class="text-amber-200">วิธีส่งงานแบบครบวงจร:</strong>
+              ทำครบทั้ง <strong>Part 1–4 พร้อมวางลิงก์ไฟล์เสียง</strong> แล้วกดปุ่มส่งด้านล่างเพียงครั้งเดียว ข้อมูลทั้งหมดจะส่งเข้า <strong>Google Sheets</strong> โดยอัตโนมัติ (ไม่ต้องแยกส่งใน MS Forms หรือ MS Teams)
+            </div>
+            <div class="text-amber-200 font-bold">
+              ⏰ กำหนดส่ง: ภายในวันอาทิตย์ที่ 13 ธันวาคม 2569 เวลา 23:59 น. (Dec 13, 2026, 23:59)
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline SVG Agribusiness Illustration -->
+        <figure class="lg:col-span-4 hidden sm:block">
+          <div class="rounded-3xl bg-white/10 backdrop-blur-sm border border-white/20 p-3.5 shadow-xl">
+            <svg viewBox="0 0 320 205" class="w-full h-auto" role="img" aria-label="ภาพประกอบฟาร์มเกษตร โรงงานแปรรูปอาหาร และระบบส่งงานออนไลน์">
+              <rect x="4" y="4" width="312" height="197" rx="18" fill="#faf8f3" />
+              <circle cx="268" cy="40" r="20" fill="#e6a817" />
+              <circle cx="268" cy="40" r="28" fill="#e6a817" opacity="0.24" />
+              <path d="M4 150 Q85 110 175 140 T316 128 L316 201 L4 201 Z" fill="#40916c" />
+              <path d="M4 168 Q110 135 225 162 T316 152 L316 201 L4 201 Z" fill="#1b4332" />
+              <!-- Food Processing Barn -->
+              <g transform="translate(22, 82)">
+                <rect x="8" y="24" width="78" height="48" rx="4" fill="#ffffff" stroke="#1b4332" stroke-width="2.5" />
+                <polygon points="0,26 47,2 94,26" fill="#c85a32" stroke="#1b4332" stroke-width="2" />
+                <rect x="35" y="44" width="24" height="28" rx="3" fill="#1b4332" />
+                <rect x="16" y="34" width="12" height="12" rx="2" fill="#e6a817" />
+                <rect x="66" y="34" width="12" height="12" rx="2" fill="#e6a817" />
+                <text x="47" y="21" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#ffffff">AGRIQUEST</text>
+              </g>
+              <!-- Unified Worksheet Card -->
+              <g transform="translate(152, 46)">
+                <rect x="0" y="10" width="98" height="118" rx="10" fill="#ffffff" stroke="#1b4332" stroke-width="2.5" />
+                <rect x="29" y="2" width="40" height="14" rx="5" fill="#c85a32" />
+                <text x="49" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#1b4332">WEEK 2 · P1–P4</text>
+                <circle cx="16" cy="52" r="5" fill="#40916c" /><rect x="26" y="49" width="56" height="6" rx="3" fill="#cbd5e1" />
+                <circle cx="16" cy="70" r="5" fill="#40916c" /><rect x="26" y="67" width="48" height="6" rx="3" fill="#cbd5e1" />
+                <circle cx="16" cy="88" r="5" fill="#e6a817" /><rect x="26" y="85" width="54" height="6" rx="3" fill="#cbd5e1" />
+                <circle cx="16" cy="106" r="5" fill="#c85a32" /><rect x="26" y="103" width="44" height="6" rx="3" fill="#cbd5e1" />
+              </g>
+              <!-- Audio Mic Badge -->
+              <g transform="translate(260, 118)">
+                <circle cx="22" cy="22" r="20" fill="#1b4332" stroke="#e6a817" stroke-width="2.5" />
+                <rect x="17" y="10" width="10" height="15" rx="5" fill="#e6a817" />
+                <path d="M13 21 A9 9 0 0 0 31 21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                <line x1="22" y1="30" x2="22" y2="35" stroke="#ffffff" stroke-width="2" />
+              </g>
+            </svg>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-7">
+
+    <!-- ==================== COLLAPSIBLE QUICK LANGUAGE REFERENCE ==================== -->
+    <section class="bg-white rounded-3xl border-2 border-agri-gold/60 shadow-sm overflow-hidden no-print">
+      <button type="button" id="btn-cheatsheet" onclick="toggleCheatSheet()" aria-expanded="false" class="w-full px-5 sm:px-7 py-4 bg-gradient-to-r from-agri-goldLight via-white to-agri-sageLight flex items-center justify-between gap-3 text-left transition-colors hover:brightness-98">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-extrabold text-lg flex items-center justify-center shadow-sm shrink-0">📖</span>
+          <div>
+            <div class="text-xs font-en font-bold text-agri-terracotta uppercase tracking-wider">Quick Language Reference (Pocket Cheat Sheet)</div>
+            <h2 class="font-bold text-base sm:text-lg text-agri-forest">เปิด/ปิด สรุปไวยากรณ์ สัทศาสตร์ และโค้ชออกเสียงประจำสัปดาห์ที่ 2</h2>
+          </div>
+        </div>
+        <span id="cheatsheet-chev" class="px-3 py-1 rounded-xl bg-agri-forest text-amber-200 font-bold text-xs shrink-0">เปิดดู ▾</span>
+      </button>
+
+      <div id="cheatsheet-panel" class="hidden border-t border-agri-border p-5 sm:p-7 space-y-5 bg-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <!-- Present Simple & Frequency -->
+          <div class="rounded-2xl bg-agri-sageLight/70 border border-agri-sage/30 p-4 space-y-2">
+            <div class="font-bold text-agri-forest">1. Present Simple &amp; Frequency Adverbs</div>
+            <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm list-disc pl-5">
+              <li><strong class="font-en">I / You / We / They + V.1</strong> · <strong class="font-en text-agri-terracotta">He / She / It + V.1 (-s / -es / -ies)</strong></li>
+              <li><strong class="font-en">Adverbs of Frequency</strong> (<span class="font-en">always, usually, often, sometimes, rarely, never</span>): วาง<strong>หน้ากริยาแท้</strong> (<span class="font-en font-semibold">usually inspect</span>) และวาง<strong>หลัง verb to be</strong> (<span class="font-en font-semibold">is always clean</span>)</li>
+            </ul>
+          </div>
+
+          <!-- Work Duty Structures -->
+          <div class="rounded-2xl bg-agri-terraLight/80 border border-agri-terracotta/25 p-4 space-y-2">
+            <div class="font-bold text-agri-terracotta">2. Expressing Work Duties (โครงสร้างบอกหน้าที่)</div>
+            <ul class="space-y-1.5 text-slate-700 text-xs sm:text-sm list-disc pl-5">
+              <li><strong class="font-en text-agri-forest">be responsible for + Noun / V-ing</strong></li>
+              <li><strong class="font-en text-agri-forest">be in charge of + Noun / V-ing</strong></li>
+              <li><strong class="font-en text-agri-terracotta">My main duty is to + V.1</strong> <span class="text-xs text-slate-500">(กริยารูปเดิมไม่เติม -s/-ing)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Clickable Pronunciation Coach -->
+        <div class="rounded-2xl border border-agri-border bg-agri-cream p-4 sm:p-5 space-y-4">
+          <div class="font-bold text-agri-forest text-sm sm:text-base">
+            🔊 Clickable Pronunciation Coach (แตะที่คำเพื่อฟังเสียงตามสำเนียง US / UK ที่เลือกบนแถบด้านบน)
+          </div>
+
+          <!-- -s / -es endings -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-600 uppercase tracking-wide">-s / -es Verb Endings</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="rounded-xl bg-white border border-agri-border p-3 space-y-2">
+                <span class="px-2 py-0.5 rounded-lg bg-sky-700 text-white font-en font-bold text-xs">/s/ ไม่ก้อง</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="speakText('packs', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">packs 🔊</button>
+                  <button type="button" onclick="speakText('checks', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">checks 🔊</button>
+                  <button type="button" onclick="speakText('inspects', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">inspects 🔊</button>
+                </div>
+              </div>
+              <div class="rounded-xl bg-white border border-agri-border p-3 space-y-2">
+                <span class="px-2 py-0.5 rounded-lg bg-agri-sage text-white font-en font-bold text-xs">/z/ เสียงก้อง</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="speakText('grows', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">grows 🔊</button>
+                  <button type="button" onclick="speakText('monitors', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">monitors 🔊</button>
+                  <button type="button" onclick="speakText('delivers', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">delivers 🔊</button>
+                </div>
+              </div>
+              <div class="rounded-xl bg-white border border-agri-border p-3 space-y-2">
+                <span class="px-2 py-0.5 rounded-lg bg-agri-terracotta text-white font-en font-bold text-xs">/ɪz/ เพิ่มพยางค์</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="speakText('processes', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">processes 🔊</button>
+                  <button type="button" onclick="speakText('packages', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">packages 🔊</button>
+                  <button type="button" onclick="speakText('manages', this)" class="px-2.5 py-1 rounded-lg bg-agri-cream hover:bg-agri-goldLight border border-agri-border font-en font-semibold text-xs">manages 🔊</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Word Stress -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold text-slate-600 uppercase tracking-wide">Key Word Stress (พยางค์ตัวพิมพ์ใหญ่คือตำแหน่งลงน้ำหนักเสียง)</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="speakText('fresh produce', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">PRO-duce (n.) 🔊</button>
+              <button type="button" onclick="speakText('We produce snacks', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-terracotta">pro-DUCE (v.) 🔊</button>
+              <button type="button" onclick="speakText('schedule', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">SCHED-ule 🔊</button>
+              <button type="button" onclick="speakText('supervise', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">SU-per-vise 🔊</button>
+              <button type="button" onclick="speakText('inventory', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">IN-ven-to-ry 🔊</button>
+              <button type="button" onclick="speakText('delivery', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">de-LIV-er-y 🔊</button>
+              <button type="button" onclick="speakText('responsible', this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest">re-SPON-si-ble 🔊</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN WORKSHEET FORM ==================== -->
+    <form id="worksheet-form" novalidate class="space-y-7">
+
+      <!-- ==================== STUDENT INFORMATION CARD ==================== -->
+      <section id="sec-student" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden print-break-avoid">
+        <div class="bg-gradient-to-r from-agri-forest to-agri-sage text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-en font-extrabold text-sm flex items-center justify-center shadow">ID</span>
+            <div>
+              <div class="text-xs font-en text-emerald-100 uppercase tracking-wider font-bold">Student Information &amp; Submission Details</div>
+              <h2 class="font-bold text-lg sm:text-xl">ข้อมูลนักศึกษาและการตรวจสอบสถานะการส่งงาน</h2>
+            </div>
+          </div>
+          <button type="button" onclick="openClearDraftModal()" class="px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/40 text-xs font-bold text-rose-100 transition-colors no-print">
+            🗑️ ล้างร่างที่บันทึกไว้
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5">
+          <!-- Info Badges Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-agri-sageLight/70 border border-agri-sage/25 px-3.5 py-2.5">
+              <div class="text-[11px] font-bold text-agri-sage uppercase">TQF 3 Category (มคอ.3)</div>
+              <div class="font-bold text-agri-forest">Exercises &amp; Homework (10%)</div>
+            </div>
+            <div class="rounded-2xl bg-agri-terraLight/80 border border-agri-terracotta/25 px-3.5 py-2.5">
+              <div class="text-[11px] font-bold text-agri-terracotta uppercase">Submission Deadline</div>
+              <div class="font-bold text-agri-charcoal">Dec 13, 2026, 23:59 (Google Sheets)</div>
+            </div>
+            <div class="rounded-2xl bg-agri-goldLight border border-agri-gold/40 px-3.5 py-2.5">
+              <div class="text-[11px] font-bold text-amber-800 uppercase">Score Breakdown (Total: 20 pts)</div>
+              <div class="font-en font-bold text-agri-forest">P1: /5 · P2: /5 · P3: /6 · P4: /4</div>
+            </div>
+          </div>
+
+          <!-- Student ID + Status Check Button Right Next to It -->
+          <div class="space-y-2">
+            <label for="studentId" class="block text-sm font-bold text-agri-forest">
+              Student ID (รหัสนักศึกษา) <span class="text-rose-500">*</span>
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="studentId" name="studentId" type="text" required placeholder="เช่น 670710XXX" class="flex-1 px-4 py-2.5 rounded-xl border border-agri-border bg-agri-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage font-en text-sm font-semibold" />
+              <button type="button" id="btn-check-status" onclick="checkSubmissionStatus()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-agri-forest hover:bg-agri-sage text-amber-200 hover:text-white font-bold text-sm shadow-sm transition-colors shrink-0 no-print">
+                🔍 ตรวจสอบสถานะการส่งงาน
+              </button>
+            </div>
+            <!-- Status Result Display Box -->
+            <div id="status-result-box" class="hidden rounded-2xl p-4 text-sm border no-print" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- Name & Nickname Fields -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="fullNameEn" class="block text-sm font-bold text-agri-forest mb-1">
+                Full Name (English) <span class="text-rose-500">*</span>
+              </label>
+              <input id="fullNameEn" name="fullNameEn" type="text" required placeholder="e.g., Somchai Jaidee" class="w-full px-4 py-2.5 rounded-xl border border-agri-border bg-agri-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage font-en text-sm" />
+            </div>
+            <div>
+              <label for="fullNameTh" class="block text-sm font-bold text-agri-forest mb-1">
+                ชื่อ-นามสกุล (ภาษาไทย) <span class="text-rose-500">*</span>
+              </label>
+              <input id="fullNameTh" name="fullNameTh" type="text" required placeholder="เช่น นายสมชาย ใจดี" class="w-full px-4 py-2.5 rounded-xl border border-agri-border bg-agri-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage text-sm" />
+            </div>
+            <div>
+              <label for="nickname" class="block text-sm font-bold text-agri-forest mb-1">
+                Nickname (ชื่อเล่น) <span class="text-rose-500">*</span>
+              </label>
+              <input id="nickname" name="nickname" type="text" required placeholder="เช่น ต้น / Ton" class="w-full px-4 py-2.5 rounded-xl border border-agri-border bg-agri-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage text-sm" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 1: GRAMMAR, WORK DUTIES & PRONUNCIATION (5 PTS) ==================== -->
+      <section id="part-1" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-agri-forest to-agri-sage text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-en font-extrabold text-sm flex items-center justify-center shadow">P1</span>
+            <div>
+              <div class="text-xs font-en text-emerald-100 uppercase tracking-wider font-bold">Mission 1 · 5 Points (1 pt each) · Auto-Graded on Submit</div>
+              <h2 class="font-bold text-lg sm:text-xl">Part 1: Grammar, Work Duties &amp; Pronunciation</h2>
+            </div>
+          </div>
+          <span id="xp-p1-badge" class="px-3 py-1 rounded-full bg-black/25 border border-white/20 font-en font-bold text-xs text-amber-200">⚡ 0 / 100 XP</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5">
+          <div class="rounded-2xl bg-agri-sageLight/70 border border-agri-sage/25 p-4 text-sm">
+            <strong class="text-agri-forest">Directions:</strong>
+            Read each item carefully and select the most grammatically and phonetically accurate answer. (เลือกคำตอบที่ถูกต้องตามหลักไวยากรณ์ โครงสร้างบอกหน้าที่ และการออกเสียงมากที่สุด · เฉลยและคำอธิบายจะปลดล็อกหลังกดส่งใบงาน)
+          </div>
+
+          <!-- Part 1 Score Banner (Revealed ONLY after submit) -->
+          <div id="p1-result-banner" class="hidden rounded-2xl border-2 border-agri-sage bg-agri-sageLight p-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-agri-forest text-sm sm:text-base">🔓 เฉลย Part 1 ปลดล็อกแล้ว!</span>
+            <span id="p1-result-score-text" class="px-3.5 py-1 rounded-xl bg-agri-forest text-amber-200 font-en font-extrabold text-sm">0 / 5 Points</span>
+          </div>
+
+          <div id="p1-questions-container" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 2: WORKPLACE ROUTINE DIALOGUE (5 PTS) ==================== -->
+      <section id="part-2" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-agri-forest to-agri-sage text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-en font-extrabold text-sm flex items-center justify-center shadow">P2</span>
+            <div>
+              <div class="text-xs font-en text-emerald-100 uppercase tracking-wider font-bold">Mission 2 · 5 Points (1 pt each) · Auto-Graded on Submit</div>
+              <h2 class="font-bold text-lg sm:text-xl">Part 2: Complete the Workplace Routine Dialogue</h2>
+            </div>
+          </div>
+          <span id="xp-p2-badge" class="px-3 py-1 rounded-full bg-black/25 border border-white/20 font-en font-bold text-xs text-amber-200">⚡ 0 / 100 XP</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <div class="rounded-2xl bg-agri-terraLight/80 border border-agri-terracotta/25 p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <div>
+              <strong class="text-agri-terracotta">Directions:</strong>
+              Fill in each blank (6–10) with the most suitable word or phrase from the Word Bank. Use each item once. (นำคำศัพท์หรือวลีจากกรอบด้านล่างเติมลงในช่องว่างให้บทสนทนาสมบูรณ์ ใช้คำละ 1 ครั้ง)
+            </div>
+            <button type="button" onclick="resetPart2()" class="px-3.5 py-1.5 rounded-xl bg-white border border-agri-terracotta/40 text-agri-terracotta hover:bg-agri-terracotta hover:text-white font-bold text-xs shrink-0 transition-colors no-print">
+              ↻ รีเซ็ต Part 2
+            </button>
+          </div>
+
+          <!-- Interactive Word Bank -->
+          <div class="rounded-2xl bg-agri-forest text-white p-4 sm:p-5 space-y-2.5 no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-en font-bold uppercase tracking-wider text-amber-200">🎒 Word Bank (แตะเพื่อเติมลงช่องว่าง · คำที่ใช้แล้วจะถูกขีดฆ่า)</span>
+              <span id="p2-slot-indicator" class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 font-semibold">กำลังเลือกเติม: ช่อง (6)</span>
+            </div>
+            <div id="p2-wordbank-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Dialogue Card (Nat & Ploy) -->
+          <div class="rounded-3xl border-2 border-agri-border bg-agri-cream/75 p-4 sm:p-6 space-y-4">
+            <div class="flex items-center gap-3 pb-3 border-b border-agri-border">
+              <div class="w-10 h-10 rounded-2xl bg-agri-sage text-white flex items-center justify-center text-lg shrink-0">🏭</div>
+              <div>
+                <div class="font-en font-bold text-sm text-agri-forest">Food Processing Facility Tour</div>
+                <div class="text-xs text-slate-600">คลิกที่ช่องว่างเพื่อสลับตำแหน่ง หรือคลิกช่องที่เติมแล้วเพื่อนำคำคืนเข้า Word Bank</div>
+              </div>
+            </div>
+
+            <div class="space-y-3.5 text-sm sm:text-base font-en leading-relaxed">
+              <!-- (6) Nat -->
+              <div class="flex items-start gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-sky-700 text-white font-bold text-xs flex items-center justify-center shrink-0">Nat</span>
+                <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-white border border-sky-200 px-4 py-3 shadow-xs">
+                  Thanks for showing me around your food processing facility, Ploy. What does a (6)
+                  <button type="button" id="p2-slot-6" onclick="clickP2Slot(6)" class="blank-chip-slot"></button>
+                  look like for you here?
+                </div>
+              </div>
+
+              <!-- (7) Ploy -->
+              <div class="flex items-start justify-end gap-2.5">
+                <div class="max-w-[90%] rounded-2xl rounded-tr-sm bg-agri-sageLight border border-agri-sage/30 px-4 py-3 shadow-xs">
+                  Well, my morning shift starts at 7:30 a.m. First of all, I contact local farms to (7)
+                  <button type="button" id="p2-slot-7" onclick="clickP2Slot(7)" class="blank-chip-slot"></button>
+                  fresh tropical fruits and organic herbs.
+                </div>
+                <span class="w-9 h-9 rounded-full bg-agri-forest text-amber-200 font-bold text-xs flex items-center justify-center shrink-0">Ploy</span>
+              </div>
+
+              <!-- Nat -->
+              <div class="flex items-start gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-sky-700 text-white font-bold text-xs flex items-center justify-center shrink-0">Nat</span>
+                <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-white border border-sky-200 px-4 py-3 shadow-xs">
+                  That sounds quite busy! What about after that?
+                </div>
+              </div>
+
+              <!-- (8) Ploy -->
+              <div class="flex items-start justify-end gap-2.5">
+                <div class="max-w-[90%] rounded-2xl rounded-tr-sm bg-agri-sageLight border border-agri-sage/30 px-4 py-3 shadow-xs">
+                  Between 10:00 a.m. and noon, I am (8)
+                  <button type="button" id="p2-slot-8" onclick="clickP2Slot(8)" class="blank-chip-slot"></button>
+                  monitoring inventory and checking the cold storage temperature.
+                </div>
+                <span class="w-9 h-9 rounded-full bg-agri-forest text-amber-200 font-bold text-xs flex items-center justify-center shrink-0">Ploy</span>
+              </div>
+
+              <!-- (9) Nat -->
+              <div class="flex items-start gap-2.5">
+                <span class="w-9 h-9 rounded-full bg-sky-700 text-white font-bold text-xs flex items-center justify-center shrink-0">Nat</span>
+                <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-white border border-sky-200 px-4 py-3 shadow-xs">
+                  That makes sense. When are your (9)
+                  <button type="button" id="p2-slot-9" onclick="clickP2Slot(9)" class="blank-chip-slot"></button>
+                  during the day?
+                </div>
+              </div>
+
+              <!-- (10) Ploy -->
+              <div class="flex items-start justify-end gap-2.5">
+                <div class="max-w-[90%] rounded-2xl rounded-tr-sm bg-agri-sageLight border border-agri-sage/30 px-4 py-3 shadow-xs">
+                  Usually from 1:00 to 3:30 p.m., when we process and confirm online (10)
+                  <button type="button" id="p2-slot-10" onclick="clickP2Slot(10)" class="blank-chip-slot"></button>
+                  to meet our daily delivery deadline.
+                </div>
+                <span class="w-9 h-9 rounded-full bg-agri-forest text-amber-200 font-bold text-xs flex items-center justify-center shrink-0">Ploy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accessible Select Dropdown Fallback (Synced) -->
+          <details class="rounded-2xl border border-agri-border bg-agri-cream/60 px-4 py-3 text-xs sm:text-sm no-print">
+            <summary class="cursor-pointer font-bold text-agri-forest">🔽 เลือกคำตอบผ่านเมนู Dropdown (ทางเลือกเสริม — ซิงก์กับ Word Bank อัตโนมัติ)</summary>
+            <div id="p2-dropdown-container" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 pt-3"></div>
+          </details>
+
+          <!-- Part 2 Answer Key Reveal (HIDDEN BEFORE SUBMISSION) -->
+          <div id="p2-answer-reveal" class="hidden rounded-2xl border-2 border-agri-sage bg-agri-sageLight/60 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-agri-forest text-sm sm:text-base">🔓 เฉลยและคำอธิบาย Part 2 (Q6–Q10)</span>
+              <span id="p2-result-score-text" class="px-3.5 py-1 rounded-xl bg-agri-forest text-amber-200 font-en font-extrabold text-sm">0 / 5 Points</span>
+            </div>
+            <div id="p2-explanation-list" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 3: GUIDED WRITING (6 PTS) ==================== -->
+      <section id="part-3" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-r from-agri-forest to-agri-sage text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-en font-extrabold text-sm flex items-center justify-center shadow">P3</span>
+            <div>
+              <div class="text-xs font-en text-emerald-100 uppercase tracking-wider font-bold">Mission 3 · 6 Points · Graded via Analytic Rubric</div>
+              <h2 class="font-bold text-lg sm:text-xl">Part 3: Guided Writing — Daily Schedule &amp; Work Duties</h2>
+            </div>
+          </div>
+          <span id="xp-p3-badge" class="px-3 py-1 rounded-full bg-black/25 border border-white/20 font-en font-bold text-xs text-amber-200">⚡ 0 / 150 XP</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <div class="rounded-2xl bg-agri-sageLight/70 border border-agri-sage/25 p-4 text-sm">
+            <strong class="text-agri-forest">Directions:</strong>
+            เลือกบทบาทในธุรกิจเกษตรหรืออาหาร วางแผนตารางงานทั้ง 4 ช่วงเวลา แล้วเรียบเรียงเป็นย่อหน้าภาษาอังกฤษ <strong>5–6 ประโยคสมบูรณ์</strong> โดยใช้ <strong>คำบอกความถี่อย่างน้อย 2 คำ</strong>, <strong>โครงสร้างบอกหน้าที่อย่างน้อย 1 โครงสร้าง</strong> และ <strong>คำศัพท์ประจำสัปดาห์อย่างน้อย 3 คำ</strong>
+          </div>
+
+          <!-- Role Selector Pills -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-bold text-agri-forest">1. เลือกบทบาทธุรกิจเกษตรของคุณ (Role Selector):</label>
+            <div id="p3-role-pills" class="flex flex-wrap gap-2"></div>
+            <input id="p3CustomRole" name="p3CustomRole" type="text" placeholder="หรือพิมพ์บทบาทอาชีพเอง (Custom Role เช่น Specialty Coffee Roaster, Organic Melon Farmer)" class="w-full px-4 py-2.5 rounded-xl border border-agri-border bg-agri-cream/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage font-en text-sm" />
+          </div>
+
+          <!-- 4-Stage Planning Table -->
+          <div class="space-y-3">
+            <div class="text-sm font-bold text-agri-forest">2. ตารางวางแผน 4 ช่วงเวลา (4-Stage Planning Table):</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="rounded-2xl border border-agri-border bg-agri-cream/70 p-4 space-y-1.5 print-break-avoid">
+                <label for="stage1" class="block text-xs sm:text-sm font-bold text-agri-forest">
+                  <span class="px-2 py-0.5 rounded-md bg-agri-forest text-amber-200 font-en text-xs mr-1">1</span>
+                  Job Role &amp; Morning Start
+                </label>
+                <div class="text-xs text-slate-500 font-en">e.g., start the morning shift at...</div>
+                <input id="stage1" name="stage1" type="text" placeholder="ร่างคำสำคัญช่วงเริ่มงาน..." class="w-full px-3 py-2 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-sage" />
+              </div>
+
+              <div class="rounded-2xl border border-agri-border bg-agri-cream/70 p-4 space-y-1.5 print-break-avoid">
+                <label for="stage2" class="block text-xs sm:text-sm font-bold text-agri-forest">
+                  <span class="px-2 py-0.5 rounded-md bg-agri-sage text-white font-en text-xs mr-1">2</span>
+                  Main Morning Duty
+                </label>
+                <div class="text-xs text-slate-500 font-en">e.g., responsible for / in charge of...</div>
+                <input id="stage2" name="stage2" type="text" placeholder="ร่างคำสำคัญหน้าที่หลักช่วงเช้า..." class="w-full px-3 py-2 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-sage" />
+              </div>
+
+              <div class="rounded-2xl border border-agri-border bg-agri-cream/70 p-4 space-y-1.5 print-break-avoid">
+                <label for="stage3" class="block text-xs sm:text-sm font-bold text-agri-forest">
+                  <span class="px-2 py-0.5 rounded-md bg-agri-terracotta text-white font-en text-xs mr-1">3</span>
+                  Afternoon &amp; Peak Hours
+                </label>
+                <div class="text-xs text-slate-500 font-en">e.g., After that / During peak hours...</div>
+                <input id="stage3" name="stage3" type="text" placeholder="ร่างคำสำคัญช่วงบ่ายและช่วงงานยุ่ง..." class="w-full px-3 py-2 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-sage" />
+              </div>
+
+              <div class="rounded-2xl border border-agri-border bg-agri-cream/70 p-4 space-y-1.5 print-break-avoid">
+                <label for="stage4" class="block text-xs sm:text-sm font-bold text-agri-forest">
+                  <span class="px-2 py-0.5 rounded-md bg-agri-gold text-agri-forest font-en text-xs mr-1">4</span>
+                  Closing Routine
+                </label>
+                <div class="text-xs text-slate-500 font-en">e.g., Before wrapping up / My main duty is to...</div>
+                <input id="stage4" name="stage4" type="text" placeholder="ร่างคำสำคัญช่วงปิดงาน..." class="w-full px-3 py-2 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-sage" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Paragraph + Real-Time Smart Writing Radar -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <label for="p3Paragraph" class="block text-sm font-bold text-agri-forest">
+                3. Final Paragraph (เขียนย่อหน้าภาษาอังกฤษ 5–6 ประโยคสมบูรณ์) <span class="text-rose-500">*</span>
+              </label>
+              <textarea id="p3Paragraph" name="p3Paragraph" rows="7" placeholder="I work as a ... I usually start my morning shift at 7:30 a.m. First of all, ... Next, I am responsible for ... During peak hours, ... Before wrapping up, my main duty is to ..." class="w-full px-4 py-3 rounded-2xl border-2 border-agri-border bg-white focus:outline-none focus:ring-2 focus:ring-agri-sage font-en text-sm sm:text-base leading-relaxed"></textarea>
+
+              <!-- Academic Integrity Note -->
+              <div class="rounded-xl bg-agri-goldLight border border-agri-gold/50 px-3.5 py-2.5 text-xs text-amber-950 flex items-start gap-2">
+                <span class="shrink-0">🛡️</span>
+                <span><strong>Academic Integrity:</strong> กรุณาเรียบเรียงประโยคด้วยตนเองจากโครงสร้างและคลังคำศัพท์ที่เรียนในสัปดาห์ที่ 2 เพื่อฝึกทักษะการสื่อสารจริง โดยไม่คัดลอกข้อความจาก AI หรือโปรแกรมแปลภาษาทั้งย่อหน้าครับ</span>
+              </div>
+            </div>
+
+            <!-- Smart Writing Radar -->
+            <div class="lg:col-span-5 rounded-2xl border-2 border-agri-sage/35 bg-agri-cream p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-agri-border pb-2">
+                <span class="font-en font-extrabold text-sm text-agri-forest">📡 Smart Writing Radar</span>
+                <span id="radar-overall-pill" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[11px]">รอข้อความ</span>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-agri-border">
+                  <span class="font-semibold text-slate-700">จำนวนประโยค (เป้า: 5–6)</span>
+                  <span id="radar-sent" class="px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-slate-100 text-slate-700">0</span>
+                </div>
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-agri-border">
+                  <span class="font-semibold text-slate-700">Frequency Adverbs (เป้า: ≥ 2)</span>
+                  <span id="radar-freq" class="px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-slate-100 text-slate-700">0</span>
+                </div>
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-agri-border">
+                  <span class="font-semibold text-slate-700">Duty Structures (เป้า: ≥ 1)</span>
+                  <span id="radar-duty" class="px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-slate-100 text-slate-700">0</span>
+                </div>
+                <div class="flex items-center justify-between bg-white rounded-xl px-3 py-2 border border-agri-border">
+                  <span class="font-semibold text-slate-700">Week 2 Vocab (เป้า: ≥ 3)</span>
+                  <span id="radar-vocab" class="px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-slate-100 text-slate-700">0</span>
+                </div>
+              </div>
+              <div id="radar-details" class="text-[11px] text-slate-600 leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Live Highlight Preview Box -->
+          <div class="rounded-2xl border border-agri-sage/35 bg-agri-sageLight/45 p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold text-agri-forest">🔎 Live Highlight Preview (ขีดเส้นใต้คำศัพท์/คำร่วม Week 2 ที่ตรวจพบอัตโนมัติ)</span>
+              <span class="text-[11px] text-agri-sage font-bold">Detected terms are underlined</span>
+            </div>
+            <div id="p3-highlight-preview" class="rounded-xl bg-white border border-agri-border p-3.5 font-en text-sm leading-loose text-slate-700 min-h-[60px]">
+              <span class="text-slate-400 italic font-sans">เมื่อพิมพ์ย่อหน้าด้านบน ระบบจะขีดเส้นใต้คำศัพท์ประจำสัปดาห์ที่ตรวจพบให้ดูทันทีที่นี่...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PART 4: 45-SECOND VOICE RECORDING STUDIO (4 PTS) ==================== -->
+      <section id="part-4" class="scroll-mt-28 bg-white rounded-3xl border-2 border-agri-terracotta/50 shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-agri-terracotta via-[#b44c26] to-agri-forest text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-agri-gold text-agri-forest font-en font-extrabold text-sm flex items-center justify-center shadow">P4</span>
+            <div>
+              <div class="text-xs font-en text-amber-100 uppercase tracking-wider font-bold">Mission 4 · 4 Points · 45-Second Voice Recording Studio</div>
+              <h2 class="font-bold text-lg sm:text-xl">Part 4: Speaking Task — 45-Second Voice Recording</h2>
+            </div>
+          </div>
+          <span id="xp-p4-badge" class="px-3 py-1 rounded-full bg-black/25 border border-white/20 font-en font-bold text-xs text-amber-200">⚡ 0 / 150 XP</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <div class="rounded-2xl bg-agri-terraLight/85 border border-agri-terracotta/30 p-4 text-sm space-y-1.5">
+            <div class="font-bold text-agri-terracotta">🎙️ คำชี้แจงภารกิจพูด (Speaking Instructions):</div>
+            <ol class="list-decimal pl-5 space-y-1 text-slate-700 text-xs sm:text-sm">
+              <li>นำเสนอตารางงานและหน้าที่จาก <strong>Part 3</strong> พร้อมใช้คำเชื่อมลำดับเวลา (<span class="font-en font-semibold">First of all, Next, After that, Before wrapping up</span>)</li>
+              <li>เพิ่ม <strong>2 ประโยคเล่ากิจวัตรของเพื่อนร่วมงานหรือคู่ค้า</strong> โดยใช้ <strong class="font-en">He / She + V-s / -es</strong> (เช่น <span class="font-en">inspects, delivers, processes, manages</span>)</li>
+              <li>ซ้อมอัดเสียงความยาวประมาณ <strong>45 วินาที</strong> อัปโหลดขึ้น Google Drive / OneDrive แล้วนำลิงก์มาวางในขั้นตอนที่ 3 ด้านล่างเพื่อส่งพร้อมใบงานทั้งหมดเข้าสู่ Google Sheets ครับ</li>
+            </ol>
+          </div>
+
+          <!-- Pronunciation Preparation Table (Exact 3 Rows) -->
+          <div class="space-y-4">
+            <h3 class="font-bold text-base text-agri-forest">1. ตารางเตรียมการออกเสียงก่อนอัดเสียง (Pronunciation Preparation Table)</h3>
+
+            <!-- Row 1: 2 Sentences About a Coworker -->
+            <div class="rounded-2xl border border-agri-border bg-agri-cream/65 p-4 space-y-2.5 print-break-avoid">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="coworkerSentences" class="text-sm font-bold text-agri-forest">
+                  (1) 2 Sentences About a Coworker (Using He / She + V-s / -es) <span class="text-rose-500">*</span>
+                </label>
+                <span id="coworker-check-pill" class="px-2.5 py-0.5 rounded-full bg-white border border-agri-border text-[11px] font-bold text-slate-500">รอตรวจคำกริยา -s/-es</span>
+              </div>
+              <textarea id="coworkerSentences" name="coworkerSentences" rows="3" placeholder="e.g., My partner Pim always inspects fresh produce at 7:00 a.m. She also manages online purchase orders in the afternoon." class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-terracotta"></textarea>
+            </div>
+
+            <!-- Row 2: Target -s/-es Verbs to Check -->
+            <div class="rounded-2xl border border-agri-border bg-agri-cream/65 p-4 space-y-2.5 print-break-avoid">
+              <label for="targetVerbs" class="block text-sm font-bold text-agri-forest">
+                (2) Target -s / -es Verbs to Check (Indicate /s/, /z/, or /ɪz/)
+              </label>
+              <input id="targetVerbs" name="targetVerbs" type="text" placeholder="e.g., inspects /s/, delivers /z/, manages /ɪz/" class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-terracotta" />
+              <div class="flex flex-wrap items-center gap-1.5 text-xs no-print">
+                <span class="text-slate-500 font-semibold">คลิกแทรกเสียง:</span>
+                <button type="button" onclick="appendToField('targetVerbs', ' /s/')" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-en font-bold">+ /s/</button>
+                <button type="button" onclick="appendToField('targetVerbs', ' /z/')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-en font-bold">+ /z/</button>
+                <button type="button" onclick="appendToField('targetVerbs', ' /ɪz/')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-en font-bold">+ /ɪz/</button>
+              </div>
+            </div>
+
+            <!-- Row 3: Key Stressed Words -->
+            <div class="rounded-2xl border border-agri-border bg-agri-cream/65 p-4 space-y-2.5 print-break-avoid">
+              <label for="stressedWords" class="block text-sm font-bold text-agri-forest">
+                (3) Key Stressed Words (e.g., PRO-duce, SCHED-ule, IN-ven-to-ry)
+              </label>
+              <input id="stressedWords" name="stressedWords" type="text" placeholder="e.g., PRO-duce, SCHED-ule, IN-ven-to-ry, re-SPON-si-ble" class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-terracotta" />
+              <div id="p4-stress-chips" class="flex flex-wrap gap-1.5 pt-0.5 no-print"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Practice Studio: Auto-Teleprompter + 45s Timer + Browser Voice Recorder -->
+          <div class="rounded-3xl bg-agri-forest text-white p-5 sm:p-6 space-y-5 shadow-lg no-print">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5">
+              <div>
+                <div class="text-xs font-en font-bold text-amber-300 uppercase tracking-wider">🎬 Interactive Practice Studio</div>
+                <h3 class="font-bold text-base sm:text-lg">Auto-Teleprompter + นาฬิกาจับเวลา 45 วินาที + เครื่องอัดเสียง</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="syncTeleprompter()" class="px-3.5 py-2 rounded-xl bg-agri-gold hover:bg-amber-400 text-agri-forest font-bold text-xs shadow transition-colors">
+                  ✨ โหลดสคริปต์ P3+P4
+                </button>
+                <button type="button" onclick="previewTeleprompterTTS()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-amber-200 font-bold text-xs transition-colors">
+                  🔊 ฟังไกด์ออกเสียง (TTS)
+                </button>
+                <div class="inline-flex items-center bg-white/10 rounded-xl p-0.5 border border-white/15" title="ปรับขนาดตัวอักษร Teleprompter">
+                  <button type="button" onclick="changeTeleprompterSize(-2)" class="px-2 py-1 text-xs font-bold hover:bg-white/15 rounded-lg">A-</button>
+                  <button type="button" onclick="changeTeleprompterSize(2)" class="px-2 py-1 text-xs font-bold hover:bg-white/15 rounded-lg">A+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Auto-Teleprompter Screen -->
+            <div id="teleprompter-screen" style="font-size: 16px;" class="rounded-2xl bg-black/30 border border-white/15 p-4 sm:p-5 font-en leading-relaxed text-emerald-50 min-h-[88px] transition-all">
+              <span class="text-emerald-200/75 italic font-sans text-sm">กดปุ่ม “โหลดสคริปต์ P3+P4” เพื่อรวมย่อหน้า Part 3 และ 2 ประโยคเพื่อนร่วมงานจาก Part 4 มาแสดงเป็นจออ่านซ้อมพูดพร้อมปรับขนาดตัวอักษรและฟังเสียงไกด์ครับ</span>
+            </div>
+
+            <!-- Timer + Recorder Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- 45-Second Stopwatch / Countdown Timer -->
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-amber-200 uppercase font-en">⏱️ 45-Second Timer</span>
+                  <div class="inline-flex bg-black/25 rounded-lg p-0.5 text-[11px] font-bold">
+                    <button type="button" id="tmode-up" onclick="setTimerMode('stopwatch')" class="px-2 py-0.5 rounded bg-agri-gold text-agri-forest">จับเดินหน้า</button>
+                    <button type="button" id="tmode-down" onclick="setTimerMode('countdown')" class="px-2 py-0.5 rounded text-emerald-100">นับถอยหลัง 45s</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div id="timer-display" class="font-en font-extrabold text-3xl tracking-wider text-white">00:00</div>
+                    <div id="timer-zone-pill" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold">Green Zone: 35–55 วินาที</div>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-1.5">
+                    <button type="button" id="btn-timer-toggle" onclick="toggleTimer()" class="px-3.5 py-2 rounded-xl bg-agri-sage hover:bg-emerald-600 text-white font-bold text-xs transition-colors">▶ เริ่ม</button>
+                    <button type="button" onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-colors">↺ รีเซ็ต</button>
+                  </div>
+                </div>
+                <div class="h-2 rounded-full bg-black/35 overflow-hidden">
+                  <div id="timer-progress" class="h-full bg-agri-gold transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Built-in Browser Voice Recorder (MediaRecorder API) -->
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-amber-200 uppercase font-en">🎤 Browser Voice Recorder</span>
+                  <span id="rec-status-pill" class="px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold">พร้อมอัดเสียง</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="btn-rec-start" onclick="startRecording()" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs transition-colors">● Record</button>
+                  <button type="button" id="btn-rec-pause" onclick="togglePauseRecording()" disabled class="px-3 py-2 rounded-xl bg-agri-gold/90 hover:bg-amber-400 disabled:opacity-40 text-agri-forest font-bold text-xs transition-colors">⏸ Pause</button>
+                  <button type="button" id="btn-rec-stop" onclick="stopRecording()" disabled class="px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 disabled:opacity-40 text-white font-bold text-xs transition-colors">⏹ Stop</button>
+                  <a id="btn-rec-download" class="hidden px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-agri-forest font-extrabold text-xs transition-colors">⬇ ดาวน์โหลดไฟล์เสียง</a>
+                </div>
+                <audio id="rec-audio-player" controls class="hidden w-full h-9 rounded-lg"></audio>
+                <p id="rec-helper-text" class="text-[11px] text-emerald-100/85">อัดเสียง ฟังทบทวน แล้วกด “ดาวน์โหลดไฟล์เสียง” เพื่ออัปโหลดลง Google Drive / OneDrive ได้ทันที</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Step Audio Link Submission Box (Google Apps Script) -->
+          <div class="rounded-3xl border-2 border-agri-gold bg-agri-goldLight/75 p-5 sm:p-6 space-y-4">
+            <div class="font-bold text-agri-forest text-base">📤 ขั้นตอนแนบลิงก์ไฟล์เสียงส่งเข้าสู่ระบบ Google Sheets (3 ขั้นตอนง่ายๆ)</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="rounded-2xl bg-white border border-agri-gold/50 p-3.5 space-y-1">
+                <div class="font-bold text-agri-terracotta">Step 1 · อัดเสียง (~45 วินาที)</div>
+                <p class="text-slate-700">อัดเสียงความยาวประมาณ 45 วินาที (ใช้เครื่องอัดเสียงด้านบนแล้วกดดาวน์โหลด หรืออัดจากมือถือเป็นไฟล์ <strong>MP3 / M4A / MP4</strong>)</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-agri-gold/50 p-3.5 space-y-1">
+                <div class="font-bold text-agri-terracotta">Step 2 · อัปโหลดและเปิดสิทธิ์แชร์</div>
+                <p class="text-slate-700">อัปโหลดไฟล์ลง <strong>Google Drive</strong> (หรือ OneDrive) แล้วตั้งค่าแชร์เป็น <strong>“ทุกคนที่มีลิงก์ (Anyone with the link) — ผู้มีสิทธิ์อ่าน”</strong></p>
+              </div>
+              <div class="rounded-2xl bg-white border border-agri-gold/50 p-3.5 space-y-1">
+                <div class="font-bold text-agri-terracotta">Step 3 · วางลิงก์และทดสอบเปิด</div>
+                <p class="text-slate-700">วางลิงก์ไฟล์เสียงในช่องด้านล่าง แล้วกดปุ่ม <strong>“ทดสอบเปิดลิงก์”</strong> เพื่อให้มั่นใจว่าอาจารย์เปิดฟังตรวจคะแนนได้แน่นอน</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="audioLink" class="text-sm font-bold text-agri-forest">
+                  ลิงก์ไฟล์เสียงพูด 45 วินาที (Audio URL — http / https) <span class="text-rose-500">*</span>
+                </label>
+                <span id="audio-url-status" class="text-xs font-bold text-slate-500">ต้องขึ้นต้นด้วย https://</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="audioLink" name="audioLink" type="url" required placeholder="https://drive.google.com/file/d/..." class="flex-1 px-4 py-2.5 rounded-xl border-2 border-agri-border bg-white font-en text-sm focus:outline-none focus:ring-2 focus:ring-agri-gold" />
+                <button type="button" onclick="testOpenAudioLink()" class="px-5 py-2.5 rounded-xl bg-agri-forest hover:bg-agri-sage text-amber-200 hover:text-white font-bold text-sm transition-colors shrink-0 no-print">
+                  🔗 ทดสอบเปิดลิงก์
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== COLLAPSIBLE ANALYTIC RUBRIC TABLE (10 PTS) ==================== -->
+      <section class="bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden no-print">
+        <button type="button" id="btn-rubric" onclick="toggleRubric()" aria-expanded="false" class="w-full px-5 sm:px-7 py-4 bg-agri-cream hover:bg-agri-sageLight/60 flex items-center justify-between gap-3 text-left transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="text-xl">📋</span>
+            <div>
+              <div class="text-xs font-en font-bold text-agri-sage uppercase">Analytic Rubric for Part 3 &amp; Part 4 (10 Points Total)</div>
+              <h2 class="font-bold text-sm sm:text-base text-agri-forest">เปิด/ปิด เกณฑ์การให้คะแนนแบบแยกองค์ประกอบ (Part 3.1–3.3 &amp; Part 4.1–4.2)</h2>
+            </div>
+          </div>
+          <span id="rubric-chev" class="font-bold text-agri-forest text-sm">▾</span>
+        </button>
+
+        <div id="rubric-panel" class="hidden border-t border-agri-border p-5 sm:p-7 space-y-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[660px]">
+              <thead>
+                <tr class="bg-agri-forest text-white">
+                  <th class="p-3 rounded-tl-xl font-bold w-1/4">Assessment Criterion</th>
+                  <th class="p-3 font-bold w-1/4">2 Points (ดีมาก)</th>
+                  <th class="p-3 font-bold w-1/4">1 Point (ปานกลาง)</th>
+                  <th class="p-3 rounded-tr-xl font-bold w-1/4">0 Points (ต้องปรับปรุง)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-agri-border font-en">
+                <tr class="bg-white">
+                  <td class="p-3 font-bold text-agri-forest">Part 3.1 Schedule Content &amp; Sequencing (2 pts)</td>
+                  <td class="p-3 text-slate-700">Clearly presents a logical workday (5–6 sentences) with appropriate time-sequencing connectors.</td>
+                  <td class="p-3 text-slate-700">Covers 2–3 workday stages, or sequencing and sentence links are loosely connected.</td>
+                  <td class="p-3 text-slate-700">Incomplete routine (0–1 stage) or not submitted.</td>
+                </tr>
+                <tr class="bg-agri-cream/60">
+                  <td class="p-3 font-bold text-agri-forest">Part 3.2 Grammar: Present Simple, Frequency &amp; Duties (2 pts)</td>
+                  <td class="p-3 text-slate-700">Accurate Present Simple, frequency adverb placement (≥ 2), and duty structure (≥ 1) with minimal errors.</td>
+                  <td class="p-3 text-slate-700">Some agreement, preposition, or placement errors, but main meaning remains clear.</td>
+                  <td class="p-3 text-slate-700">Frequent grammatical errors obscuring meaning, or not submitted.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3 font-bold text-agri-forest">Part 3.3 Agribusiness Vocabulary &amp; Collocations (2 pts)</td>
+                  <td class="p-3 text-slate-700">Accurately integrates and underlines at least 3 Week 2 agribusiness/food terms or collocations.</td>
+                  <td class="p-3 text-slate-700">Uses 1–2 relevant terms, or uses collocations with minor inaccuracies.</td>
+                  <td class="p-3 text-slate-700">No target Week 2 vocabulary used, or not submitted.</td>
+                </tr>
+                <tr class="bg-agri-cream/60">
+                  <td class="p-3 font-bold text-agri-terracotta">Part 4.1 Pronunciation of -s/-es &amp; Word Stress (2 pts)</td>
+                  <td class="p-3 text-slate-700">Accurately pronounces target -s/-es endings (/s/, /z/, /ɪz/) in coworker sentences and stresses key terms clearly.</td>
+                  <td class="p-3 text-slate-700">Some inconsistent -s/-es endings or minor word stress errors, but still intelligible.</td>
+                  <td class="p-3 text-slate-700">Omits -s/-es endings systematically, major stress errors, or no audio submitted.</td>
+                </tr>
+                <tr class="bg-white">
+                  <td class="p-3 font-bold text-agri-terracotta">Part 4.2 Clarity, Pacing &amp; Completion (2 pts)</td>
+                  <td class="p-3 text-slate-700">Clear, audible delivery within ~45 seconds covering both own schedule and coworker's routine.</td>
+                  <td class="p-3 text-slate-700">Slightly too short/long, hesitant pacing, or omits coworker sentences.</td>
+                  <td class="p-3 text-slate-700">Audio unintelligible or not submitted by deadline.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rounded-2xl bg-agri-sageLight/70 border border-agri-sage/25 p-3.5 text-xs sm:text-sm text-slate-700">
+            <strong class="text-agri-forest">TQF 3 Alignment (ความสอดคล้องกับ มคอ.3):</strong>
+            คะแนนดิบจากใบงานสัปดาห์ที่ 2 (เต็ม 20 คะแนน) จะนำไปคำนวณสะสมในหมวด <strong>Exercises and Homework (10% ตลอดภาคการศึกษา)</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL SUBMIT BAR ==================== -->
+      <section class="bg-white rounded-3xl border-2 border-agri-forest/25 p-5 sm:p-7 shadow-md space-y-4 no-print">
+        <div id="validation-error-box" class="hidden rounded-2xl border-2 border-rose-300 bg-rose-50 px-4 py-3.5 text-sm text-rose-900 space-y-1.5" role="alert">
+          <div class="font-bold">⚠️ กรุณากรอกข้อมูลและทำแบบฝึกหัดให้ครบก่อนกดส่งเข้า Google Sheets:</div>
+          <ul id="validation-error-list" class="list-disc pl-5 text-xs sm:text-sm space-y-0.5"></ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button type="submit" id="btn-submit-all" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-agri-forest via-agri-sage to-agri-terracotta text-white font-extrabold text-base sm:text-lg hover:brightness-110 shadow-lg transition-all disabled:opacity-60">
+            <span id="submit-btn-text">🏆 ส่งใบงานทั้งหมดเข้าสู่ระบบ Google Sheets</span>
+          </button>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl border-2 border-agri-border bg-white text-agri-forest hover:bg-agri-cream font-bold text-sm transition-colors">
+            🖨️ พิมพ์ / บันทึก PDF
+          </button>
+        </div>
+      </section>
+    </form>
+
+    <!-- ==================== SUBMISSION RECEIPT CARD (UNLOCKED AFTER SUBMIT) ==================== -->
+    <section id="submission-receipt-section" class="hidden scroll-mt-28 bg-white rounded-3xl border-4 border-agri-gold shadow-xl overflow-hidden print-break-avoid">
+      <div class="bg-gradient-to-r from-agri-forest via-agri-sage to-agri-forest text-white px-5 sm:px-7 py-5 text-center space-y-1.5">
+        <div class="text-4xl animate-float">🏆</div>
+        <h2 class="font-en text-2xl sm:text-3xl font-extrabold text-amber-200">Submission Receipt — ส่งใบงานสำเร็จ!</h2>
+        <p id="rcp-mode-subtitle" class="text-xs sm:text-sm text-emerald-100">บันทึกข้อมูลครบทั้ง 4 ตอนเข้าสู่ระบบ Google Sheets เรียบร้อยแล้ว</p>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- Demo Preview Warning if URL not yet configured -->
+        <div id="rcp-demo-banner" class="hidden rounded-2xl border-2 border-agri-gold bg-agri-goldLight p-4 text-xs sm:text-sm text-amber-950">
+          <strong>โหมดทดสอบแสดงผล (Demo Preview Mode):</strong> เนื่องจากอาจารย์ยังไม่ได้วางลิงก์ Web App URL ของ Google Apps Script ที่บรรทัด <code class="font-en font-bold">GOOGLE_SCRIPT_URL</code> ระบบจึงตรวจคะแนนอัตโนมัติ Part 1–2 และแสดงใบเสร็จตัวอย่างให้ดูก่อน (ข้อมูลยังไม่ถูกส่งขึ้น Google Sheets จริง)
+        </div>
+
+        <!-- Verified Summary Metrics -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="rounded-2xl bg-agri-sageLight border border-agri-sage/30 p-3.5">
+            <div class="text-xs font-bold text-agri-sage">Part 1 Score</div>
+            <div id="rcp-p1" class="font-en font-extrabold text-2xl text-agri-forest">0 / 5</div>
+          </div>
+          <div class="rounded-2xl bg-agri-sageLight border border-agri-sage/30 p-3.5">
+            <div class="text-xs font-bold text-agri-sage">Part 2 Score</div>
+            <div id="rcp-p2" class="font-en font-extrabold text-2xl text-agri-forest">0 / 5</div>
+          </div>
+          <div class="rounded-2xl bg-agri-goldLight border border-agri-gold/60 p-3.5">
+            <div class="text-xs font-bold text-amber-800">Auto Total (P1+P2)</div>
+            <div id="rcp-auto-total" class="font-en font-extrabold text-2xl text-agri-terracotta">0 / 10</div>
+          </div>
+          <div class="rounded-2xl bg-agri-terraLight border border-agri-terracotta/30 p-3.5">
+            <div class="text-xs font-bold text-agri-terracotta">Attempt #</div>
+            <div id="rcp-attempt" class="font-en font-extrabold text-2xl text-agri-forest">#1</div>
+          </div>
+        </div>
+
+        <!-- Receipt Metadata Table -->
+        <div class="rounded-2xl bg-agri-cream border border-agri-border p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="space-y-1">
+            <div><span class="text-slate-500">รหัสนักศึกษา:</span> <strong id="rcp-sid" class="font-en text-agri-forest">-</strong></div>
+            <div><span class="text-slate-500">ชื่อ-นามสกุล:</span> <strong id="rcp-name" class="text-agri-forest">-</strong></div>
+            <div><span class="text-slate-500">ชื่อเล่น / บทบาท:</span> <span id="rcp-nick-role" class="text-slate-700">-</span></div>
+          </div>
+          <div class="space-y-1 sm:border-l sm:border-agri-border sm:pl-4">
+            <div><span class="text-slate-500">วันเวลาที่ส่ง:</span> <strong id="rcp-timestamp" class="font-en text-agri-forest">-</strong></div>
+            <div><span class="text-slate-500">XP &amp; แรงก์:</span> <strong id="rcp-xp-rank" class="font-en text-agri-terracotta">-</strong></div>
+            <div><span class="text-slate-500">Part 3 (/6) &amp; Part 4 (/4):</span> <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[11px]">รออาจารย์ประเมินตาม Rubric</span></div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-agri-sageLight/60 border border-agri-sage/30 p-3.5 text-xs sm:text-sm text-agri-forest font-semibold">
+          💡 เฉลยและคำอธิบายละเอียดของ <strong>Part 1 (Q1–Q5)</strong> และ <strong>Part 2 (Q6–Q10)</strong> ถูกปลดล็อกให้ทบทวนแล้วด้านบนของหน้าเว็บ สามารถเลื่อนขึ้นไปดูได้เลยครับ
+        </div>
+
+        <!-- Receipt Action Buttons -->
+        <div class="flex flex-wrap gap-2.5 no-print">
+          <button type="button" onclick="window.print()" class="flex-1 min-w-[170px] px-5 py-3 rounded-xl bg-agri-forest hover:bg-agri-sage text-amber-200 hover:text-white font-bold text-sm transition-colors">
+            🖨️ พิมพ์ / บันทึกใบเสร็จ PDF (Print/Save Receipt)
+          </button>
+          <button type="button" onclick="copyReceiptText()" class="flex-1 min-w-[170px] px-5 py-3 rounded-xl bg-agri-terracotta hover:bg-orange-700 text-white font-bold text-sm transition-colors">
+            📋 คัดลอกหลักฐานการส่งงาน
+          </button>
+          <a href="#part-1" class="px-5 py-3 rounded-xl border-2 border-agri-forest text-agri-forest hover:bg-agri-sageLight font-bold text-sm text-center transition-colors">
+            🔍 เลื่อนขึ้นไปดูเฉลย P1–P2
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-agri-border text-center text-xs sm:text-sm text-slate-600 space-y-1">
+    <div class="font-bold text-agri-forest font-en">
+      714231-167 English for Agribusiness Communication and Negotiation · Semester 2/2026
+    </div>
+    <div>อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ (Mrs. Kataya Mahachanawong Suvarnaphaet) &amp; Mr. Brian Anderson</div>
+    <div>Faculty of Animal Sciences and Agricultural Technology, Silpakorn University (Phetchaburi IT Campus)</div>
+  </footer>
+
+  <!-- ==================== CLEAR DRAFT CONFIRMATION MODAL (NO confirm()) ==================== -->
+  <div id="clear-draft-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-agri-border shadow-2xl max-w-md w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-agri-forest">ยืนยันการล้างร่างที่บันทึกไว้?</h3>
+      <p class="text-sm text-slate-600">คำตอบทั้งหมดในใบงานนี้ที่บันทึกไว้ในเครื่องจะถูกล้างออกเพื่อเริ่มทำใหม่ ต้องการดำเนินการต่อหรือไม่ครับ?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeClearDraftModal()" class="px-4 py-2 rounded-xl border border-agri-border bg-white text-slate-700 hover:bg-slate-100 font-semibold text-sm">ยกเลิก</button>
+        <button type="button" onclick="confirmClearDraft()" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 font-bold text-sm">ยืนยันล้างร่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION (วางลิงก์ Web App URL จาก Google Apps Script ที่บรรทัดด้านล่าง)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const DRAFT_KEY = "agri714231_w2_7dec2026_v2";
+
+    // =========================================================================
+    // 1. EXACT WORKSHEET CONTENT & ANSWER KEYS (HIDDEN UNTIL SUBMISSION)
+    // =========================================================================
+    const PART1_QUESTIONS = [
+      {
+        num: 1,
+        key: "q1",
+        text: "Every morning at 6:30 a.m., our farm manager _____ fresh produce before shipping it to local markets.",
+        options: {
+          A: "inspect",
+          B: "inspects",
+          C: "inspecting",
+          D: "is inspect"
+        },
+        correct: "B",
+        explanation: "ประธาน 'our farm manager' เป็นเอกพจน์บุรุษที่ 3 (He/She) ใน Present Simple จึงต้องเติม -s ที่คำกริยาเป็น inspects (Third-person singular verb takes -s)."
+      },
+      {
+        num: 2,
+        key: "q2",
+        text: "Which sentence places the adverb of frequency in the correct grammatical position?",
+        options: {
+          A: "The cold storage room always is clean and well organized.",
+          B: "The cold storage room is clean always and well organized.",
+          C: "The cold storage room is always clean and well organized.",
+          D: "Always the cold storage room is clean and well organized."
+        },
+        correct: "C",
+        explanation: "คำบอกความถี่ (always) ต้องวางหลัง verb to be (is) จึงเป็น 'is always clean' (Adverbs of frequency come after verb to be)."
+      },
+      {
+        num: 3,
+        key: "q3",
+        text: "As a quality coordinator at a food startup, Pim is responsible for _____ quality control in the packaging room.",
+        options: {
+          A: "conduct",
+          B: "conducts",
+          C: "conducted",
+          D: "conducting"
+        },
+        correct: "D",
+        explanation: "โครงสร้าง 'be responsible for' ลงท้ายด้วยบุพบท for จึงต้องตามด้วยคำนามหรือ V-ing → conducting (Preposition 'for' is followed by V-ing)."
+      },
+      {
+        num: 4,
+        key: "q4",
+        text: "_____ your organic herb farm supply fresh basil to cafés in Phetchaburi twice a week?",
+        options: {
+          A: "Do",
+          B: "Does",
+          C: "Is",
+          D: "Are"
+        },
+        correct: "B",
+        explanation: "ประธาน 'your organic herb farm' เป็นเอกพจน์ และมีกริยาแท้รูปเดิม 'supply' จึงใช้กริยาช่วย Does ขึ้นต้นคำถาม Present Simple"
+      },
+      {
+        num: 5,
+        key: "q5",
+        text: "Which underlined third-person singular verb ends with the extra syllable sound /ɪz/?",
+        options: {
+          A: "She <u>packs</u> dried banana snacks every afternoon.",
+          B: "He <u>delivers</u> raw materials to the kitchen at 8:00 a.m.",
+          C: "The team <u>monitors</u> cold storage temperature daily.",
+          D: "She <u>manages</u> online purchase orders for the brand."
+        },
+        correct: "D",
+        explanation: "manages ลงท้ายเสียงเสียดแทรก /dʒ/ จึงเพิ่มอีก 1 พยางค์เป็นเสียง /ɪz/ ส่วน packs ออกเสียง /s/, delivers และ monitors ออกเสียง /z/"
+      }
+    ];
+
+    const WORD_BANK = [
+      "in charge of",
+      "typical day",
+      "purchase orders",
+      "peak hours",
+      "source"
+    ];
+
+    const PART2_ANSWER_KEY = {
+      6: {
+        ans: "typical day",
+        explanation: "'What does a typical day look like?' = วันทำงานปกติทั่วไปของคุณเป็นอย่างไร (Noun phrase after article 'a')"
+      },
+      7: {
+        ans: "source",
+        explanation: "'contact local farms to source fresh tropical fruits' = ติดต่อฟาร์มท้องถิ่นเพื่อจัดหาวัตถุดิบ (Base verb V.1 after 'to')"
+      },
+      8: {
+        ans: "in charge of",
+        explanation: "'I am in charge of monitoring inventory' = ฉันรับผิดชอบดูแลการตรวจสต็อก (Followed by V-ing)"
+      },
+      9: {
+        ans: "peak hours",
+        explanation: "'When are your peak hours during the day?' = ช่วงเวลาที่งานยุ่งที่สุดของวันคือเมื่อไร (Plural noun matching 'are')"
+      },
+      10: {
+        ans: "purchase orders",
+        explanation: "'process and confirm online purchase orders' = จัดการและยืนยันใบสั่งซื้อสินค้าออนไลน์"
+      }
+    };
+
+    const P3_ROLE_OPTIONS = [
+      { id: "Organic Farm Manager", icon: "🌿" },
+      { id: "Healthy Snack Entrepreneur", icon: "🍎" },
+      { id: "Quality Coordinator", icon: "🔬" },
+      { id: "Delivery Coordinator", icon: "🚚" }
+    ];
+
+    const FREQ_ADVERBS = ["always", "usually", "often", "sometimes", "rarely", "never"];
+
+    const DUTY_STRUCTURES = [
+      { label: "responsible for", regex: /\bresponsible\s+for\b/i },
+      { label: "in charge of", regex: /\bin\s+charge\s+of\b/i },
+      { label: "main duty is to", regex: /\b(?:main\s+)?duty\s+is\s+to\b/i }
+    ];
+
+    const WEEK2_VOCAB = [
+      { label: "quality control", regex: /\bquality\s+control\b/gi },
+      { label: "fresh produce", regex: /\bfresh\s+produce\b/gi },
+      { label: "raw materials", regex: /\braw\s+materials?\b/gi },
+      { label: "purchase orders", regex: /\bpurchase\s+orders?\b/gi },
+      { label: "morning shift", regex: /\bmorning\s+shifts?\b/gi },
+      { label: "work shift", regex: /\bwork\s+shifts?\b/gi },
+      { label: "cold storage", regex: /\bcold\s+storage\b/gi },
+      { label: "typical day", regex: /\btypical\s+day\b/gi },
+      { label: "peak hours", regex: /\bpeak\s+hours?\b/gi },
+      { label: "coordinate", regex: /\bcoordinat(?:e|es|ing|ed)\b/gi },
+      { label: "suppliers", regex: /\bsuppliers?\b/gi },
+      { label: "inventory", regex: /\binventory\b/gi },
+      { label: "supervise", regex: /\bsupervis(?:e|es|ing|ed)\b/gi },
+      { label: "deadline", regex: /\bdeadlines?\b/gi },
+      { label: "delivery", regex: /\bdeliver(?:y|ies|s|ing|ed)?\b/gi },
+      { label: "harvest", regex: /\bharvest(?:s|ing|ed)?\b/gi },
+      { label: "inspect", regex: /\binspect(?:s|ing|ed)?\b/gi },
+      { label: "package", regex: /\bpackag(?:e|es|ing|ed)\b/gi },
+      { label: "process", regex: /\bprocess(?:es|ing|ed)?\b/gi },
+      { label: "monitor", regex: /\bmonitor(?:s|ing|ed)?\b/gi },
+      { label: "source", regex: /\bsourc(?:e|es|ing|ed)\b/gi },
+      { label: "qc", regex: /\bqc\b/gi }
+    ];
+
+    const P4_STRESS_ITEMS = [
+      { label: "PRO-duce", speak: "fresh produce" },
+      { label: "pro-DUCE", speak: "We produce snacks" },
+      { label: "SCHED-ule", speak: "schedule" },
+      { label: "SU-per-vise", speak: "supervise" },
+      { label: "IN-ven-to-ry", speak: "inventory" },
+      { label: "de-LIV-er-y", speak: "delivery" },
+      { label: "re-SPON-si-ble", speak: "responsible" }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let accentLang = "en-US";
+    let sfxOn = true;
+    let audioCtx = null;
+    let speakingEl = null;
+
+    let p1Selected = { q1: "", q2: "", q3: "", q4: "", q5: "" };
+    let p2Selected = { q6: "", q7: "", q8: "", q9: "", q10: "" };
+    let activeP2Slot = 6;
+    let p3Role = "Organic Farm Manager";
+
+    // Studio, Timer, Recorder & Submission State
+    let teleprompterFontSize = 16;
+    let studioEngaged = false;
+    let timerMode = "stopwatch"; // 'stopwatch' | 'countdown'
+    let elapsedSeconds = 0;      // Actual speaking time tracked for payload durationSec
+    let timerInterval = null;
+
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recordedBlobUrl = null;
+    let isRecPaused = false;
+
+    let isSubmitted = false;     // Answers stay hidden until true!
+    let lastReceiptRecord = null;
+
+    // =========================================================================
+    // 3. WEB AUDIO API (SUBTLE CHIMES — NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!sfxOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const tone = (freq, start, dur, vol = 0.065, wave = "sine") => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+
+        if (type === "click") {
+          tone(520, 0, 0.055, 0.045, "triangle");
+        } else if (type === "pop") {
+          tone(600, 0, 0.07, 0.06);
+          tone(820, 0.06, 0.1, 0.06);
+        } else if (type === "warn") {
+          tone(240, 0, 0.14, 0.06, "sawtooth");
+        } else if (type === "fanfare") {
+          tone(523.25, 0, 0.11, 0.08);
+          tone(659.25, 0.1, 0.11, 0.08);
+          tone(783.99, 0.2, 0.13, 0.08);
+          tone(1046.5, 0.32, 0.35, 0.1);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      sfxOn = !sfxOn;
+      document.getElementById("sfx-icon").textContent = sfxOn ? "🔔" : "🔇";
+      if (sfxOn) playSfx("click");
+      showToast(sfxOn ? "เปิดเสียงเอฟเฟกต์เกมแล้ว" : "ปิดเสียงเอฟเฟกต์เกมแล้ว", 1400);
+    }
+
+    // =========================================================================
+    // 4. WEB SPEECH API (US / UK PRONUNCIATION COACH)
+    // =========================================================================
+    function setAccent(lang) {
+      accentLang = lang;
+      playSfx("click");
+      updateAccentButtons();
+      saveDraft();
+      showToast(`สลับสำเนียงเสียงเป็น ${lang === "en-GB" ? "British English (UK)" : "American English (US)"}`, 1500);
+    }
+
+    function updateAccentButtons() {
+      const us = document.getElementById("btn-acc-us");
+      const uk = document.getElementById("btn-acc-uk");
+      us.className = accentLang === "en-US"
+        ? "px-2 py-1 rounded-lg text-[11px] font-en font-bold bg-agri-gold text-agri-forest transition-colors"
+        : "px-2 py-1 rounded-lg text-[11px] font-en font-semibold text-emerald-100 hover:text-white transition-colors";
+      uk.className = accentLang === "en-GB"
+        ? "px-2 py-1 rounded-lg text-[11px] font-en font-bold bg-agri-gold text-agri-forest transition-colors"
+        : "px-2 py-1 rounded-lg text-[11px] font-en font-semibold text-emerald-100 hover:text-white transition-colors";
+    }
+
+    function pickBestVoice(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const target = langCode.toLowerCase();
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target && /Google|Natural|Samantha|Daniel|Aria/i.test(v.name)) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null
+      );
+    }
+
+    function speakText(text, triggerEl = null, rate = 0.94) {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ", 2200);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        if (speakingEl) speakingEl.classList.remove("speaking-active");
+        const u = new SpeechSynthesisUtterance(text);
+        const voice = pickBestVoice(accentLang);
+        if (voice) u.voice = voice;
+        u.lang = accentLang;
+        u.rate = rate;
+        if (triggerEl) {
+          triggerEl.classList.add("speaking-active");
+          speakingEl = triggerEl;
+        }
+        u.onend = () => { if (speakingEl) speakingEl.classList.remove("speaking-active"); hideToast(); };
+        u.onerror = () => { if (speakingEl) speakingEl.classList.remove("speaking-active"); hideToast(); };
+        const tag = accentLang === "en-GB" ? "UK" : "US";
+        showToast(`🔊 [${tag}] ${text.length > 52 ? text.slice(0, 52) + "..." : text}`);
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function stopSpeechAndHideToast() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (speakingEl) speakingEl.classList.remove("speaking-active");
+      hideToast();
+    }
+
+    function showToast(msg, autoMs = 0) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      if (autoMs > 0) window._toastTimer = setTimeout(() => box.classList.add("hidden"), autoMs);
+    }
+    function hideToast() { document.getElementById("toast-box").classList.add("hidden"); }
+
+    // =========================================================================
+    // 5. COLLAPSIBLES (POCKET CHEAT SHEET & RUBRIC)
+    // =========================================================================
+    function toggleCheatSheet() {
+      const panel = document.getElementById("cheatsheet-panel");
+      const btn = document.getElementById("btn-cheatsheet");
+      const chev = document.getElementById("cheatsheet-chev");
+      const isHidden = panel.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      chev.textContent = isHidden ? "เปิดดู ▾" : "ซ่อน ▴";
+      playSfx("click");
+    }
+
+    function toggleRubric() {
+      const panel = document.getElementById("rubric-panel");
+      const btn = document.getElementById("btn-rubric");
+      const chev = document.getElementById("rubric-chev");
+      const isHidden = panel.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      chev.textContent = isHidden ? "▾" : "▴";
+      playSfx("click");
+    }
+
+    // =========================================================================
+    // 6. RENDER PART 1 (REVEALS KEY ONLY AFTER SUBMISSION)
+    // =========================================================================
+    function renderPart1() {
+      const container = document.getElementById("p1-questions-container");
+      container.innerHTML = PART1_QUESTIONS.map((item) => {
+        const chosen = p1Selected[item.key] || "";
+        const isCorrect = isSubmitted && chosen === item.correct;
+        const isWrong = isSubmitted && chosen !== item.correct;
+
+        let cardBorder = chosen ? "border-agri-sage/50 bg-agri-sageLight/25" : "border-agri-border bg-agri-cream/40";
+        if (isCorrect) cardBorder = "border-emerald-500 bg-emerald-50/70";
+        else if (isWrong) cardBorder = "border-rose-400 bg-rose-50/60";
+
+        return `
+          <div class="rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 space-y-3 transition-all print-break-avoid">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <span class="w-7 h-7 rounded-lg ${isCorrect ? "bg-emerald-600 text-white" : isWrong ? "bg-rose-600 text-white" : chosen ? "bg-agri-sage text-white" : "bg-agri-forest text-amber-200"} font-en font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ${isSubmitted ? (isCorrect ? "✓" : "✗") : (chosen ? "✓" : item.num)}
+                </span>
+                <p class="font-en font-bold text-sm sm:text-base text-agri-charcoal">${item.num}. ${item.text}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-white border border-agri-border text-[11px] font-en font-bold text-slate-500 shrink-0">1 pt</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:pl-9">
+              ${Object.entries(item.options).map(([letter, optHtml]) => {
+                const isPicked = chosen === letter;
+                let optStyle = "border-agri-border bg-white hover:border-agri-sage hover:bg-agri-sageLight/30 text-agri-charcoal";
+                if (isSubmitted) {
+                  if (letter === item.correct) optStyle = "border-emerald-600 bg-emerald-600 text-white shadow-sm";
+                  else if (isPicked && letter !== item.correct) optStyle = "border-rose-500 bg-rose-100 text-rose-900";
+                } else if (isPicked) {
+                  optStyle = "border-agri-forest bg-agri-forest text-white shadow-sm";
+                }
+
+                return `
+                  <label onclick="choosePart1('${item.key}', '${letter}')" class="flex items-start gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition-all ${optStyle}">
+                    <input type="radio" name="p1_${item.key}" value="${letter}" ${isPicked ? "checked" : ""} class="mt-1 accent-agri-gold shrink-0" />
+                    <span class="font-en text-sm"><strong class="mr-1">${letter}.</strong> ${optHtml}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+
+            ${isSubmitted ? `
+              <div class="sm:ml-9 rounded-xl p-3 text-xs sm:text-sm ${isCorrect ? "bg-emerald-100/80 text-emerald-950" : "bg-amber-100/80 text-amber-950"} border ${isCorrect ? "border-emerald-300" : "border-amber-300"}">
+                <div class="font-bold">
+                  ${isCorrect ? "✅ ถูกต้อง! (+1 คะแนน)" : `❌ คำตอบที่ถูกต้องคือข้อ ${item.correct} (คุณเลือกข้อ ${chosen || "-"})`}
+                </div>
+                <p class="mt-0.5">${item.explanation}</p>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const p1Banner = document.getElementById("p1-result-banner");
+      if (isSubmitted) {
+        const sc = computeScores().p1Score;
+        document.getElementById("p1-result-score-text").textContent = `${sc} / 5 Points`;
+        p1Banner.classList.remove("hidden");
+      } else {
+        p1Banner.classList.add("hidden");
+      }
+    }
+
+    function choosePart1(qKey, letter) {
+      p1Selected[qKey] = letter;
+      playSfx("pop");
+      renderPart1();
+      updateHUD();
+      saveDraft();
+    }
+
+    // =========================================================================
+    // 7. RENDER PART 2 (WORD BANK CHIPS + SYNCED DROPDOWNS + POST-SUBMIT KEY)
+    // =========================================================================
+    function findNextEmptyP2Slot() {
+      for (const n of [6, 7, 8, 9, 10]) {
+        if (!p2Selected[`q${n}`]) return n;
+      }
+      return null;
+    }
+
+    function renderPart2() {
+      const usedValues = Object.values(p2Selected).filter(Boolean);
+
+      // Word Bank Chips
+      document.getElementById("p2-wordbank-chips").innerHTML = WORD_BANK.map((word) => {
+        const isUsed = usedValues.includes(word);
+        return `
+          <button type="button" ${isUsed ? "disabled" : ""} onclick="pickWordBank('${word}')" class="px-3.5 py-2 rounded-xl font-en font-bold text-xs sm:text-sm border-2 transition-all ${isUsed ? "bg-white/10 border-white/10 text-emerald-200/45 line-through cursor-not-allowed" : "bg-agri-gold border-amber-300 text-agri-forest hover:bg-amber-300 hover:scale-[1.03] shadow cursor-pointer"}">
+            ${word}
+          </button>
+        `;
+      }).join("");
+
+      // Active Slot Hint
+      document.getElementById("p2-slot-indicator").textContent = activeP2Slot
+        ? `กำลังเลือกเติม: ช่อง (${activeP2Slot})`
+        : "เติมครบทั้ง 5 ช่องแล้ว ✓";
+
+      // Dialogue Inline Slots
+      [6, 7, 8, 9, 10].forEach((n) => {
+        const btn = document.getElementById(`p2-slot-${n}`);
+        if (!btn) return;
+        const val = p2Selected[`q${n}`];
+        const expected = PART2_ANSWER_KEY[n].ans;
+
+        if (isSubmitted) {
+          const ok = val.toLowerCase() === expected.toLowerCase();
+          btn.textContent = ok ? `✓ ${val}` : `✗ ${val || "ว่าง"} → ${expected}`;
+          btn.className = ok
+            ? "blank-chip-slot bg-emerald-600 text-white border-2 border-emerald-700"
+            : "blank-chip-slot bg-rose-600 text-white border-2 border-rose-700";
+          return;
+        }
+
+        if (val) {
+          btn.textContent = `${val} ×`;
+          btn.className = "blank-chip-slot bg-agri-forest text-amber-200 border-2 border-agri-gold hover:bg-rose-700 hover:text-white shadow-xs";
+          btn.title = "คลิกเพื่อนำคำนี้คืนกลับเข้า Word Bank";
+        } else if (activeP2Slot === n) {
+          btn.textContent = "เลือกคำเติม...";
+          btn.className = "blank-chip-slot bg-agri-goldLight text-agri-terracotta border-2 border-dashed border-agri-terracotta ring-2 ring-agri-gold/40";
+          btn.title = "คลิกคำใน Word Bank เพื่อเติมลงช่องนี้";
+        } else {
+          btn.textContent = "________";
+          btn.className = "blank-chip-slot bg-white text-slate-400 border-2 border-dashed border-slate-300 hover:border-agri-sage";
+          btn.title = "คลิกเพื่อเลือกช่องนี้";
+        }
+      });
+
+      // Synced Dropdown Fallback
+      document.getElementById("p2-dropdown-container").innerHTML = [6, 7, 8, 9, 10].map((n) => {
+        const cur = p2Selected[`q${n}`];
+        return `
+          <div class="space-y-1">
+            <label for="p2-dd-${n}" class="block font-en font-bold text-xs text-agri-forest">Blank (${n})</label>
+            <select id="p2-dd-${n}" onchange="selectP2Dropdown(${n}, this.value)" class="w-full px-2.5 py-2 rounded-xl border border-agri-border bg-white font-en text-xs font-semibold">
+              <option value="">-- เลือก --</option>
+              ${WORD_BANK.map((w) => {
+                const takenOther = usedValues.includes(w) && cur !== w;
+                return `<option value="${w}" ${cur === w ? "selected" : ""} ${takenOther ? "disabled" : ""}>${w}${takenOther ? " (ใช้แล้ว)" : ""}</option>`;
+              }).join("")}
+            </select>
+          </div>
+        `;
+      }).join("");
+
+      // Post-Submit Answer Key & Explanations Panel
+      const revealBox = document.getElementById("p2-answer-reveal");
+      if (isSubmitted) {
+        const sc = computeScores().p2Score;
+        document.getElementById("p2-result-score-text").textContent = `${sc} / 5 Points`;
+        document.getElementById("p2-explanation-list").innerHTML = [6, 7, 8, 9, 10].map((n) => {
+          const u = p2Selected[`q${n}`] || "-";
+          const info = PART2_ANSWER_KEY[n];
+          const ok = u.toLowerCase() === info.ans.toLowerCase();
+          return `
+            <div class="rounded-xl p-3 border ${ok ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-rose-50 border-rose-300 text-rose-950"}">
+              <div class="font-bold font-en">
+                ${ok ? "✅" : "❌"} ข้อ (${n}): คุณเติม “${u}” ${ok ? "(+1 คะแนน)" : `→ เฉลยที่ถูกต้อง: “${info.ans}”`}
+              </div>
+              <div class="text-slate-700 mt-0.5">${info.explanation}</div>
+            </div>
+          `;
+        }).join("");
+        revealBox.classList.remove("hidden");
+      } else {
+        revealBox.classList.add("hidden");
+      }
+    }
+
+    function pickWordBank(word) {
+      let target = activeP2Slot;
+      if (!target || p2Selected[`q${target}`]) target = findNextEmptyP2Slot();
+      if (!target) return;
+      p2Selected[`q${target}`] = word;
+      activeP2Slot = findNextEmptyP2Slot();
+      playSfx("pop");
+      renderPart2();
+      updateHUD();
+      saveDraft();
+    }
+
+    function clickP2Slot(slotNum) {
+      if (p2Selected[`q${slotNum}`]) {
+        p2Selected[`q${slotNum}`] = "";
+        activeP2Slot = slotNum;
+      } else {
+        activeP2Slot = slotNum;
+      }
+      playSfx("click");
+      renderPart2();
+      updateHUD();
+      saveDraft();
+    }
+
+    function selectP2Dropdown(slotNum, val) {
+      p2Selected[`q${slotNum}`] = val;
+      activeP2Slot = findNextEmptyP2Slot();
+      playSfx("pop");
+      renderPart2();
+      updateHUD();
+      saveDraft();
+    }
+
+    function resetPart2() {
+      p2Selected = { q6: "", q7: "", q8: "", q9: "", q10: "" };
+      activeP2Slot = 6;
+      playSfx("click");
+      renderPart2();
+      updateHUD();
+      saveDraft();
+    }
+
+    // =========================================================================
+    // 8. PART 3: ROLE PILLS, SMART WRITING RADAR & LIVE HIGHLIGHT PREVIEW
+    // =========================================================================
+    function renderP3RolePills() {
+      const customVal = document.getElementById("p3CustomRole").value.trim();
+      document.getElementById("p3-role-pills").innerHTML = P3_ROLE_OPTIONS.map((r) => {
+        const active = !customVal && p3Role === r.id;
+        return `
+          <button type="button" onclick="selectP3Role('${r.id}')" class="px-3.5 py-2 rounded-xl border-2 font-en font-bold text-xs transition-all ${active ? "border-agri-forest bg-agri-forest text-amber-200 shadow-xs" : "border-agri-border bg-agri-cream hover:border-agri-sage text-agri-charcoal"}">
+            ${r.icon} ${r.id}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectP3Role(roleId) {
+      p3Role = roleId;
+      document.getElementById("p3CustomRole").value = "";
+      playSfx("click");
+      renderP3RolePills();
+      saveDraft();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function analyzeWriting(text) {
+      const clean = text.trim();
+      if (!clean) {
+        return {
+          sentenceCount: 0,
+          freqFound: [],
+          dutyFound: [],
+          vocabFound: [],
+          highlightedHtml: "",
+          radarSummary: "0 sentences | 0 freq | 0 duty | 0 vocab"
+        };
+      }
+
+      const sentences = clean.split(/[.!?]+(?:\s+|$)/).map((s) => s.trim()).filter((s) => s.length >= 4);
+      const freqFound = FREQ_ADVERBS.filter((adv) => new RegExp(`\\b${adv}\\b`, "i").test(clean));
+      const dutyFound = DUTY_STRUCTURES.filter((d) => d.regex.test(clean)).map((d) => d.label);
+
+      const vocabSet = new Set();
+      const combinedRegex = new RegExp(`(${WEEK2_VOCAB.map((v) => v.regex.source).join("|")})`, "gi");
+      const highlightedHtml = escapeHtml(clean).replace(combinedRegex, (match) => {
+        const matchObj = WEEK2_VOCAB.find((v) => new RegExp(`^(${v.regex.source})$`, "i").test(match));
+        vocabSet.add(matchObj ? matchObj.label : match.toLowerCase());
+        return `<span class="vocab-detected">${match}</span>`;
+      }).replace(/\n/g, "<br />");
+
+      const vocabFound = Array.from(vocabSet);
+      const radarSummary = `Sentences: ${sentences.length} | Freq(${freqFound.length}): ${freqFound.join(", ") || "-"} | Duty(${dutyFound.length}): ${dutyFound.join(", ") || "-"} | Vocab(${vocabFound.length}): ${vocabFound.join(", ") || "-"}`;
+
+      return {
+        sentenceCount: sentences.length,
+        freqFound,
+        dutyFound,
+        vocabFound,
+        highlightedHtml,
+        radarSummary
+      };
+    }
+
+    function updateWritingRadar() {
+      const text = document.getElementById("p3Paragraph").value;
+      const r = analyzeWriting(text);
+
+      const setPill = (id, label, pass, partial) => {
+        const el = document.getElementById(id);
+        el.textContent = label;
+        el.className = pass
+          ? "px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-emerald-100 text-emerald-800"
+          : partial
+            ? "px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-amber-100 text-amber-900"
+            : "px-2.5 py-0.5 rounded-full font-en font-bold text-xs bg-slate-100 text-slate-600";
+      };
+
+      setPill("radar-sent", `${r.sentenceCount} ประโยค`, r.sentenceCount >= 5 && r.sentenceCount <= 7, r.sentenceCount > 0);
+      setPill("radar-freq", `${r.freqFound.length} คำ`, r.freqFound.length >= 2, r.freqFound.length > 0);
+      setPill("radar-duty", `${r.dutyFound.length} โครงสร้าง`, r.dutyFound.length >= 1, false);
+      setPill("radar-vocab", `${r.vocabFound.length} คำ`, r.vocabFound.length >= 3, r.vocabFound.length > 0);
+
+      const overall = document.getElementById("radar-overall-pill");
+      const allMet = r.sentenceCount >= 5 && r.freqFound.length >= 2 && r.dutyFound.length >= 1 && r.vocabFound.length >= 3;
+      if (!text.trim()) {
+        overall.textContent = "รอข้อความ";
+        overall.className = "px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[11px]";
+      } else if (allMet) {
+        overall.textContent = "✅ ครบทุกเกณฑ์!";
+        overall.className = "px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[11px]";
+      } else {
+        overall.textContent = "กำลังตรวจสอบ...";
+        overall.className = "px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px]";
+      }
+
+      const detailPieces = [];
+      if (r.freqFound.length) detailPieces.push(`<strong>Freq:</strong> ${r.freqFound.join(", ")}`);
+      if (r.dutyFound.length) detailPieces.push(`<strong>Duty:</strong> ${r.dutyFound.join(", ")}`);
+      if (r.vocabFound.length) detailPieces.push(`<strong>Vocab:</strong> ${r.vocabFound.join(", ")}`);
+      document.getElementById("radar-details").innerHTML = detailPieces.length
+        ? detailPieces.join(" · ")
+        : "เติมคำบอกความถี่ โครงสร้างบอกหน้าที่ และคำศัพท์ Week 2 เพื่อให้ตัวชี้วัดครบสีเขียวครับ";
+
+      document.getElementById("p3-highlight-preview").innerHTML = r.highlightedHtml
+        || `<span class="text-slate-400 italic font-sans">เมื่อพิมพ์ย่อหน้าด้านบน ระบบจะขีดเส้นใต้คำศัพท์ประจำสัปดาห์ที่ตรวจพบให้ดูทันทีที่นี่...</span>`;
+
+      return r;
+    }
+
+    // =========================================================================
+    // 9. PART 4: PREP HELPERS, TELEPROMPTER, 45s TIMER & MEDIA RECORDER
+    // =========================================================================
+    function renderP4StressChips() {
+      document.getElementById("p4-stress-chips").innerHTML = P4_STRESS_ITEMS.map((item) => `
+        <button type="button" onclick="addStressChip('${item.label}', '${item.speak}', this)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-agri-goldLight border border-agri-border font-en font-bold text-xs text-agri-forest transition-colors">
+          + ${item.label} 🔊
+        </button>
+      `).join("");
+    }
+
+    function addStressChip(label, speakStr, btn) {
+      speakText(speakStr, btn);
+      const input = document.getElementById("stressedWords");
+      const cur = input.value.trim();
+      if (!cur.toLowerCase().includes(label.toLowerCase())) {
+        input.value = cur ? `${cur}, ${label}` : label;
+      }
+      updateHUD();
+      saveDraft();
+    }
+
+    function appendToField(fieldId, txt) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      el.value += txt;
+      el.focus();
+      playSfx("click");
+      updateHUD();
+      saveDraft();
+    }
+
+    function updateCoworkerHint() {
+      const text = document.getElementById("coworkerSentences").value.trim();
+      const pill = document.getElementById("coworker-check-pill");
+      if (!text) {
+        pill.textContent = "รอตรวจคำกริยา -s/-es";
+        pill.className = "px-2.5 py-0.5 rounded-full bg-white border border-agri-border text-[11px] font-bold text-slate-500";
+        return;
+      }
+      const hasThirdPerson = /\b(he|she|my\s+\w+|our\s+\w+)\b/i.test(text);
+      const verbMatches = text.match(/\b(inspects|packs|checks|grows|monitors|delivers|processes|packages|manages|starts|works|sources|coordinates|supervises|supplies|ships|sanitizes|confirms|meets|plans)\b/gi) || [];
+      if (hasThirdPerson && verbMatches.length >= 2) {
+        pill.textContent = `✅ พบคำกริยา -s/-es (${verbMatches.slice(0, 3).join(", ")})`;
+        pill.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-[11px] font-bold text-emerald-800";
+      } else {
+        pill.textContent = "💡 แนะนำใช้ He / She + กริยาเติม -s/-es อย่างน้อย 2 ประโยค";
+        pill.className = "px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900";
+      }
+    }
+
+    function getCombinedSpeechScript() {
+      const p3 = document.getElementById("p3Paragraph").value.trim();
+      const p4 = document.getElementById("coworkerSentences").value.trim();
+      return [p3, p4].filter(Boolean).join(" ");
+    }
+
+    function syncTeleprompter() {
+      const p3 = document.getElementById("p3Paragraph").value.trim();
+      const p4 = document.getElementById("coworkerSentences").value.trim();
+      const screen = document.getElementById("teleprompter-screen");
+      if (!p3 && !p4) {
+        showToast("กรุณาเขียนย่อหน้าใน Part 3 หรือประโยคเพื่อนร่วมงานใน Part 4 ก่อนนะครับ", 2400);
+        playSfx("warn");
+        return;
+      }
+      studioEngaged = true;
+      playSfx("pop");
+      screen.innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-amber-300 mb-1">My Daily Schedule (Part 3):</div>
+            <p>${p3 ? escapeHtml(p3) : '<span class="opacity-60 italic">(ยังไม่ได้เขียน Part 3)</span>'}</p>
+          </div>
+          <div class="pt-2.5 border-t border-white/15">
+            <div class="text-[11px] font-bold uppercase text-emerald-300 mb-1">Coworker's Routine (Part 4):</div>
+            <p>${p4 ? escapeHtml(p4) : '<span class="opacity-60 italic">(ยังไม่ได้เขียน 2 ประโยคเพื่อนร่วมงาน)</span>'}</p>
+          </div>
+        </div>
+      `;
+      updateHUD();
+      saveDraft();
+    }
+
+    function changeTeleprompterSize(delta) {
+      teleprompterFontSize = Math.max(13, Math.min(26, teleprompterFontSize + delta));
+      document.getElementById("teleprompter-screen").style.fontSize = teleprompterFontSize + "px";
+      playSfx("click");
+    }
+
+    function previewTeleprompterTTS() {
+      const script = getCombinedSpeechScript();
+      if (!script) {
+        showToast("กรุณาเขียนบทพูดใน Part 3 หรือ Part 4 ก่อนกดฟังไกด์ออกเสียงครับ", 2300);
+        playSfx("warn");
+        return;
+      }
+      syncTeleprompter();
+      speakText(script, document.getElementById("teleprompter-screen"), 0.88);
+    }
+
+    // 45-Second Timer (Stopwatch / Countdown)
+    function setTimerMode(mode) {
+      timerMode = mode;
+      document.getElementById("tmode-up").className = mode === "stopwatch"
+        ? "px-2 py-0.5 rounded bg-agri-gold text-agri-forest"
+        : "px-2 py-0.5 rounded text-emerald-100";
+      document.getElementById("tmode-down").className = mode === "countdown"
+        ? "px-2 py-0.5 rounded bg-agri-gold text-agri-forest"
+        : "px-2 py-0.5 rounded text-emerald-100";
+      playSfx("click");
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      let displaySecs = timerMode === "countdown" ? Math.max(0, 45 - elapsedSeconds) : elapsedSeconds;
+      const mins = String(Math.floor(displaySecs / 60)).padStart(2, "0");
+      const secs = String(displaySecs % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+
+      const pct = Math.min(100, Math.round((elapsedSeconds / 60) * 100));
+      const bar = document.getElementById("timer-progress");
+      const pill = document.getElementById("timer-zone-pill");
+      bar.style.width = pct + "%";
+
+      if (elapsedSeconds >= 35 && elapsedSeconds <= 55) {
+        bar.className = "h-full bg-emerald-400 transition-all duration-300";
+        pill.textContent = `✅ Green Zone! (${elapsedSeconds} วินาที — พอดีเกณฑ์ 35–55s)`;
+        pill.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold";
+      } else if (elapsedSeconds > 55) {
+        bar.className = "h-full bg-rose-400 transition-all duration-300";
+        pill.textContent = `⚠️ ${elapsedSeconds} วินาที (ยาวกว่า 55 วินาทีเล็กน้อย)`;
+        pill.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-bold";
+      } else {
+        bar.className = "h-full bg-agri-gold transition-all duration-300";
+        pill.textContent = `Green Zone: 35–55 วินาที (พูดไปแล้ว ${elapsedSeconds}s)`;
+        pill.className = "inline-block mt-1 px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold";
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("btn-timer-toggle");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "▶ ต่อ";
+        btn.className = "px-3.5 py-2 rounded-xl bg-agri-sage hover:bg-emerald-600 text-white font-bold text-xs transition-colors";
+      } else {
+        studioEngaged = true;
+        updateHUD();
+        timerInterval = setInterval(() => {
+          elapsedSeconds++;
+          updateTimerDisplay();
+          if (timerMode === "countdown" && elapsedSeconds === 45) {
+            playSfx("pop");
+            showToast("⏱️ ครบ 45 วินาทีแล้วครับ! (Green Zone 35–55s)", 2500);
+          }
+        }, 1000);
+        btn.textContent = "⏸ หยุด";
+        btn.className = "px-3.5 py-2 rounded-xl bg-agri-gold hover:bg-amber-400 text-agri-forest font-bold text-xs transition-colors";
+      }
+      playSfx("click");
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      elapsedSeconds = 0;
+      const btn = document.getElementById("btn-timer-toggle");
+      btn.textContent = "▶ เริ่ม";
+      btn.className = "px-3.5 py-2 rounded-xl bg-agri-sage hover:bg-emerald-600 text-white font-bold text-xs transition-colors";
+      updateTimerDisplay();
+      playSfx("click");
+    }
+
+    // MediaRecorder Browser Voice Recorder
+    async function startRecording() {
+      const statusPill = document.getElementById("rec-status-pill");
+      const helper = document.getElementById("rec-helper-text");
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        statusPill.textContent = "ไม่รองรับบนเบราว์เซอร์นี้";
+        helper.textContent = "สามารถใช้แอปบันทึกเสียงบนมือถืออัดไฟล์ MP3/M4A แล้วอัปโหลดขึ้น Google Drive แทนได้เลยครับ";
+        playSfx("warn");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordedChunks = [];
+        isRecPaused = false;
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const mime = mediaRecorder.mimeType || "audio/webm";
+          const blob = new Blob(recordedChunks, { type: mime });
+          if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
+          recordedBlobUrl = URL.createObjectURL(blob);
+
+          const player = document.getElementById("rec-audio-player");
+          player.src = recordedBlobUrl;
+          player.classList.remove("hidden");
+
+          const ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
+          const sid = (document.getElementById("studentId").value.trim() || "student").replace(/[^a-zA-Z0-9_-]/g, "");
+          const dl = document.getElementById("btn-rec-download");
+          dl.href = recordedBlobUrl;
+          dl.download = `714231_Week2_${sid}.${ext}`;
+          dl.classList.remove("hidden");
+
+          statusPill.textContent = "✅ อัดเสียงเสร็จสิ้น";
+          statusPill.className = "px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold";
+          helper.textContent = "กดฟังทบทวนเสียงท้ายคำ -s/-es แล้วกด “ดาวน์โหลดไฟล์เสียง” เพื่อนำไปอัปโหลดบน Google Drive ได้เลยครับ";
+          studioEngaged = true;
+          updateHUD();
+          saveDraft();
+        };
+
+        mediaRecorder.start();
+        document.getElementById("btn-rec-start").disabled = true;
+        document.getElementById("btn-rec-pause").disabled = false;
+        document.getElementById("btn-rec-stop").disabled = false;
+        document.getElementById("btn-rec-pause").textContent = "⏸ Pause";
+        statusPill.textContent = "🔴 กำลังอัดเสียง...";
+        statusPill.className = "px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-bold";
+
+        // Auto-start timer from 0
+        resetTimer();
+        toggleTimer();
+      } catch (err) {
+        statusPill.textContent = "ไม่ได้รับสิทธิ์ไมโครโฟน";
+        helper.textContent = "กรุณากดอนุญาตไมโครโฟนในเบราว์เซอร์ หรืออัดเสียงจากมือถือแล้วอัปโหลดลง Google Drive แทนครับ";
+        playSfx("warn");
+      }
+    }
+
+    function togglePauseRecording() {
+      if (!mediaRecorder) return;
+      const pauseBtn = document.getElementById("btn-rec-pause");
+      const statusPill = document.getElementById("rec-status-pill");
+      if (!isRecPaused && mediaRecorder.state === "recording" && typeof mediaRecorder.pause === "function") {
+        mediaRecorder.pause();
+        isRecPaused = true;
+        if (timerInterval) toggleTimer();
+        pauseBtn.textContent = "▶ Resume";
+        statusPill.textContent = "⏸ หยุดพักชั่วคราว";
+        statusPill.className = "px-2.5 py-0.5 rounded-full bg-agri-gold text-agri-forest text-[11px] font-bold";
+      } else if (isRecPaused && mediaRecorder.state === "paused" && typeof mediaRecorder.resume === "function") {
+        mediaRecorder.resume();
+        isRecPaused = false;
+        if (!timerInterval) toggleTimer();
+        pauseBtn.textContent = "⏸ Pause";
+        statusPill.textContent = "🔴 กำลังอัดเสียง...";
+        statusPill.className = "px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-bold";
+      }
+      playSfx("click");
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && (mediaRecorder.state === "recording" || mediaRecorder.state === "paused")) {
+        mediaRecorder.stop();
+      }
+      if (timerInterval) toggleTimer();
+      document.getElementById("btn-rec-start").disabled = false;
+      document.getElementById("btn-rec-pause").disabled = true;
+      document.getElementById("btn-rec-stop").disabled = true;
+      document.getElementById("btn-rec-pause").textContent = "⏸ Pause";
+      playSfx("pop");
+    }
+
+    function isValidHttpUrl(str) {
+      if (!str) return false;
+      try {
+        const u = new URL(str.trim());
+        return u.protocol === "http:" || u.protocol === "https:";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateAudioUrlBadge() {
+      const val = document.getElementById("audioLink").value.trim();
+      const el = document.getElementById("audio-url-status");
+      if (!val) {
+        el.textContent = "ต้องขึ้นต้นด้วย https://";
+        el.className = "text-xs font-bold text-slate-500";
+        return false;
+      }
+      if (isValidHttpUrl(val)) {
+        el.textContent = "✅ รูปแบบลิงก์ถูกต้องพร้อมส่ง";
+        el.className = "text-xs font-bold text-emerald-700";
+        return true;
+      }
+      el.textContent = "⚠️ ลิงก์ไม่ถูกต้อง กรุณาวางลิงก์ที่ขึ้นต้นด้วย http:// หรือ https://";
+      el.className = "text-xs font-bold text-rose-600";
+      return false;
+    }
+
+    function testOpenAudioLink() {
+      const val = document.getElementById("audioLink").value.trim();
+      if (!isValidHttpUrl(val)) {
+        playSfx("warn");
+        showToast("กรุณาวางลิงก์ที่ขึ้นต้นด้วย http:// หรือ https:// ก่อนทดสอบเปิดครับ", 2500);
+        return;
+      }
+      window.open(val, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 10. XP & RANK ENGINE (MAX 500 XP)
+    // =========================================================================
+    function updateHUD() {
+      // P1: 100 XP (5 * 20)
+      const p1DoneCount = Object.values(p1Selected).filter(Boolean).length;
+      const xpP1 = p1DoneCount * 20;
+
+      // P2: 100 XP (5 * 20)
+      const p2DoneCount = Object.values(p2Selected).filter(Boolean).length;
+      const xpP2 = p2DoneCount * 20;
+
+      // P3: 150 XP (4 planner stages * 10 = 40 + paragraph & radar up to 110)
+      const stageFilled = ["stage1", "stage2", "stage3", "stage4"].filter((id) => document.getElementById(id).value.trim().length > 1).length;
+      const p3Text = document.getElementById("p3Paragraph").value.trim();
+      const radar = analyzeWriting(p3Text);
+      let xpP3 = stageFilled * 10;
+      if (p3Text.length >= 25) xpP3 += 30;
+      if (radar.sentenceCount >= 5) xpP3 += 25;
+      if (radar.freqFound.length >= 2) xpP3 += 20;
+      if (radar.dutyFound.length >= 1) xpP3 += 15;
+      if (radar.vocabFound.length >= 3) xpP3 += 20;
+      xpP3 = Math.min(150, xpP3);
+
+      // P4: 150 XP (3 prep rows * 25 = 75 + studio 25 + valid audio URL 50)
+      const p4PrepFilled = ["coworkerSentences", "targetVerbs", "stressedWords"].filter((id) => document.getElementById(id).value.trim().length > 2).length;
+      const hasValidLink = isValidHttpUrl(document.getElementById("audioLink").value.trim());
+      const xpP4 = p4PrepFilled * 25 + (studioEngaged ? 25 : 0) + (hasValidLink ? 50 : 0);
+
+      const totalXP = xpP1 + xpP2 + xpP3 + xpP4;
+      const pct = Math.min(100, Math.round((totalXP / 500) * 100));
+
+      let rank = "🌱 Seedling Trainee";
+      if (totalXP >= 440) rank = "🏆 Agri-Master";
+      else if (totalXP >= 300) rank = "🔬 QC Coordinator";
+      else if (totalXP >= 150) rank = "🌾 Farm Specialist";
+
+      document.getElementById("hud-xp-text").textContent = `${totalXP} / 500 XP`;
+      document.getElementById("hud-xp-bar").style.width = pct + "%";
+      document.getElementById("hud-rank-badge").textContent = rank;
+
+      document.getElementById("xp-p1-badge").textContent = `⚡ ${xpP1} / 100 XP`;
+      document.getElementById("xp-p2-badge").textContent = `⚡ ${xpP2} / 100 XP`;
+      document.getElementById("xp-p3-badge").textContent = `⚡ ${xpP3} / 150 XP`;
+      document.getElementById("xp-p4-badge").textContent = `⚡ ${xpP4} / 150 XP`;
+
+      const pills = [
+        { k: "p1", label: "P1", done: p1DoneCount === 5 },
+        { k: "p2", label: "P2", done: p2DoneCount === 5 },
+        { k: "p3", label: "P3", done: p3Text.length >= 25 && radar.sentenceCount >= 5 },
+        { k: "p4", label: "P4", done: document.getElementById("coworkerSentences").value.trim().length > 5 && hasValidLink }
+      ];
+
+      pills.forEach((p) => {
+        const d = document.getElementById(`pill-${p.k}`);
+        const m = document.getElementById(`mpill-${p.k}`);
+        if (d) {
+          d.textContent = p.done ? `✓ ${p.label}` : p.label;
+          d.className = p.done
+            ? "px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-emerald-300 shadow transition-all"
+            : "px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 border border-white/15 hover:bg-white/20 transition-all";
+        }
+        if (m) {
+          m.textContent = p.done ? `✓${p.label}` : p.label;
+          m.className = p.done ? "px-2 py-0.5 rounded bg-emerald-500 text-white" : "px-2 py-0.5 rounded bg-white/10 text-emerald-100";
+        }
+      });
+
+      return { xp: totalXP, rank, radar };
+    }
+
+    // =========================================================================
+    // 11. EXACT PAYLOAD BUILDER & LOCALSTORAGE DRAFT
+    // =========================================================================
+    function computeScores() {
+      let p1Score = 0;
+      PART1_QUESTIONS.forEach((item) => {
+        if (p1Selected[item.key] === item.correct) p1Score++;
+      });
+
+      let p2Score = 0;
+      [6, 7, 8, 9, 10].forEach((n) => {
+        const u = (p2Selected[`q${n}`] || "").trim().toLowerCase();
+        if (u === PART2_ANSWER_KEY[n].ans.toLowerCase()) p2Score++;
+      });
+
+      return { p1Score, p2Score, autoTotal: p1Score + p2Score };
+    }
+
+    function buildSubmissionPayload() {
+      const hud = updateHUD();
+      const scores = computeScores();
+      const customRole = document.getElementById("p3CustomRole").value.trim();
+
+      return {
+        course: "714231-167",
+        week: "Week 2 (Dec 7, 2026)",
+        studentId: document.getElementById("studentId").value.trim(),
+        fullNameEn: document.getElementById("fullNameEn").value.trim(),
+        fullNameTh: document.getElementById("fullNameTh").value.trim(),
+        nickname: document.getElementById("nickname").value.trim(),
+        xp: hud.xp,
+        rank: hud.rank,
+        part1: {
+          q1: p1Selected.q1 || "",
+          q2: p1Selected.q2 || "",
+          q3: p1Selected.q3 || "",
+          q4: p1Selected.q4 || "",
+          q5: p1Selected.q5 || ""
+        },
+        part2: {
+          q6: p2Selected.q6 || "",
+          q7: p2Selected.q7 || "",
+          q8: p2Selected.q8 || "",
+          q9: p2Selected.q9 || "",
+          q10: p2Selected.q10 || ""
+        },
+        p1Score: scores.p1Score,
+        p2Score: scores.p2Score,
+        part3: {
+          role: customRole || p3Role,
+          stage1: document.getElementById("stage1").value.trim(),
+          stage2: document.getElementById("stage2").value.trim(),
+          stage3: document.getElementById("stage3").value.trim(),
+          stage4: document.getElementById("stage4").value.trim(),
+          paragraph: document.getElementById("p3Paragraph").value.trim(),
+          radarSummary: hud.radar.radarSummary
+        },
+        part4: {
+          coworkerSentences: document.getElementById("coworkerSentences").value.trim(),
+          targetVerbs: document.getElementById("targetVerbs").value.trim(),
+          stressedWords: document.getElementById("stressedWords").value.trim(),
+          audioLink: document.getElementById("audioLink").value.trim(),
+          durationSec: elapsedSeconds
+        }
+      };
+    }
+
+    function saveDraft() {
+      try {
+        const draft = {
+          payload: buildSubmissionPayload(),
+          customRoleInput: document.getElementById("p3CustomRole").value,
+          p3RolePreset: p3Role,
+          accentLang: accentLang,
+          studioEngaged: studioEngaged
+        };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, "0")}.${String(now.getMinutes()).padStart(2, "0")}`;
+        document.getElementById("autosave-text").textContent = `บันทึกร่างแล้ว (${hhmm})`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d || !d.payload) return;
+        const p = d.payload;
+
+        if (p.studentId) document.getElementById("studentId").value = p.studentId;
+        if (p.fullNameEn) document.getElementById("fullNameEn").value = p.fullNameEn;
+        if (p.fullNameTh) document.getElementById("fullNameTh").value = p.fullNameTh;
+        if (p.nickname) document.getElementById("nickname").value = p.nickname;
+        if (d.accentLang) accentLang = d.accentLang;
+        if (d.p3RolePreset) p3Role = d.p3RolePreset;
+        if (d.customRoleInput) document.getElementById("p3CustomRole").value = d.customRoleInput;
+        if (d.studioEngaged) studioEngaged = true;
+
+        if (p.part1) p1Selected = Object.assign({ q1: "", q2: "", q3: "", q4: "", q5: "" }, p.part1);
+        if (p.part2) p2Selected = Object.assign({ q6: "", q7: "", q8: "", q9: "", q10: "" }, p.part2);
+        activeP2Slot = findNextEmptyP2Slot() || 6;
+
+        if (p.part3) {
+          if (p.part3.stage1) document.getElementById("stage1").value = p.part3.stage1;
+          if (p.part3.stage2) document.getElementById("stage2").value = p.part3.stage2;
+          if (p.part3.stage3) document.getElementById("stage3").value = p.part3.stage3;
+          if (p.part3.stage4) document.getElementById("stage4").value = p.part3.stage4;
+          if (p.part3.paragraph) document.getElementById("p3Paragraph").value = p.part3.paragraph;
+        }
+        if (p.part4) {
+          if (p.part4.coworkerSentences) document.getElementById("coworkerSentences").value = p.part4.coworkerSentences;
+          if (p.part4.targetVerbs) document.getElementById("targetVerbs").value = p.part4.targetVerbs;
+          if (p.part4.stressedWords) document.getElementById("stressedWords").value = p.part4.stressedWords;
+          if (p.part4.audioLink) document.getElementById("audioLink").value = p.part4.audioLink;
+          if (typeof p.part4.durationSec === "number") elapsedSeconds = p.part4.durationSec;
+        }
+      } catch (e) {}
+    }
+
+    function openClearDraftModal() { document.getElementById("clear-draft-modal").classList.remove("hidden"); }
+    function closeClearDraftModal() { document.getElementById("clear-draft-modal").classList.add("hidden"); }
+    function confirmClearDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      document.getElementById("worksheet-form").reset();
+      p1Selected = { q1: "", q2: "", q3: "", q4: "", q5: "" };
+      p2Selected = { q6: "", q7: "", q8: "", q9: "", q10: "" };
+      activeP2Slot = 6;
+      p3Role = "Organic Farm Manager";
+      studioEngaged = false;
+      isSubmitted = false;
+      lastReceiptRecord = null;
+      resetTimer();
+
+      document.getElementById("submission-receipt-section").classList.add("hidden");
+      document.getElementById("status-result-box").classList.add("hidden");
+      document.getElementById("validation-error-box").classList.add("hidden");
+      document.getElementById("teleprompter-screen").innerHTML = `<span class="text-emerald-200/75 italic font-sans text-sm">กดปุ่ม “โหลดสคริปต์ P3+P4” เพื่อรวมย่อหน้า Part 3 และ 2 ประโยคเพื่อนร่วมงานจาก Part 4 มาแสดงเป็นจออ่านซ้อมพูดพร้อมปรับขนาดตัวอักษรและฟังเสียงไกด์ครับ</span>`;
+
+      renderPart1();
+      renderPart2();
+      renderP3RolePills();
+      updateWritingRadar();
+      updateCoworkerHint();
+      updateAudioUrlBadge();
+      updateHUD();
+      closeClearDraftModal();
+      showToast("ล้างร่างที่บันทึกไว้เรียบร้อยแล้ว", 2000);
+    }
+
+    // =========================================================================
+    // 12. GOOGLE APPS SCRIPT INTEGRATION (STATUS CHECK & UNIFIED POST SUBMIT)
+    // =========================================================================
+    function isAppsScriptConfigured() {
+      return (
+        typeof GOOGLE_SCRIPT_URL === "string" &&
+        GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") &&
+        !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")
+      );
+    }
+
+    async function checkSubmissionStatus() {
+      const studentId = document.getElementById("studentId").value.trim();
+      const box = document.getElementById("status-result-box");
+      box.classList.remove("hidden");
+
+      if (!studentId) {
+        box.className = "rounded-2xl p-4 text-sm border-2 border-rose-300 bg-rose-50 text-rose-900 no-print";
+        box.innerHTML = "⚠️ กรุณากรอก <strong>รหัสนักศึกษา (Student ID)</strong> ก่อนกดตรวจสอบสถานะครับ";
+        playSfx("warn");
+        return;
+      }
+
+      if (!isAppsScriptConfigured()) {
+        box.className = "rounded-2xl p-4 text-sm border-2 border-agri-gold bg-agri-goldLight text-amber-950 no-print";
+        box.innerHTML = `
+          <div class="font-bold">⚠️ ยังไม่ได้ตั้งค่าลิงก์ Google Apps Script (Web App URL)</div>
+          <p class="text-xs sm:text-sm mt-1">กรุณาให้อาจารย์ผู้สอนวางลิงก์เว็บแอปที่ลงท้ายด้วย <code class="font-en font-bold">/exec</code> ในตัวแปร <code class="font-en font-bold">GOOGLE_SCRIPT_URL</code> บนไฟล์ <code class="font-en font-bold">worksheet-7dec2026.html</code> ก่อนใช้งานตรวจสอบสถานะจริงครับ</p>
+        `;
+        playSfx("warn");
+        return;
+      }
+
+      const btn = document.getElementById("btn-check-status");
+      btn.disabled = true;
+      box.className = "rounded-2xl p-4 text-sm border border-agri-border bg-agri-cream text-slate-700 no-print";
+      box.textContent = "⏳ กำลังตรวจสอบประวัติการส่งงานจาก Google Sheets...";
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL + "?studentId=" + encodeURIComponent(studentId));
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (data.submitted || data.found) {
+          const attempts = data.attempt || data.count || 1;
+          const ts = data.submittedAt || data.timestamp || "-";
+          const autoScore = data.autoTotal !== undefined
+            ? `${data.autoTotal} / 10`
+            : (data.p1Score !== undefined && data.p2Score !== undefined)
+              ? `${Number(data.p1Score) + Number(data.p2Score)} / 10 (P1: ${data.p1Score}/5, P2: ${data.p2Score}/5)`
+              : "บันทึกแล้ว";
+          const audioOk = data.audioLink && isValidHttpUrl(data.audioLink);
+
+          box.className = "rounded-2xl p-4 text-sm border-2 border-emerald-400 bg-emerald-50 text-emerald-950 space-y-1 no-print";
+          box.innerHTML = `
+            <div class="font-bold text-emerald-800">✅ พบประวัติการส่งงานในระบบ Google Sheets แล้ว!</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs sm:text-sm pt-1">
+              <div><strong>รหัส / ชื่อ:</strong> ${escapeHtml(studentId)} ${data.fullNameTh ? `(${escapeHtml(data.fullNameTh)})` : ""}</div>
+              <div><strong>จำนวนครั้งที่ส่ง:</strong> ${escapeHtml(String(attempts))} ครั้ง</div>
+              <div><strong>ส่งล่าสุดเมื่อ:</strong> ${escapeHtml(String(ts))}</div>
+              <div><strong>คะแนน Part 1–2 (อัตโนมัติ):</strong> <span class="font-en font-bold text-emerald-800">${escapeHtml(String(autoScore))}</span></div>
+              <div class="sm:col-span-2"><strong>สถานะลิงก์ไฟล์เสียง:</strong> ${audioOk ? `<span class="text-emerald-700 font-bold">แนบลิงก์เรียบร้อยแล้ว ✓</span>` : `<span class="text-amber-700 font-bold">ยังไม่พบลิงก์เสียงที่สมบูรณ์</span>`}</div>
+            </div>
+          `;
+          playSfx("pop");
+        } else {
+          box.className = "rounded-2xl p-4 text-sm border border-agri-border bg-agri-cream text-slate-700 no-print";
+          box.innerHTML = `ℹ️ ยังไม่พบประวัติการส่งใบงานสัปดาห์ที่ 2 ของรหัส <strong class="font-en">${escapeHtml(studentId)}</strong> ในระบบ Google Sheets`;
+        }
+      } catch (err) {
+        box.className = "rounded-2xl p-4 text-sm border-2 border-rose-300 bg-rose-50 text-rose-900 no-print";
+        box.textContent = `ไม่สามารถเชื่อมต่อระบบตรวจสอบสถานะได้ในขณะนี้ (${err.message})`;
+        playSfx("warn");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleWorksheetSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("validation-error-box");
+      const errList = document.getElementById("validation-error-list");
+      errBox.classList.add("hidden");
+
+      const payload = buildSubmissionPayload();
+      const missing = [];
+
+      if (!payload.studentId) missing.push("Student ID (รหัสนักศึกษา)");
+      if (!payload.fullNameEn) missing.push("Full Name (English)");
+      if (!payload.fullNameTh) missing.push("ชื่อ-นามสกุล (ภาษาไทย)");
+      if (!payload.nickname) missing.push("Nickname (ชื่อเล่น)");
+
+      const p1Missing = PART1_QUESTIONS.filter((q) => !payload.part1[q.key]).map((q) => q.num);
+      if (p1Missing.length) missing.push(`Part 1 ยังไม่ได้เลือกคำตอบข้อ: ${p1Missing.join(", ")}`);
+
+      const p2Missing = [6, 7, 8, 9, 10].filter((n) => !payload.part2[`q${n}`]);
+      if (p2Missing.length) missing.push(`Part 2 ยังไม่ได้เติมช่องว่างหมายเลข: ${p2Missing.join(", ")}`);
+
+      if (!payload.part3.paragraph || payload.part3.paragraph.length < 20) {
+        missing.push("Part 3 ยังไม่ได้เขียน Final Paragraph (5–6 ประโยค)");
+      }
+      if (!payload.part4.coworkerSentences || payload.part4.coworkerSentences.length < 10) {
+        missing.push("Part 4 ยังไม่ได้เขียน 2 Sentences About a Coworker (He/She + V-s/-es)");
+      }
+      if (!isValidHttpUrl(payload.part4.audioLink)) {
+        missing.push("Part 4 กรุณาวางลิงก์ไฟล์เสียงที่ถูกต้อง (ขึ้นต้นด้วย http:// หรือ https://)");
+      }
+
+      if (missing.length > 0) {
+        errList.innerHTML = missing.map((m) => `<li>${escapeHtml(m)}</li>`).join("");
+        errBox.classList.remove("hidden");
+        playSfx("warn");
+        errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const submitBtn = document.getElementById("btn-submit-all");
+      const submitLabel = document.getElementById("submit-btn-text");
+      submitBtn.disabled = true;
+      submitLabel.textContent = "⏳ กำลังส่งข้อมูลทั้งหมดเข้าสู่ Google Sheets...";
+
+      const localTime = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+
+      // Demo Preview Mode if Instructor hasn't pasted Apps Script URL yet
+      if (!isAppsScriptConfigured()) {
+        submitBtn.disabled = false;
+        submitLabel.textContent = "🏆 ส่งใบงานทั้งหมดเข้าสู่ระบบ Google Sheets";
+        revealResultsAndReceipt(payload, {
+          isDemo: true,
+          timestamp: localTime,
+          attempt: 1,
+          p1Score: payload.p1Score,
+          p2Score: payload.p2Score
+        });
+        return;
+      }
+
+      // Live POST to Google Apps Script (text/plain avoids CORS preflight)
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const result = await res.json();
+
+        if (result.ok === false || result.success === false) {
+          throw new Error(result.message || "ไม่สามารถบันทึกข้อมูลได้");
+        }
+
+        revealResultsAndReceipt(payload, {
+          isDemo: false,
+          timestamp: result.submittedAt || result.timestamp || localTime,
+          attempt: result.attempt || result.count || 1,
+          p1Score: result.p1Score !== undefined ? Number(result.p1Score) : payload.p1Score,
+          p2Score: result.p2Score !== undefined ? Number(result.p2Score) : payload.p2Score
+        });
+      } catch (err) {
+        errList.innerHTML = `<li>เกิดข้อผิดพลาดในการส่งข้อมูลไปยัง Google Sheets: ${escapeHtml(err.message)} กรุณาลองกดส่งอีกครั้ง หรือกด “พิมพ์ / บันทึก PDF” เก็บสำรองไว้ก่อนครับ</li>`;
+        errBox.classList.remove("hidden");
+        playSfx("warn");
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = "🏆 ส่งใบงานทั้งหมดเข้าสู่ระบบ Google Sheets";
+      }
+    }
+
+    function revealResultsAndReceipt(payload, meta) {
+      isSubmitted = true;
+      lastReceiptRecord = { payload, meta };
+
+      // Unlock and re-render Part 1 & Part 2 with full inline Answer Keys & Explanations
+      renderPart1();
+      renderPart2();
+
+      // Populate Submission Receipt Card
+      const autoTotal = meta.p1Score + meta.p2Score;
+      document.getElementById("rcp-p1").textContent = `${meta.p1Score} / 5`;
+      document.getElementById("rcp-p2").textContent = `${meta.p2Score} / 5`;
+      document.getElementById("rcp-auto-total").textContent = `${autoTotal} / 10`;
+      document.getElementById("rcp-attempt").textContent = `#${meta.attempt}`;
+      document.getElementById("rcp-sid").textContent = payload.studentId;
+      document.getElementById("rcp-name").textContent = `${payload.fullNameTh} (${payload.fullNameEn})`;
+      document.getElementById("rcp-nick-role").textContent = `${payload.nickname} · ${payload.part3.role}`;
+      document.getElementById("rcp-timestamp").textContent = meta.timestamp;
+      document.getElementById("rcp-xp-rank").textContent = `${payload.xp} / 500 XP · ${payload.rank}`;
+
+      document.getElementById("rcp-demo-banner").classList.toggle("hidden", !meta.isDemo);
+      document.getElementById("rcp-mode-subtitle").textContent = meta.isDemo
+        ? "โหมดทดสอบแสดงผล (Demo Preview) — ปลดล็อกเฉลยและใบเสร็จตัวอย่างเรียบร้อยแล้ว"
+        : "บันทึกข้อมูลครบทั้ง 4 ตอนเข้าสู่ระบบ Google Sheets (714231-167) เรียบร้อยแล้ว!";
+
+      const receiptSec = document.getElementById("submission-receipt-section");
+      receiptSec.classList.remove("hidden");
+      receiptSec.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      playSfx("fanfare");
+      launchConfetti();
+    }
+
+    function copyReceiptText() {
+      if (!lastReceiptRecord) return;
+      const { payload, meta } = lastReceiptRecord;
+      const txt = [
+        "=== 714231-167 Worksheet 2 Submission Receipt ===",
+        `Course: ${payload.course} | ${payload.week}`,
+        `Student ID: ${payload.studentId}`,
+        `Name: ${payload.fullNameTh} (${payload.fullNameEn}) | Nickname: ${payload.nickname}`,
+        `Submitted At: ${meta.timestamp} (Attempt #${meta.attempt})`,
+        `Verified Auto Score: ${meta.p1Score + meta.p2Score}/10 (P1: ${meta.p1Score}/5, P2: ${meta.p2Score}/5)`,
+        `XP & Rank: ${payload.xp}/500 XP (${payload.rank})`,
+        `Part 3 Role: ${payload.part3.role}`,
+        `Part 3 Paragraph:\n${payload.part3.paragraph}`,
+        `Part 4 Coworker Sentences:\n${payload.part4.coworkerSentences}`,
+        `Part 4 Audio Link: ${payload.part4.audioLink}`
+      ].join("\n");
+
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("คัดลอกหลักฐานการส่งงานเรียบร้อยแล้ว!", 2200);
+      } catch (e) {
+        showToast("ไม่สามารถคัดลอกได้ กรุณากดปุ่มพิมพ์/บันทึก PDF แทนครับ", 2200);
+      }
+      document.body.removeChild(ta);
+      playSfx("click");
+    }
+
+    // =========================================================================
+    // 13. CONFETTI CELEBRATION ANIMATION
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove("hidden");
+
+      const colors = ["#1b4332", "#40916c", "#e6a817", "#c85a32", "#52b788", "#fde047"];
+      const bits = Array.from({ length: 105 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.45,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 2.6 + Math.random() * 3.5,
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 8
+      }));
+
+      let frame = 0;
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bits.forEach((b) => {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.rot += b.vr;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate((b.rot * Math.PI) / 180);
+          ctx.fillStyle = b.c;
+          ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 145) requestAnimationFrame(draw);
+        else canvas.classList.add("hidden");
+      };
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+
+      loadDraft();
+      updateAccentButtons();
+      renderPart1();
+      renderPart2();
+      renderP3RolePills();
+      renderP4StressChips();
+      updateWritingRadar();
+      updateCoworkerHint();
+      updateAudioUrlBadge();
+      updateTimerDisplay();
+      updateHUD();
+
+      const form = document.getElementById("worksheet-form");
+      form.addEventListener("input", () => {
+        renderP3RolePills();
+        updateWritingRadar();
+        updateCoworkerHint();
+        updateAudioUrlBadge();
+        updateHUD();
+        saveDraft();
+      });
+      form.addEventListener("change", () => {
+        updateHUD();
+        saveDraft();
+      });
+      form.addEventListener("submit", handleWorksheetSubmit);
+      window.addEventListener("beforeunload", stopSpeechAndHideToast);
+    });
+  </script>
+</body>
+</html>
