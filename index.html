@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriQuest Academy: Daily Routines &amp; Work Duties | 714231-167 (Week 2)</title>
+  <meta name="description" content="บทเรียนออนไลน์เพื่อการเรียนรู้ด้วยตนเอง รายวิชา 714231-167 English for Agribusiness Communication and Negotiation สัปดาห์ที่ 2 วันจันทร์ที่ 7 ธันวาคม 2569 มหาวิทยาลัยศิลปากร" />
+
+  <!-- Google Fonts: Prompt (Headings/UI), Plus Jakarta Sans (English), Sarabun (Thai Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            agri: {
+              canvas: '#FAF8F3',
+              card: '#FFFFFF',
+              emeraldDark: '#1B4332',
+              emerald: '#2D6A4F',
+              sage: '#52B788',
+              mint: '#D8F3DC',
+              terracotta: '#C85A17',
+              terraSoft: '#FFF0E6',
+              wheat: '#E6A817',
+              wheatSoft: '#FEF6DF',
+              charcoal: '#1E293B',
+              border: '#E5E0D5'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float { animation: floatSoft 3.2s ease-in-out infinite; }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 168, 23, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(230, 168, 23, 0); }
+    }
+    .cta-pulse { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+    .speaking-highlight {
+      outline: 3px solid #E6A817 !important;
+      background-color: #FEF6DF !important;
+      transition: all 0.2s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Anatomy highlights for Model Speech */
+    .hl-seq-on .tok-seq { background-color: #DBEAFE; color: #1E3A8A; padding: 1px 5px; border-radius: 6px; font-weight: 700; }
+    .hl-freq-on .tok-freq { background-color: #FEF3C7; color: #92400E; padding: 1px 5px; border-radius: 6px; font-weight: 700; }
+    .hl-duty-on .tok-duty { background-color: #FCE7F3; color: #9D174D; padding: 1px 5px; border-radius: 6px; font-weight: 700; }
+    .hl-coll-on .tok-coll { background-color: #D1FAE5; color: #065F46; padding: 1px 5px; border-radius: 6px; font-weight: 700; }
+  </style>
+</head>
+
+<body class="bg-agri-canvas text-agri-charcoal font-sans antialiased leading-relaxed selection:bg-agri-wheat selection:text-agri-emeraldDark pb-12">
+
+  <!-- ==================== CONFETTI CANVAS ==================== -->
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-[70] hidden"></canvas>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92vw] px-4 py-3 rounded-2xl bg-agri-emeraldDark text-white text-sm font-heading shadow-2xl border border-agri-wheat/70 flex items-center justify-between gap-3">
+    <span id="toast-text" class="truncate">AgriQuest Notification</span>
+    <button type="button" onclick="stopSpeechAndHideToast()" class="px-3 py-1 rounded-xl bg-agri-terracotta hover:bg-orange-700 text-white text-xs font-bold shrink-0 transition-colors">
+      ปิด / หยุดเสียง
+    </button>
+  </div>
+
+  <!-- ==================== STICKY GAME HUD HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-agri-emeraldDark/95 backdrop-blur-md text-white border-b-2 border-agri-wheat shadow-xl">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <!-- Top Row: Brand, Rank, Audio Controls & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Course Brand -->
+        <a href="#hero" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-agri-wheat to-agri-terracotta text-agri-emeraldDark flex items-center justify-center font-heading font-extrabold text-lg shadow group-hover:scale-105 transition-transform shrink-0">
+            🌾
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="font-heading font-bold text-xs sm:text-sm text-white truncate">AgriQuest Academy • 714231-167</div>
+            <div class="text-[11px] text-emerald-200 truncate">Week 2: Daily Routines &amp; Work Duties</div>
+          </div>
+        </a>
+
+        <!-- Rank Badge & Stage Pills (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2">
+          <div id="hud-rank-pill" class="px-3 py-1 rounded-full bg-white/10 border border-agri-wheat/60 text-xs font-heading font-bold text-amber-200">
+            🌱 Seedling Trainee
+          </div>
+          <nav aria-label="แผนที่ด่านบทเรียน" class="flex items-center gap-1 font-heading text-xs font-bold">
+            <a href="#stage-1" id="pill-s1" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S1</a>
+            <a href="#stage-2" id="pill-s2" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S2</a>
+            <a href="#stage-3" id="pill-s3" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S3</a>
+            <a href="#stage-4" id="pill-s4" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S4</a>
+            <a href="#stage-5" id="pill-s5" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S5</a>
+            <a href="#stage-6" id="pill-s6" class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all">S6</a>
+          </nav>
+        </div>
+
+        <!-- Audio Controls & Reset -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- US / UK Toggle -->
+          <div class="inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="เลือกสำเนียงเสียง">
+            <button type="button" id="btn-acc-us" onclick="setAccent('en-US')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-agri-wheat text-agri-emeraldDark transition-colors">US</button>
+            <button type="button" id="btn-acc-uk" onclick="setAccent('en-GB')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-emerald-100 hover:text-white transition-colors">UK</button>
+          </div>
+          <!-- Speed Toggle -->
+          <button type="button" id="btn-speed" onclick="toggleSpeed()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] sm:text-xs font-heading font-semibold text-amber-200 transition-colors" title="สลับความเร็วเสียงอ่าน">
+            🔊 <span id="speed-label">1.0x</span>
+          </button>
+          <!-- SFX Toggle -->
+          <button type="button" id="btn-sfx" onclick="toggleSfx()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] sm:text-xs font-heading font-semibold text-emerald-100 transition-colors" title="เปิด/ปิดเสียงเอฟเฟกต์เกม">
+            <span id="sfx-icon">🎵</span>
+          </button>
+          <!-- Reset Progress -->
+          <button type="button" onclick="openResetModal()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/40 text-[11px] sm:text-xs font-heading font-semibold text-rose-100 transition-colors" title="รีเซ็ตความคืบหน้า">
+            ↺ <span class="hidden sm:inline">รีเซ็ต</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: XP Progress Bar + Mobile Pills -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex-1 flex items-center gap-2.5">
+          <span id="hud-xp-label" class="font-heading font-extrabold text-xs sm:text-sm text-agri-wheat whitespace-nowrap">0 / 500 XP</span>
+          <div class="flex-1 h-2.5 bg-black/30 rounded-full overflow-hidden border border-white/15">
+            <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-agri-sage via-agri-wheat to-agri-terracotta rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <span id="hud-rank-mobile" class="lg:hidden text-[11px] font-heading font-bold text-amber-200 whitespace-nowrap">🌱 Seedling</span>
+        </div>
+
+        <!-- Mobile Stage Pills -->
+        <nav aria-label="แผนที่ด่านสำหรับมือถือ" class="flex lg:hidden items-center gap-1 overflow-x-auto no-scrollbar font-heading text-[11px] font-bold">
+          <a href="#stage-1" id="mpill-s1" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S1</a>
+          <a href="#stage-2" id="mpill-s2" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S2</a>
+          <a href="#stage-3" id="mpill-s3" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S3</a>
+          <a href="#stage-4" id="mpill-s4" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S4</a>
+          <a href="#stage-5" id="mpill-s5" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S5</a>
+          <a href="#stage-6" id="mpill-s6" class="px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0">S6</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-agri-emeraldDark via-agri-emerald to-[#173628] text-white border-b-4 border-agri-wheat">
+    <div class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-agri-wheat/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-agri-terracotta/20 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+      <!-- Top Badges -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-heading">
+        <span class="px-3 py-1 rounded-full bg-agri-wheat/25 text-amber-200 border border-agri-wheat/50 font-bold">
+          📅 วันจันทร์ที่ 7 ธันวาคม 2569 · บทเรียนออนไลน์เพื่อการเรียนรู้ด้วยตนเอง
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-emerald-100 border border-white/20 font-semibold">
+          714231-167 • Week 2
+        </span>
+        <span class="px-3 py-1 rounded-full bg-agri-terracotta/85 text-white font-bold">
+          CEFR A2–B1
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="text-xs sm:text-sm font-heading font-semibold text-emerald-200 tracking-wide">
+            สาขาวิชาธุรกิจเกษตรและผู้ประกอบการด้านอาหาร (Agribusiness and Food Entrepreneurship)
+          </div>
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            Daily Routines &amp; Work Duties<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-agri-wheat to-orange-300">
+              in Agribusiness
+            </span>
+          </h1>
+          <p class="font-heading text-base sm:text-lg text-emerald-100 font-medium">
+            การอธิบายตารางงานประจำวันและหน้าที่ความรับผิดชอบในธุรกิจเกษตรและอาหาร
+          </p>
+          <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+            ยินดีต้อนรับสู่ <strong>AgriQuest Academy</strong>! ตะลุยภารกิจทั้ง 6 ด่านเพื่ออัปเกรดทักษะการเล่ากิจวัตรการทำงาน ฝึกผันกริยาและออกเสียงท้ายคำ <strong>-s/-es</strong> พร้อมเก็บสะสมคะแนนสูงสุด <strong>500 XP</strong> ให้พร้อมก่อนทำใบงานเดี่ยวครับ
+          </p>
+
+          <!-- Instructors -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-black/20 border border-white/15 text-xs sm:text-sm">
+            <span class="text-agri-wheat font-heading font-bold">ผู้สอน:</span>
+            <span class="font-heading text-white">อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ · Mr. Brian Anderson</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#stage-1" class="cta-pulse inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-agri-wheat to-amber-400 text-agri-emeraldDark font-heading font-extrabold text-sm sm:text-base hover:brightness-105 shadow-lg transition-all">
+              <span>🚀 Start Mission (เริ่มด่านที่ 1)</span>
+            </a>
+            <a href="worksheet-7dec2026.html" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-heading font-bold text-sm sm:text-base transition-colors">
+              <span>📝 ไปที่ใบงานเดี่ยว (worksheet-7dec2026.html)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Custom SVG: Morning Farm Agribusiness Desk -->
+        <figure class="lg:col-span-5 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-4 shadow-2xl">
+          <svg viewBox="0 0 420 270" class="w-full h-auto" role="img" aria-label="ภาพโต๊ะทำงานวางแผนกิจวัตรธุรกิจเกษตรยามเช้า">
+            <!-- Warm wooden desk background -->
+            <rect x="6" y="6" width="408" height="258" rx="22" fill="#8C522B" />
+            <rect x="18" y="18" width="384" height="234" rx="16" fill="#B56E3B" />
+            <!-- Leather Desk Mat -->
+            <rect x="44" y="34" width="332" height="202" rx="14" fill="#D48C4E" stroke="#7A4420" stroke-width="2" />
+            <!-- Open Planner Notebook -->
+            <rect x="108" y="54" width="164" height="162" rx="8" fill="#FAF8F3" stroke="#1B4332" stroke-width="2.5" />
+            <line x1="190" y1="54" x2="190" y2="216" stroke="#CBD5E1" stroke-width="2" />
+            <!-- Planner Checklist Lines -->
+            <text x="122" y="80" font-family="Prompt, sans-serif" font-size="9.5" font-weight="700" fill="#1B4332">DAILY SHIFT</text>
+            <circle cx="126" cy="98" r="4" fill="#2D6A4F" /><rect x="135" y="95" width="42" height="5" rx="2.5" fill="#94A3B8" />
+            <circle cx="126" cy="116" r="4" fill="#C85A17" /><rect x="135" y="113" width="38" height="5" rx="2.5" fill="#94A3B8" />
+            <circle cx="126" cy="134" r="4" fill="#E6A817" /><rect x="135" y="131" width="45" height="5" rx="2.5" fill="#94A3B8" />
+            <circle cx="126" cy="152" r="4" fill="#2D6A4F" /><rect x="135" y="149" width="34" height="5" rx="2.5" fill="#94A3B8" />
+            <!-- Right Page Notes & QC Stamp -->
+            <text x="200" y="80" font-family="Prompt, sans-serif" font-size="9.5" font-weight="700" fill="#C85A17">QC DUTIES</text>
+            <rect x="200" y="93" width="58" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="200" y="106" width="48" height="5" rx="2.5" fill="#CBD5E1" />
+            <rect x="200" y="119" width="54" height="5" rx="2.5" fill="#CBD5E1" />
+            <circle cx="234" cy="172" r="24" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-dasharray="4 2" />
+            <text x="234" y="170" text-anchor="middle" font-family="Prompt, sans-serif" font-size="8.5" font-weight="800" fill="#2D6A4F">QC PASS</text>
+            <text x="234" y="182" text-anchor="middle" font-family="Prompt, sans-serif" font-size="7" font-weight="700" fill="#C85A17">08:00 AM</text>
+            <!-- Coffee Mug -->
+            <circle cx="326" cy="92" r="28" fill="#FAF8F3" stroke="#1B4332" stroke-width="2" />
+            <circle cx="326" cy="92" r="21" fill="#3B2314" />
+            <path d="M352 84 C364 84 364 100 352 100" fill="none" stroke="#FAF8F3" stroke-width="5" stroke-linecap="round" />
+            <!-- Fresh Herbs / Leaves Left -->
+            <ellipse cx="64" cy="78" rx="18" ry="9" transform="rotate(-30 64 78)" fill="#2D6A4F" />
+            <ellipse cx="82" cy="96" rx="16" ry="8" transform="rotate(20 82 96)" fill="#52B788" />
+            <ellipse cx="60" cy="112" rx="17" ry="8" transform="rotate(-15 60 112)" fill="#1B4332" />
+            <!-- Crate of Oranges Bottom Right -->
+            <rect x="292" y="148" width="70" height="54" rx="8" fill="#7A4420" stroke="#FAF8F3" stroke-width="1.5" />
+            <circle cx="310" cy="166" r="10" fill="#F97316" /><circle cx="328" cy="166" r="10" fill="#FB923C" /><circle cx="346" cy="166" r="10" fill="#EA580C" />
+            <circle cx="318" cy="184" r="10" fill="#EA580C" /><circle cx="337" cy="184" r="10" fill="#F97316" />
+            <!-- Floating Pen -->
+            <g transform="translate(262, 198) rotate(-35)">
+              <rect x="0" y="0" width="66" height="8" rx="4" fill="#1B4332" />
+              <polygon points="0,0 -10,4 0,8" fill="#E6A817" />
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <!-- 3 Learning Objectives Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-agri-wheat/20 border border-agri-wheat/50 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-agri-wheat" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+          </div>
+          <div>
+            <h2 class="font-heading font-bold text-sm sm:text-base text-amber-200">1. เล่าตารางงานประจำวัน</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">ใช้ <strong>Present Simple</strong> คู่คำบอกความถี่ (Adverbs of Frequency) ได้แม่นยำ</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-agri-terracotta/30 border border-orange-300/50 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-orange-200" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path stroke-linecap="round" d="M9 2h6v4H9zM9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h2 class="font-heading font-bold text-sm sm:text-base text-amber-200">2. อธิบายหน้าที่รับผิดชอบ</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">ใช้โครงสร้าง <strong>responsible for</strong>, <strong>in charge of</strong> และ <strong>duty is to</strong> ได้ถูกต้อง</p>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-agri-sage/25 border border-emerald-300/50 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg>
+          </div>
+          <div>
+            <h2 class="font-heading font-bold text-sm sm:text-base text-amber-200">3. ออกเสียงและสื่อสารชัดเจน</h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">ออกเสียงท้ายคำ <strong>-s/-es</strong> และลงน้ำหนักเสียง (Word Stress) คำศัพท์เกษตรได้ชัดเจน</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN 6-STAGE LESSON FLOW ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 space-y-10">
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 1: WARM-UP — SHIFT CLOCK CHECK-IN (+50 XP)                       -->
+    <!-- ====================================================================== -->
+    <section id="stage-1" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S1</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 1 • Warm-up Activity</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">Shift Clock Check-In — นาฬิกาชีวิตนักธุรกิจเกษตร</h2>
+          </div>
+        </div>
+        <span id="xp-s1-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 50 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-6">
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          ก่อนลุยเนื้อหาหลัก มาอุ่นเครื่องกันหน่อยครับ! ในสายงานธุรกิจเกษตรและอาหาร แต่ละตำแหน่งมี <strong>ช่วงเวลาที่ตื่นตัวที่สุด (Peak Time)</strong> แตกต่างกัน ลองดูตัวอย่างรูปแบบสั้นๆ <strong><code class="px-1.5 py-0.5 rounded bg-agri-wheatSoft text-agri-terracotta font-en font-bold">Nickname — Time — 1 Daily Activity</code></strong> แล้วกดฟังเสียงตัวอย่างทั้ง 3 คนด้านล่างได้เลยครับ
+        </p>
+
+        <!-- 3 Example Shift Badges -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" id="s1-examples"></div>
+
+        <!-- Interactive Shift Card Generator -->
+        <div class="rounded-3xl border-2 border-agri-sage/50 bg-agri-mint/25 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-agri-emerald text-white font-heading font-bold text-xs">Mini-Activity (+50 XP)</span>
+              <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-1">
+                🪪 Create Your Agribusiness Shift Card (สร้างบัตรประจำตัวกะงานของคุณ)
+              </h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Form Inputs -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="s1-nick" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">ชื่อเล่นภาษาอังกฤษ (Nickname) *</label>
+                  <input id="s1-nick" type="text" placeholder="เช่น Mint, Ice, Bank" class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-agri-emerald" />
+                </div>
+                <div>
+                  <label for="s1-time" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">ช่วงเวลาที่ตื่นตัวที่สุด (Peak Time)</label>
+                  <select id="s1-time" class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white text-sm font-en font-semibold focus:outline-none focus:ring-2 focus:ring-agri-emerald">
+                    <option value="07:00">07:00 (Early Morning)</option>
+                    <option value="09:30">09:30 (Mid-Morning)</option>
+                    <option value="13:00">13:00 (Early Afternoon)</option>
+                    <option value="15:00">15:00 (Late Afternoon)</option>
+                    <option value="18:00">18:00 (Evening)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="s1-act" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">เลือกหรือพิมพ์กิจวัตรธุรกิจเกษตร 1 อย่าง (1 Daily Activity) *</label>
+                <input id="s1-act" type="text" placeholder="เช่น check online orders / harvest organic herbs" class="w-full px-3.5 py-2.5 rounded-xl border border-agri-border bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-agri-emerald" />
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button type="button" onclick="pickS1Activity('check online orders')" class="px-2.5 py-1 rounded-full bg-white hover:bg-agri-wheatSoft border border-agri-border text-xs font-en text-slate-700">+ check online orders</button>
+                  <button type="button" onclick="pickS1Activity('inspect fresh produce')" class="px-2.5 py-1 rounded-full bg-white hover:bg-agri-wheatSoft border border-agri-border text-xs font-en text-slate-700">+ inspect fresh produce</button>
+                  <button type="button" onclick="pickS1Activity('pack food samples')" class="px-2.5 py-1 rounded-full bg-white hover:bg-agri-wheatSoft border border-agri-border text-xs font-en text-slate-700">+ pack food samples</button>
+                  <button type="button" onclick="pickS1Activity('monitor cold storage')" class="px-2.5 py-1 rounded-full bg-white hover:bg-agri-wheatSoft border border-agri-border text-xs font-en text-slate-700">+ monitor cold storage</button>
+                </div>
+              </div>
+
+              <button type="button" onclick="generateShiftCard()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-agri-terracotta hover:bg-orange-700 text-white font-heading font-bold text-sm shadow-md transition-colors">
+                ✨ Generate Card &amp; Listen (+50 XP)
+              </button>
+            </div>
+
+            <!-- Live Generated ID Badge Preview -->
+            <div class="lg:col-span-5">
+              <div id="s1-badge-card" class="rounded-3xl bg-gradient-to-br from-agri-emeraldDark to-agri-emerald text-white p-5 border-2 border-agri-wheat shadow-lg space-y-3">
+                <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+                  <span class="font-heading text-xs font-bold tracking-wider text-agri-wheat">AGRIQUEST SHIFT ID</span>
+                  <span id="s1-card-time" class="px-2.5 py-0.5 rounded-full bg-agri-wheat text-agri-emeraldDark font-en font-extrabold text-xs">07:00</span>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">🧑‍🌾</div>
+                  <div class="min-w-0">
+                    <div id="s1-card-name" class="font-en font-extrabold text-lg text-white truncate">Your Name</div>
+                    <div id="s1-card-act" class="font-en text-xs text-emerald-200 truncate">Daily agribusiness routine</div>
+                  </div>
+                </div>
+                <div id="s1-card-sentence" class="rounded-xl bg-black/25 p-3 font-en text-xs sm:text-sm text-amber-100 leading-relaxed">
+                  "กรอกชื่อและกิจวัตรแล้วกด Generate Card เพื่อสร้างประโยคแนะนำตัวและรับ 50 XP ครับ"
+                </div>
+                <button type="button" id="s1-card-listen-btn" onclick="speakGeneratedShiftCard()" class="hidden w-full py-2 rounded-xl bg-agri-wheat hover:bg-amber-400 text-agri-emeraldDark font-heading font-bold text-xs transition-colors">
+                  🔊 ฟังเสียงแนะนำตัวของฉันอีกครั้ง
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 2: GRAMMAR ARENA — PRESENT SIMPLE & FREQUENCY METER (+100 XP)    -->
+    <!-- ====================================================================== -->
+    <section id="stage-2" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S2</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 2 • Grammar Arena</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">Present Simple &amp; Frequency Meter</h2>
+          </div>
+        </div>
+        <span id="xp-s2-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 100 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-8">
+        <!-- Part 2A: Present Simple Comparison -->
+        <div class="space-y-4">
+          <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">
+            2A. หลักไวยากรณ์ Present Simple: การผันคำกริยาสำหรับงานประจำวัน
+          </h3>
+          <p class="text-sm text-slate-600">
+            เวลาเล่าตารางงานที่ทำเป็นประจำทุกวันหรือทุกสัปดาห์ เราใช้ <strong>Present Simple Tense</strong> โดยมีกฎง่ายๆ แบ่งเป็น 2 กลุ่มประธานครับ:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Group 1 -->
+            <div class="rounded-2xl border-2 border-agri-emerald/30 bg-agri-mint/20 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-agri-emerald text-white font-en font-bold text-xs sm:text-sm">I / You / We / They + V.1</span>
+                <span class="text-xs font-heading font-semibold text-agri-emeraldDark">ไม่เติม -s / -es</span>
+              </div>
+              <div id="s2-group1-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="rounded-2xl border-2 border-agri-terracotta/35 bg-agri-terraSoft/65 p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-agri-terracotta text-white font-en font-bold text-xs sm:text-sm">He / She / It + V.1 (-s / -es / -ies)</span>
+                <span class="text-xs font-heading font-semibold text-agri-terracotta">เอกพจน์ต้องผัน!</span>
+              </div>
+              <div id="s2-group2-list" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- Question & Negative Callout -->
+          <div class="rounded-2xl bg-agri-wheatSoft border border-agri-wheat/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 text-sm">
+              <div class="font-heading font-bold text-agri-emeraldDark">💡 กฎทองของรูปคำถามและปฏิเสธ (Do / Does + กริยารูปเดิม)</div>
+              <p class="text-slate-700 text-xs sm:text-sm">
+                เมื่อมีคำว่า <strong>Do / Does</strong> เข้ามาช่วยแล้ว กริยาแท้ต้อง <strong>ถอด -s/-es ออกเป็นรูปเดิมเสมอ</strong> เช่น
+                <span class="font-en font-bold text-agri-terracotta">“Does the farm deliver daily?”</span> <span class="text-slate-500">(ไม่ใช่ delivers)</span>
+              </p>
+            </div>
+            <button type="button" onclick="speakText('Does the farm deliver daily?', this)" class="px-3.5 py-2 rounded-xl bg-agri-emeraldDark text-agri-wheat hover:bg-agri-emerald font-heading font-bold text-xs shrink-0 transition-colors">
+              🔊 ฟังตัวอย่าง
+            </button>
+          </div>
+        </div>
+
+        <!-- Part 2B: Interactive Frequency Gauge -->
+        <div class="space-y-4">
+          <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">
+            2B. มาตรวัดคำบอกความถี่ (Adverbs of Frequency Gauge)
+          </h3>
+          <p class="text-sm text-slate-600">คลิกที่แต่ละแถบเปอร์เซ็นต์เพื่อฟังตัวอย่างประโยคในงานธุรกิจเกษตรครับ</p>
+
+          <div id="s2-freq-bars" class="space-y-2.5"></div>
+
+          <!-- Position Golden Rule -->
+          <div class="rounded-2xl bg-slate-50 border border-agri-border p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="bg-white rounded-xl p-3 border border-agri-border">
+              <div class="font-heading font-bold text-agri-emerald">1. วางหน้ากริยาแท้</div>
+              <div class="font-en text-slate-700 mt-0.5">We <strong>usually harvest</strong> at 6:00 a.m.</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-agri-border">
+              <div class="font-heading font-bold text-agri-terracotta">2. วางหลัง Verb to be</div>
+              <div class="font-en text-slate-700 mt-0.5">The cold room <strong>is never</strong> messy.</div>
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-agri-border">
+              <div class="font-heading font-bold text-amber-700">3. วลีเวลาวางท้ายประโยค</div>
+              <div class="font-en text-slate-700 mt-0.5">...supply organic herbs <strong>twice a week</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Game 2: QC Grammar Inspector (+100 XP) -->
+        <div class="rounded-3xl border-2 border-agri-terracotta/40 bg-agri-terraSoft/40 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <!-- Inline SVG QC Stamp Icon -->
+              <svg viewBox="0 0 56 56" class="w-12 h-12 shrink-0" role="img" aria-label="ตรายางตรวจสอบคุณภาพ QC">
+                <circle cx="28" cy="28" r="25" fill="#1B4332" stroke="#E6A817" stroke-width="2.5" stroke-dasharray="5 3" />
+                <text x="28" y="26" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="800" fill="#E6A817">QC</text>
+                <text x="28" y="38" text-anchor="middle" font-family="Prompt, sans-serif" font-size="8" font-weight="700" fill="#D8F3DC">CHECK</text>
+              </svg>
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-agri-terracotta text-white font-heading font-bold text-xs">Mini-Game 2 • +25 XP / ข้อ (+100 XP)</span>
+                <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-0.5">
+                  🔍 QC Grammar Inspector — เกมตรวจคุณภาพประโยค
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600">สวมบทเจ้าหน้าที่ QC ตรวจประโยคทั้ง 4 ข้อว่า <strong>ผ่านมาตรฐาน (ถูกต้อง)</strong> หรือ <strong>พบจุดบกพร่อง (ต้องแก้ไข)</strong> ครับ</p>
+              </div>
+            </div>
+            <span id="qc-score-pill" class="px-3.5 py-1.5 rounded-xl bg-white border border-agri-terracotta/30 font-heading font-bold text-xs sm:text-sm text-agri-terracotta">
+              ตรวจผ่านแล้ว: 0 / 4 ข้อ
+            </span>
+          </div>
+
+          <div id="qc-game-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 3: SOUND LAB — PHONETICS STUDIO (+100 XP)                        -->
+    <!-- ====================================================================== -->
+    <section id="stage-3" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S3</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 3 • Phonetics Studio</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">ห้องแล็บเสียงท้ายคำ -s/-es และจุดเน้นเสียง (Word Stress)</h2>
+          </div>
+        </div>
+        <span id="xp-s3-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 100 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-8">
+        <!-- Part 3A: -s/-es Ending Sounds -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">
+              3A. การออกเสียงท้ายคำกริยา -s และ -es (3 เสียงหลัก)
+            </h3>
+            <span class="px-3 py-1 rounded-full bg-agri-wheatSoft border border-agri-wheat/50 text-xs font-heading font-bold text-agri-terracotta">
+              ✋ เคล็ดลับ: เอามือแตะลำคอตอนออกเสียงพยัญชนะท้าย!
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="s3-sound-pods"></div>
+
+          <!-- Mini-Game 3A: Sound Sorter Challenge (+60 XP) -->
+          <div class="rounded-3xl border-2 border-agri-emerald/35 bg-agri-mint/20 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-agri-emerald text-white font-heading font-bold text-xs">Mini-Game 3A (+60 XP)</span>
+                <h4 class="font-heading font-bold text-base sm:text-lg text-agri-emeraldDark mt-1">
+                  🎛️ Sound Sorter Challenge — แยกกล่องเสียงท้ายคำ 6 คำ
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  1) แตะเลือกคำกริยาด้านล่าง (กด 🔊 เพื่อฟังเสียงได้) → 2) แตะกล่องเสียง <strong>/s/</strong>, <strong>/z/</strong> หรือ <strong>/ɪz/</strong> ที่ตรงกันครับ
+                </p>
+              </div>
+              <button type="button" onclick="resetSoundSorter()" class="px-3 py-1.5 rounded-xl bg-white border border-agri-border hover:bg-slate-100 text-xs font-heading font-bold text-slate-700">
+                ↻ เล่นใหม่
+              </button>
+            </div>
+
+            <!-- Unsorted Verb Chips -->
+            <div id="sorter-bank" class="flex flex-wrap gap-2 min-h-[48px] p-3 rounded-2xl bg-white border border-agri-border items-center"></div>
+
+            <!-- 3 Target Buckets -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" id="sorter-buckets"></div>
+            <div id="sorter-feedback" class="hidden rounded-xl p-3 text-xs sm:text-sm font-heading font-semibold border"></div>
+          </div>
+        </div>
+
+        <!-- Part 3B: Word Stress & Meaning Changer -->
+        <div class="space-y-4 pt-2 border-t border-agri-border">
+          <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">
+            3B. การลงน้ำหนักเสียงคำศัพท์เฉพาะทาง (Word Stress)
+          </h3>
+          <p class="text-sm text-slate-600">
+            จุดวงกลมใหญ่ (<strong>●</strong>) คือพยางค์ที่ต้องออกเสียงหนักและชัดเจนกว่าพยางค์อื่น คลิกฟังและออกเสียงตามได้เลยครับ
+          </p>
+
+          <!-- 4 Standard Stress Cards -->
+          <div id="s3-stress-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+          <!-- 2 Special Highlight Cards: PRO-duce vs pro-DUCE & SCHED-ule US vs UK -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-2xl border-2 border-agri-terracotta/40 bg-agri-terraSoft/50 p-5 space-y-3">
+              <div class="text-xs font-heading font-bold text-agri-terracotta uppercase">⚡ จุดเน้นเสียงที่เปลี่ยนความหมาย!</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-xl p-3.5 border border-agri-border space-y-1.5" data-speak-target>
+                  <div class="flex items-center justify-between">
+                    <span class="font-en font-extrabold text-base text-agri-emeraldDark">PRO-duce</span>
+                    <button type="button" onclick="speakText('fresh produce', this)" class="px-2 py-1 rounded-lg bg-agri-wheatSoft hover:bg-agri-wheat text-xs font-bold">🔊</button>
+                  </div>
+                  <div class="text-sm font-bold text-agri-terracotta tracking-widest">● ○</div>
+                  <div class="text-xs text-slate-700"><strong>คำนาม (Noun):</strong> ผลผลิตทางการเกษตร</div>
+                </div>
+                <div class="bg-white rounded-xl p-3.5 border border-agri-border space-y-1.5" data-speak-target>
+                  <div class="flex items-center justify-between">
+                    <span class="font-en font-extrabold text-base text-agri-emeraldDark">pro-DUCE</span>
+                    <button type="button" onclick="speakText('We produce healthy snacks.', this)" class="px-2 py-1 rounded-lg bg-agri-wheatSoft hover:bg-agri-wheat text-xs font-bold">🔊</button>
+                  </div>
+                  <div class="text-sm font-bold text-agri-emerald tracking-widest">○ ●</div>
+                  <div class="text-xs text-slate-700"><strong>คำกริยา (Verb):</strong> ผลิตสินค้า</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-agri-wheat/60 bg-agri-wheatSoft/60 p-5 space-y-3">
+              <div class="text-xs font-heading font-bold text-amber-800 uppercase">🌍 เปรียบเทียบสำเนียง US vs UK</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-en font-extrabold text-xl text-agri-emeraldDark">SCHED-ule <span class="text-sm font-normal text-slate-600">(ตารางงาน)</span></div>
+                  <div class="text-xs sm:text-sm text-slate-700 mt-1">
+                    อเมริกัน: <code class="font-en font-bold text-agri-emerald">/ˈskedʒuːl/</code> (สเกด-จูล) · อังกฤษ: <code class="font-en font-bold text-agri-terracotta">/ˈʃedjuːl/</code> (เชด-ยูล)
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="speakTextWithAccent('schedule', 'en-US', this)" class="px-3.5 py-2 rounded-xl bg-agri-emeraldDark text-white hover:bg-agri-emerald font-heading font-bold text-xs">🇺🇸 ฟัง US</button>
+                  <button type="button" onclick="speakTextWithAccent('schedule', 'en-GB', this)" class="px-3.5 py-2 rounded-xl bg-agri-terracotta text-white hover:bg-orange-700 font-heading font-bold text-xs">🇬🇧 ฟัง UK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini-Game 3B: Stress Tap Quiz (+40 XP) -->
+          <div class="rounded-3xl border-2 border-agri-wheat/60 bg-agri-wheatSoft/40 p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-agri-wheat text-agri-emeraldDark font-heading font-bold text-xs">Mini-Game 3B (+40 XP)</span>
+              <h4 class="font-heading font-bold text-base sm:text-lg text-agri-emeraldDark mt-1">
+                🎯 Stress Tap Quiz — ทดสอบจุดเน้นเสียง 2 ข้อไวๆ
+              </h4>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Question 1 -->
+              <div class="rounded-2xl bg-white border border-agri-border p-4 space-y-3">
+                <div class="font-heading font-bold text-sm text-agri-emeraldDark">
+                  ข้อ 1: ถ้าต้องการพูดว่า “ตรวจผลผลิตเกษตรสด (fresh ___)” ต้องออกเสียงเน้นแบบใด?
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="answerStressQuiz(1, 'PRO-duce')" id="sq1-a" class="flex-1 px-3 py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">PRO-duce (● ○)</button>
+                  <button type="button" onclick="answerStressQuiz(1, 'pro-DUCE')" id="sq1-b" class="flex-1 px-3 py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">pro-DUCE (○ ●)</button>
+                </div>
+                <div id="sq1-fb" class="hidden text-xs font-heading p-2.5 rounded-xl"></div>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="rounded-2xl bg-white border border-agri-border p-4 space-y-3">
+                <div class="font-heading font-bold text-sm text-agri-emeraldDark">
+                  ข้อ 2: แตะเลือกพยางค์ที่ต้องลงน้ำหนักเสียง (Stress) ของคำว่า <span class="font-en text-agri-terracotta">responsible</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" onclick="answerStressQuiz(2, 're')" id="sq2-re" class="py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">re</button>
+                  <button type="button" onclick="answerStressQuiz(2, 'spon')" id="sq2-spon" class="py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">spon</button>
+                  <button type="button" onclick="answerStressQuiz(2, 'si')" id="sq2-si" class="py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">si</button>
+                  <button type="button" onclick="answerStressQuiz(2, 'ble')" id="sq2-ble" class="py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors">ble</button>
+                </div>
+                <div id="sq2-fb" class="hidden text-xs font-heading p-2.5 rounded-xl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 4: SUPPLY CHAIN VOCAB VAULT (+100 XP)                            -->
+    <!-- ====================================================================== -->
+    <section id="stage-4" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S4</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 4 • Supply Chain Vocab Vault</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">คลังคำศัพท์และคำร่วมธุรกิจเกษตรและอาหาร</h2>
+          </div>
+        </div>
+        <span id="xp-s4-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 100 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-7">
+        <!-- Tabs: Collocations vs Workplace Vocab -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="vtab-coll" onclick="switchVocabTab('coll')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-emeraldDark text-white shadow-sm transition-colors">
+            🔗 6 คำร่วมสายงานห่วงโซ่อาหาร (Core Collocations)
+          </button>
+          <button type="button" id="vtab-work" onclick="switchVocabTab('work')" class="px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-canvas text-slate-700 border border-agri-border hover:bg-agri-wheatSoft transition-colors">
+            🏢 6 คำศัพท์สำคัญในที่ทำงาน (Workplace Vocabulary)
+          </button>
+        </div>
+
+        <!-- Tab 1 Panel -->
+        <div id="vpanel-coll" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Tab 2 Panel -->
+        <div id="vpanel-work" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Mini-Game 4: Supply Chain Match Blitz (+100 XP) -->
+        <div class="rounded-3xl border-2 border-agri-emerald/35 bg-agri-mint/20 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-agri-emerald text-white font-heading font-bold text-xs">Mini-Game 4 (+100 XP)</span>
+              <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-1">
+                ⚡ Supply Chain Match Blitz — เกมจับคู่คำศัพท์ไว 6 คู่
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">แตะเลือกคำภาษาอังกฤษฝั่งซ้าย แล้วแตะจับคู่กับความหมายภาษาไทยฝั่งขวาให้ครบ 6 คู่ครับ</p>
+            </div>
+            <div class="flex items-center gap-2 font-heading text-xs sm:text-sm">
+              <span id="match-progress-pill" class="px-3 py-1.5 rounded-xl bg-white border border-agri-emerald/30 font-bold text-agri-emeraldDark">จับคู่แล้ว: 0 / 6</span>
+              <span id="match-streak-pill" class="px-3 py-1.5 rounded-xl bg-agri-wheatSoft border border-agri-wheat/60 font-bold text-agri-terracotta">🔥 Streak: 0</span>
+              <button type="button" onclick="resetMatchBlitz()" class="px-3 py-1.5 rounded-xl bg-agri-emeraldDark text-white hover:bg-agri-emerald font-semibold text-xs">↻ ใหม่</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2" id="match-en-col"></div>
+            <div class="space-y-2" id="match-th-col"></div>
+          </div>
+          <div id="match-win-banner" class="hidden rounded-2xl bg-emerald-100 border border-emerald-400 p-4 text-center font-heading font-bold text-emerald-900 text-sm">
+            🎉 ยอดเยี่ยม! จับคู่คำศัพท์ห่วงโซ่อาหารครบทั้ง 6 คู่ รับเต็ม +100 XP!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 5: SPEAKING BLUEPRINT & MODEL SPEECH (+75 XP)                    -->
+    <!-- ====================================================================== -->
+    <section id="stage-5" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S5</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 5 • Speaking Blueprint &amp; Model Speech</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">โครงสร้างเล่าตารางงาน 4 ขั้นตอน + ตัวอย่างบทพูด</h2>
+          </div>
+        </div>
+        <span id="xp-s5-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 75 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-8">
+        <!-- Part 5A: 4-Step Daily Timeline -->
+        <div class="space-y-4">
+          <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">5A. ไทม์ไลน์เล่าตารางงานและหน้าที่ 4 ขั้นตอน</h3>
+          <div id="s5-timeline-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+          <!-- Warning Callout -->
+          <div class="rounded-2xl bg-rose-50 border-2 border-rose-200 p-4 flex items-start gap-3 text-sm">
+            <span class="text-xl shrink-0">⚠️</span>
+            <div>
+              <div class="font-heading font-bold text-rose-800">จุดที่นักศึกษามักพลาดบ่อย (Grammar Alert!)</div>
+              <p class="text-xs sm:text-sm text-rose-900 mt-0.5">
+                • <strong>responsible for</strong> / <strong>in charge of</strong> (ลงท้ายด้วยบุพบท for, of) ต้องตามด้วย <strong>คำนาม หรือ V-ing</strong> เช่น <em>responsible for <u>conducting</u> QC</em><br />
+                • <strong>My main duty is to</strong> (ลงท้ายด้วย to) ต้องตามด้วย <strong>กริยารูปเดิม V.1</strong> เช่น <em>My main duty is to <u>monitor</u> inventory</em>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 5B: Interactive Sentence Builder Workshop (+40 XP) -->
+        <div class="rounded-3xl border-2 border-agri-wheat/60 bg-agri-wheatSoft/35 p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-agri-wheat text-agri-emeraldDark font-heading font-bold text-xs">Workshop 5B (+40 XP)</span>
+            <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-1">
+              🛠️ Sentence Builder Workshop — ประกอบบทพูดตารางงานของคุณเอง
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">เลือกตัวเลือกแต่ละช่วงเวลา ระบบจะผันรูปกริยา (V-ing / V.1) ให้ถูกต้องตามโครงสร้างโดยอัตโนมัติ แล้วกดฟังเสียงซ้อมพูดได้เลยครับ</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <div>
+              <label for="sb-time" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">1. เวลาเริ่มงาน (Start Time)</label>
+              <select id="sb-time" onchange="updateSentenceBuilder()" class="w-full px-3 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm">
+                <option value="7:00 a.m.">7:00 a.m.</option>
+                <option value="8:00 a.m." selected>8:00 a.m.</option>
+                <option value="8:30 a.m.">8:30 a.m.</option>
+                <option value="9:00 a.m.">9:00 a.m.</option>
+              </select>
+            </div>
+            <div>
+              <label for="sb-morning" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">2. งานช่วงเช้า (V.1)</label>
+              <select id="sb-morning" onchange="updateSentenceBuilder()" class="w-full px-3 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm">
+                <option value="inspect fresh produce">inspect fresh produce</option>
+                <option value="check online orders">check online orders</option>
+                <option value="source raw materials">source raw materials</option>
+                <option value="sanitize food equipment">sanitize food equipment</option>
+              </select>
+            </div>
+            <div>
+              <label for="sb-duty-type" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">3. โครงสร้างบอกหน้าที่</label>
+              <select id="sb-duty-type" onchange="updateSentenceBuilder()" class="w-full px-3 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm">
+                <option value="responsible">I am responsible for (+ V-ing)</option>
+                <option value="incharge">I am in charge of (+ V-ing)</option>
+                <option value="duty">My main duty is to (+ V.1)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sb-duty-act" class="block font-heading text-xs font-bold text-agri-emeraldDark mb-1">4. หน้าที่หลัก (Duty Action)</label>
+              <select id="sb-duty-act" onchange="updateSentenceBuilder()" class="w-full px-3 py-2.5 rounded-xl border border-agri-border bg-white font-en text-sm">
+                <option value="0">conducting / conduct quality control</option>
+                <option value="1">monitoring / monitor cold storage</option>
+                <option value="2">processing / process purchase orders</option>
+                <option value="3">coordinating / coordinate with suppliers</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-agri-emeraldDark text-white p-4 sm:p-5 space-y-3">
+            <div class="text-xs font-heading font-bold text-agri-wheat uppercase">🎙️ Your Custom Agribusiness Script:</div>
+            <p id="sb-output" class="font-en text-sm sm:text-base leading-relaxed text-emerald-50"></p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="listenCustomScript()" class="px-4 py-2 rounded-xl bg-agri-wheat hover:bg-amber-400 text-agri-emeraldDark font-heading font-bold text-xs sm:text-sm transition-colors">
+                🔊 Listen to My Script (+40 XP)
+              </button>
+              <button type="button" onclick="copyCustomScript()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-heading font-semibold text-xs sm:text-sm transition-colors">
+                📋 คัดลอกสคริปต์
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 5C: Model Speech with Color-Coded Anatomy Toggle (+35 XP) -->
+        <div class="rounded-3xl border-2 border-agri-emerald/35 bg-agri-canvas p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-agri-emerald text-white font-heading font-bold text-xs">Model Speech 5C (+35 XP)</span>
+              <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-1">
+                🍊 ตัวอย่างบทพูด: ผู้ประสานงานคุณภาพ (Quality Coordinator)
+              </h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="playModelSpeech(1.0)" class="px-3.5 py-2 rounded-xl bg-agri-emeraldDark text-agri-wheat hover:bg-agri-emerald font-heading font-bold text-xs transition-colors">
+                ▶ ฟังปกติ (1.0x)
+              </button>
+              <button type="button" onclick="playModelSpeech(0.8)" class="px-3.5 py-2 rounded-xl bg-agri-terracotta text-white hover:bg-orange-700 font-heading font-bold text-xs transition-colors">
+                🐢 ฟังช้าฝึกพูดตาม (0.8x)
+              </button>
+            </div>
+          </div>
+
+          <!-- Anatomy Toggle Chips -->
+          <div class="flex flex-wrap items-center gap-2 text-xs font-heading">
+            <span class="font-bold text-slate-600">เปิดสีวิเคราะห์โครงสร้าง:</span>
+            <button type="button" onclick="toggleAnatomy('seq')" id="anat-seq" class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 border border-blue-300 font-bold">✓ Sequencing (คำเชื่อมเวลา)</button>
+            <button type="button" onclick="toggleAnatomy('freq')" id="anat-freq" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold">✓ Frequency (ความถี่)</button>
+            <button type="button" onclick="toggleAnatomy('duty')" id="anat-duty" class="px-3 py-1 rounded-full bg-pink-100 text-pink-900 border border-pink-300 font-bold">✓ Duty Structure (โครงสร้างหน้าที่)</button>
+            <button type="button" onclick="toggleAnatomy('coll')" id="anat-coll" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold">✓ Collocations (คำร่วมเกษตร)</button>
+          </div>
+
+          <!-- Speech Card -->
+          <div id="model-speech-box" class="hl-seq-on hl-freq-on hl-duty-on hl-coll-on rounded-2xl bg-white border border-agri-border p-5 space-y-3" data-speak-target>
+            <p class="font-en text-base sm:text-lg leading-loose text-agri-charcoal">
+              “I work as a quality coordinator at a local fruit snack brand. I <span class="tok-freq">usually</span> start work at 8:00 a.m. <span class="tok-seq">First,</span> I <span class="tok-coll">inspect fresh produce</span> from local farms. <span class="tok-seq">Next,</span> I am <span class="tok-duty">responsible for conducting</span> <span class="tok-coll">quality control</span> in the packaging room. <span class="tok-seq">In the afternoon,</span> I <span class="tok-coll">monitor inventory</span> and <span class="tok-coll">coordinate with suppliers</span> <span class="tok-seq">before finishing</span> at 5:00 p.m.”
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 pt-2 border-t border-agri-border">
+              <strong>คำแปล:</strong> ฉันทำงานเป็นผู้ประสานงานคุณภาพที่แบรนด์ขนมผลไม้ท้องถิ่น ปกติเริ่มงานเวลา 8:00 น. ขั้นแรกฉันตรวจผลผลิตสดจากฟาร์มท้องถิ่น ถัดมาฉันรับผิดชอบการตรวจควบคุมคุณภาพในห้องบรรจุภัณฑ์ ช่วงบ่ายฉันตรวจสต็อกสินค้าคงคลังและประสานงานกับผู้จัดส่งวัตถุดิบก่อนเลิกงานเวลา 17:00 น.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-slate-500">เคล็ดลับ: กดปุ่ม <strong>🐢 ฟังช้า (0.8x)</strong> แล้วออกเสียงตามให้ครบทุกคำเพื่อฝึกพูดก่อนอัดเสียงจริงในใบงาน</span>
+            <button type="button" id="btn-s5-practiced" onclick="markModelSpeechPracticed()" class="px-4 py-2 rounded-xl bg-agri-emerald hover:bg-agri-emeraldDark text-white font-heading font-bold text-xs sm:text-sm transition-colors">
+              ✅ ฉันฝึกอ่านออกเสียงตามแล้ว (+35 XP)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- STAGE 6: CONVERSATION & CAREER ROLE-PLAY SIMULATOR (+75 XP)            -->
+    <!-- ====================================================================== -->
+    <section id="stage-6" class="scroll-mt-28 bg-white rounded-3xl border border-agri-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-agri-emeraldDark to-agri-emerald text-white px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-agri-wheat text-agri-emeraldDark font-heading font-extrabold text-base flex items-center justify-center shadow">S6</span>
+          <div>
+            <div class="text-xs font-heading text-emerald-200 uppercase tracking-wider font-semibold">Stage 6 • Conversation &amp; Career Role-Play</div>
+            <h2 class="font-heading text-lg sm:text-2xl font-bold">จำลองบทสนทนาจริงในห่วงโซ่อาหาร</h2>
+          </div>
+        </div>
+        <span id="xp-s6-badge" class="px-3.5 py-1 rounded-full bg-black/25 border border-white/25 font-heading font-bold text-xs text-amber-200">
+          ⚡ 0 / 75 XP
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-7">
+        <!-- Part 6A: Useful Conversation Expressions -->
+        <div class="space-y-3">
+          <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">6A. สำนวนและคำเชื่อมในบทสนทนาธุรกิจจริง</h3>
+          <p class="text-xs sm:text-sm text-slate-600">
+            <strong>หลักการสื่อสาร:</strong> ตอบรับสั้นๆ ด้วย Active Listening ก่อนถามคำถามถัดไป เพื่อสร้างบรรยากาศที่เป็นธรรมชาติครับ
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-agri-border bg-agri-canvas p-5 space-y-2.5">
+              <div class="font-heading font-bold text-sm text-agri-emerald">🗣️ Asking &amp; Sequencing (ถามและลำดับเรื่อง)</div>
+              <div id="s6-asking-list" class="space-y-2"></div>
+            </div>
+            <div class="rounded-2xl border border-agri-border bg-agri-terraSoft/45 p-5 space-y-2.5">
+              <div class="font-heading font-bold text-sm text-agri-terracotta">👂 Active Listening (ตอบรับและชวนคุยต่อ)</div>
+              <div id="s6-active-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 6B: Interactive Self-Study Role-Play Simulator (+75 XP) -->
+        <div class="rounded-3xl border-2 border-agri-emerald/40 bg-agri-mint/20 p-5 sm:p-6 space-y-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-agri-terracotta text-white font-heading font-bold text-xs">Boss Simulator (+75 XP)</span>
+            <h3 class="font-heading text-lg font-bold text-agri-emeraldDark mt-1">
+              🎭 Self-Study Role-Play Simulator — จำลองการสัมภาษณ์งานในห่วงโซ่อาหาร
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">เลือกสวมบทบาท 1 ใน 3 อาชีพธุรกิจเกษตร แล้วตอบคำถามผู้สัมภาษณ์ให้เป็นธรรมชาติครบ 3 คำถามครับ</p>
+          </div>
+
+          <!-- 3 Role Picker Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="s6-role-picker"></div>
+
+          <!-- Virtual Interview Chat Panel -->
+          <div class="rounded-2xl bg-white border-2 border-agri-border overflow-hidden shadow-sm">
+            <div class="bg-agri-emeraldDark text-white px-4 py-3 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-heading text-xs sm:text-sm font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span id="rp-header-title">Agribusiness Interview Room</span>
+              </div>
+              <button type="button" onclick="restartRoleplay()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-heading font-semibold">
+                ↻ เริ่มสัมภาษณ์ใหม่
+              </button>
+            </div>
+
+            <!-- Chat Log -->
+            <div id="rp-chat-log" class="p-4 sm:p-5 space-y-3 max-h-[380px] overflow-y-auto bg-agri-canvas/60"></div>
+
+            <!-- Response Choices -->
+            <div id="rp-choices-box" class="p-4 border-t border-agri-border bg-white space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- FINAL SECTION: MISSION COMPLETE & WEEK 2 ASSIGNMENT PREVIEW            -->
+    <!-- ====================================================================== -->
+    <section class="rounded-3xl bg-gradient-to-br from-agri-emeraldDark via-agri-emerald to-[#153527] text-white p-6 sm:p-9 shadow-xl border-2 border-agri-wheat space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-agri-wheat/25 text-amber-200 border border-agri-wheat/50 font-heading font-bold text-xs">
+            📌 Week 2 Self-Study Mission Summary
+          </span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mt-2">
+            พร้อมทำใบงานเดี่ยวสัปดาห์ที่ 2 แล้วหรือยัง?
+          </h2>
+        </div>
+        <div class="rounded-2xl bg-black/25 border border-white/15 px-4 py-2.5 text-center">
+          <div class="text-[11px] font-heading text-emerald-200">คะแนน XP ปัจจุบัน</div>
+          <div id="final-xp-display" class="font-heading font-extrabold text-xl text-agri-wheat">0 / 500 XP</div>
+        </div>
+      </div>
+
+      <!-- Assignment Breakdown (20 Raw Points = 10% TQF 3) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
+          <div class="font-heading font-bold text-agri-wheat">ตอนที่ 1–2 (10 คะแนน)</div>
+          <p class="text-emerald-50/90 text-xs sm:text-sm">แบบฝึกหัด Present Simple คำบอกความถี่ และคำร่วมธุรกิจเกษตร</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
+          <div class="font-heading font-bold text-agri-wheat">ตอนที่ 3 (6 คะแนน)</div>
+          <p class="text-emerald-50/90 text-xs sm:text-sm">เขียนตารางงานและหน้าที่ประจำวัน 5–6 ประโยคอย่างเป็นระบบ</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-1">
+          <div class="font-heading font-bold text-agri-wheat">ตอนที่ 4 (4 คะแนน)</div>
+          <p class="text-emerald-50/90 text-xs sm:text-sm">บันทึกเสียงเล่าหน้าที่งาน 45 วินาที (เน้นตรวจการออกเสียง -s/-es)</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-black/20 border border-white/15 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
+        <div class="space-y-1">
+          <div><strong class="text-agri-wheat font-heading">คะแนนรวม:</strong> 20 คะแนนดิบ (ตาม มคอ.3: การบ้าน 10%)</div>
+          <div><strong class="text-orange-300 font-heading">กำหนดส่ง:</strong> วันอาทิตย์ที่ 13 ธันวาคม 2569 เวลา 23:59 น.</div>
+        </div>
+        <div class="sm:text-right text-emerald-100">
+          <div class="font-heading font-bold text-amber-200">สัปดาห์ที่ 3 (วันจันทร์ที่ 14 ธันวาคม 2569)</div>
+          <div class="font-en text-xs">Describing People, Products, and Places</div>
+        </div>
+      </div>
+
+      <div class="text-center pt-2">
+        <a href="worksheet-7dec2026.html" class="cta-pulse inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-agri-wheat via-amber-400 to-agri-terracotta text-agri-emeraldDark font-heading font-extrabold text-base sm:text-lg hover:brightness-105 shadow-xl transition-all">
+          <span>📝 เข้าสู่ใบงานเดี่ยวสัปดาห์ที่ 2 →</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-agri-border text-center text-xs sm:text-sm text-slate-600 space-y-1">
+    <div class="font-heading font-bold text-agri-emeraldDark">
+      714231-167 English for Agribusiness Communication and Negotiation (Week 2)
+    </div>
+    <div>สาขาวิชาธุรกิจเกษตรและผู้ประกอบการด้านอาหาร · คณะสัตวศาสตร์และเทคโนโลยีการเกษตร มหาวิทยาลัยศิลปากร</div>
+    <div class="font-heading font-medium text-agri-terracotta">
+      ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ · Mr. Brian Anderson
+    </div>
+  </footer>
+
+  <!-- ==================== RESET PROGRESS MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-agri-border shadow-2xl max-w-md w-full p-6 space-y-4">
+      <h3 class="font-heading text-lg font-bold text-agri-emeraldDark">ยืนยันการรีเซ็ตความคืบหน้า?</h3>
+      <p class="text-sm text-slate-600">คะแนน XP และผลเกมทั้งหมดในบทเรียนนี้จะกลับเป็น 0 เพื่อเริ่มฝึกใหม่ตั้งแต่ด่านที่ 1 ต้องการดำเนินการต่อหรือไม่ครับ?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-agri-border bg-white text-slate-700 hover:bg-slate-100 font-heading font-semibold text-sm">ยกเลิก</button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 font-heading font-bold text-sm">ยืนยันรีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PERSISTENT STATE & CONFIG
+    // =========================================================================
+    const STORAGE_KEY = "su_714231_week2_lesson_v1";
+
+    const DEFAULT_STATE = {
+      accent: "en-US",
+      speed: 1.0,
+      sfx: true,
+      s1Done: false,
+      s1Nick: "",
+      s1Time: "07:00",
+      s1Act: "",
+      qcAnswers: {},       // { 0: true/false, ... }
+      sorterPlaced: {},    // { packs: "/s/", ... }
+      stressQuiz: {},      // { 1: true, 2: true }
+      matchSolved: [],     // array of matched ids
+      matchStreak: 0,
+      sbDone: false,
+      modelPracticed: false,
+      rpRole: "farm",
+      rpStep: 0,
+      rpCompletedSteps: 0  // max 3 (25 XP each = 75 XP)
+    };
+
+    let state = loadState();
+    let selectedSorterVerb = null;
+    let selectedMatchEn = null;
+    let activeHighlightEl = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API — SYNTHESIZED GAME CHIMES (NO EXTERNAL AUDIO FILES)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.sfx) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const beep = (freq, start, dur, vol = 0.08, wave = "sine") => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+
+        if (type === "click") {
+          beep(520, 0, 0.06, 0.05, "triangle");
+        } else if (type === "correct") {
+          beep(587.33, 0, 0.1, 0.08);
+          beep(880, 0.09, 0.16, 0.09);
+        } else if (type === "wrong") {
+          beep(230, 0, 0.14, 0.08, "sawtooth");
+          beep(185, 0.12, 0.16, 0.07, "sawtooth");
+        } else if (type === "fanfare") {
+          beep(523.25, 0, 0.11, 0.09);
+          beep(659.25, 0.1, 0.11, 0.09);
+          beep(783.99, 0.2, 0.13, 0.09);
+          beep(1046.5, 0.32, 0.34, 0.11);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. WEB SPEECH API (US / UK + 1.0x / 0.8x SHADOWING)
+    // =========================================================================
+    function getBestVoice(langCode) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const target = langCode.toLowerCase();
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target && /Google|Natural|Samantha|Daniel|Aria/i.test(v.name)) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null
+      );
+    }
+
+    function speakText(text, triggerEl = null, customRate = null) {
+      speakTextWithAccent(text, state.accent, triggerEl, customRate);
+    }
+
+    function speakTextWithAccent(text, langCode, triggerEl = null, customRate = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ", 2500);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        clearHighlight();
+        const u = new SpeechSynthesisUtterance(text);
+        const voice = getBestVoice(langCode);
+        if (voice) u.voice = voice;
+        u.lang = langCode;
+        u.rate = customRate !== null ? customRate : state.speed;
+
+        if (triggerEl) {
+          const host = triggerEl.closest("[data-speak-target]") || triggerEl;
+          host.classList.add("speaking-highlight");
+          activeHighlightEl = host;
+        }
+        u.onend = () => { clearHighlight(); hideToast(); };
+        u.onerror = () => { clearHighlight(); hideToast(); };
+
+        const accTag = langCode === "en-GB" ? "UK" : "US";
+        showToast(`🔊 [${accTag}] ${text.length > 52 ? text.slice(0, 52) + "..." : text}`);
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function clearHighlight() {
+      if (activeHighlightEl) {
+        activeHighlightEl.classList.remove("speaking-highlight");
+        activeHighlightEl = null;
+      }
+    }
+
+    function stopSpeechAndHideToast() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      clearHighlight();
+      hideToast();
+    }
+
+    function showToast(msg, autoMs = 0) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      if (autoMs > 0) {
+        window._toastTimer = setTimeout(() => box.classList.add("hidden"), autoMs);
+      }
+    }
+
+    function hideToast() {
+      document.getElementById("toast-box").classList.add("hidden");
+    }
+
+    function setAccent(acc) {
+      state.accent = acc;
+      playSfx("click");
+      updateAudioControlUI();
+      saveState();
+      showToast(`เปลี่ยนสำเนียงเป็น ${acc === "en-GB" ? "British English (UK)" : "American English (US)"}`, 1600);
+    }
+
+    function toggleSpeed() {
+      state.speed = state.speed === 1.0 ? 0.8 : 1.0;
+      playSfx("click");
+      updateAudioControlUI();
+      saveState();
+      showToast(`ปรับความเร็วเสียงเป็น ${state.speed === 0.8 ? "0.8x ช้า (ฝึกพูดตาม)" : "1.0x ปกติ"}`, 1600);
+    }
+
+    function toggleSfx() {
+      state.sfx = !state.sfx;
+      updateAudioControlUI();
+      saveState();
+      if (state.sfx) playSfx("click");
+      showToast(state.sfx ? "เปิดเสียงเอฟเฟกต์เกมแล้ว" : "ปิดเสียงเอฟเฟกต์เกมแล้ว", 1400);
+    }
+
+    function updateAudioControlUI() {
+      const us = document.getElementById("btn-acc-us");
+      const uk = document.getElementById("btn-acc-uk");
+      us.className = state.accent === "en-US"
+        ? "px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-agri-wheat text-agri-emeraldDark transition-colors"
+        : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-emerald-100 hover:text-white transition-colors";
+      uk.className = state.accent === "en-GB"
+        ? "px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-agri-wheat text-agri-emeraldDark transition-colors"
+        : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-emerald-100 hover:text-white transition-colors";
+      document.getElementById("speed-label").textContent = state.speed === 0.8 ? "0.8x" : "1.0x";
+      document.getElementById("sfx-icon").textContent = state.sfx ? "🎵" : "🔇";
+    }
+
+    // =========================================================================
+    // 4. COURSE CONTENT DATA
+    // =========================================================================
+    const S1_EXAMPLES = [
+      { time: "07:00", name: "Ploy", act: "check online orders", th: "เช็กคำสั่งซื้อออนไลน์", emoji: "📱" },
+      { time: "09:30", name: "Beam", act: "inspect fresh produce", th: "ตรวจผลผลิตสด", emoji: "🥬" },
+      { time: "15:00", name: "Ton", act: "pack food samples", th: "บรรจุตัวอย่างอาหาร", emoji: "📦" }
+    ];
+
+    const S2_GROUP1 = [
+      { en: "We source local herbs every morning.", th: "เราจัดหาสมุนไพรท้องถิ่นทุกเช้า" },
+      { en: "They pack fresh produce daily.", th: "พวกเขาบรรจุผลผลิตสดทุกวัน" },
+      { en: "We do not ship orders on Sundays.", th: "เราไม่จัดส่งคำสั่งซื้อในวันอาทิตย์" }
+    ];
+
+    const S2_GROUP2 = [
+      { en: "She monitors cold storage daily.", th: "เธอตรวจติดตามห้องเย็นทุกวัน" },
+      { en: "He supplies organic fruit to cafés.", th: "เขาจัดส่งผลไม้อินทรีย์ให้ร้านกาแฟ" },
+      { en: "The farm delivers fresh herbs at 7:00.", th: "ฟาร์มส่งสมุนไพรสดเวลา 7:00 น." }
+    ];
+
+    const S2_FREQ = [
+      { word: "always", pct: 100, color: "bg-agri-emeraldDark", en: "I always sanitize food equipment.", th: "ฉันฆ่าเชื้ออุปกรณ์อาหารเสมอ" },
+      { word: "usually", pct: 80, color: "bg-agri-emerald", en: "We usually harvest at 6:00 a.m.", th: "ปกติเราเก็บเกี่ยวเวลา 6:00 น." },
+      { word: "often", pct: 60, color: "bg-agri-sage", en: "She often meets local suppliers.", th: "เธอมักพบคู่ค้าผู้จัดส่งท้องถิ่นบ่อยๆ" },
+      { word: "sometimes", pct: 40, color: "bg-agri-wheat", en: "They sometimes test new recipes.", th: "บางครั้งพวกเขาทดลองสูตรอาหารใหม่" },
+      { word: "rarely", pct: 15, color: "bg-agri-terracotta", en: "We rarely ship on Sundays.", th: "เรานานๆ ทีจะจัดส่งสินค้าวันอาทิตย์" },
+      { word: "never", pct: 4, displayPct: 0, color: "bg-slate-600", en: "The cold room is never messy.", th: "ห้องเย็นไม่เคยรกเลย" }
+    ];
+
+    const QC_QUESTIONS = [
+      {
+        id: 0,
+        sentence: "She inspect fresh produce every morning.",
+        isCorrect: false,
+        corrected: "She inspects fresh produce every morning.",
+        explain: "ประธาน She เป็นเอกพจน์บุรุษที่ 3 กริยา inspect ต้องเติม -s เป็น inspects ครับ"
+      },
+      {
+        id: 1,
+        sentence: "The cold storage room is always clean.",
+        isCorrect: true,
+        corrected: "The cold storage room is always clean.",
+        explain: "ถูกต้องสมบูรณ์! คำบอกความถี่ always วางหลัง Verb to be (is) ได้แม่นยำครับ"
+      },
+      {
+        id: 2,
+        sentence: "He is responsible for manage online orders.",
+        isCorrect: false,
+        corrected: "He is responsible for managing online orders.",
+        explain: "หลังบุพบท for ในโครงสร้าง responsible for ต้องตามด้วยคำนามหรือ V-ing จึงต้องแก้ manage เป็น managing ครับ"
+      },
+      {
+        id: 3,
+        sentence: "Does the farm supply organic herbs twice a week?",
+        isCorrect: true,
+        corrected: "Does the farm supply organic herbs twice a week?",
+        explain: "ถูกต้องสมบูรณ์! ใช้ Does คู่กับกริยารูปเดิม supply และวางวลีบอกความถี่ twice a week ท้ายประโยคครับ"
+      }
+    ];
+
+    const SOUND_PODS = [
+      {
+        symbol: "/s/",
+        title: "เสียงไม่ก้อง (ลำคอไม่สั่น)",
+        tip: "ท้ายเสียง /p, t, k, f/ เช่น p, k, t",
+        bg: "bg-sky-50 border-sky-200",
+        badge: "bg-sky-700 text-white",
+        words: ["packs", "checks", "inspects"]
+      },
+      {
+        symbol: "/z/",
+        title: "เสียงก้อง (ลำคอสั่น)",
+        tip: "ท้ายเสียงสระ หรือพยัญชนะก้อง /r, n, l, v/",
+        bg: "bg-emerald-50 border-emerald-200",
+        badge: "bg-agri-emerald text-white",
+        words: ["grows", "monitors", "delivers"]
+      },
+      {
+        symbol: "/ɪz/",
+        title: "เสียงเสียดแทรก (เพิ่ม 1 พยางค์)",
+        tip: "ท้ายเสียง /s, z, ʃ, tʃ, dʒ/ ออกเสียง ‘อิซ’",
+        bg: "bg-amber-50 border-amber-300",
+        badge: "bg-agri-terracotta text-white",
+        words: ["processes", "packages", "manages"]
+      }
+    ];
+
+    const SORTER_VERBS = [
+      { word: "packs", target: "/s/", reason: "ลงท้ายเสียง /k/ ไม่ก้อง จึงออกเสียง /s/" },
+      { word: "monitors", target: "/z/", reason: "ลงท้ายเสียง /r/ ก้อง (ลำคอสั่น) จึงออกเสียง /z/" },
+      { word: "packages", target: "/ɪz/", reason: "ลงท้ายเสียง /dʒ/ เสียดแทรก จึงเพิ่มพยางค์เป็น /ɪz/" },
+      { word: "inspects", target: "/s/", reason: "ลงท้ายเสียง /t/ ไม่ก้อง จึงออกเสียง /s/" },
+      { word: "delivers", target: "/z/", reason: "ลงท้ายเสียง /r/ ก้อง จึงออกเสียง /z/" },
+      { word: "manages", target: "/ɪz/", reason: "ลงท้ายเสียง /dʒ/ เสียดแทรก จึงเพิ่มพยางค์เป็น /ɪz/" }
+    ];
+
+    const STRESS_WORDS = [
+      { display: "SU-per-vise", speak: "supervise", dots: "● ○ ○", th: "ควบคุมดูแลงาน" },
+      { display: "IN-ven-to-ry", speak: "inventory", dots: "● ○ ○ ○", th: "สินค้าคงคลัง" },
+      { display: "de-LIV-er-y", speak: "delivery", dots: "○ ● ○ ○", th: "การจัดส่งสินค้า" },
+      { display: "re-SPON-si-ble", speak: "responsible", dots: "○ ● ○ ○", th: "รับผิดชอบหน้าที่" }
+    ];
+
+    const CORE_COLLOCATIONS = [
+      { icon: "🌱", dept: "งานฟาร์ม", en: "harvest / inspect fresh produce", th: "เก็บเกี่ยวและตรวจผลผลิตสด" },
+      { icon: "🧺", dept: "จัดหาวัตถุดิบ", en: "source raw materials", th: "จัดหาวัตถุดิบต้นน้ำ" },
+      { icon: "🏭", dept: "การแปรรูป", en: "process / package food", th: "แปรรูปและบรรจุอาหาร" },
+      { icon: "🔬", dept: "ควบคุมคุณภาพ", en: "conduct quality control (QC)", th: "ตรวจควบคุมคุณภาพอาหาร" },
+      { icon: "📊", dept: "คลังและคำสั่งซื้อ", en: "monitor inventory / process orders", th: "ตรวจสต็อกและจัดการคำสั่งซื้อ" },
+      { icon: "🤝", dept: "คู่ค้าและจัดส่ง", en: "coordinate with suppliers", th: "ประสานงานกับผู้จัดส่งวัตถุดิบ" }
+    ];
+
+    const WORKPLACE_VOCAB = [
+      { icon: "📅", en: "typical day", th: "วันทำงานปกติทั่วไป", ex: "a typical day at work" },
+      { icon: "⏰", en: "work shift", th: "กะการทำงาน", ex: "start the morning shift" },
+      { icon: "🔥", en: "peak hours", th: "ช่วงเวลาที่งานยุ่งที่สุด", ex: "busy during peak hours" },
+      { icon: "🧾", en: "purchase order (PO)", th: "ใบสั่งซื้อสินค้า", ex: "confirm a purchase order" },
+      { icon: "❄️", en: "cold storage", th: "ห้องเย็นเก็บผลผลิต", ex: "check the cold storage" },
+      { icon: "🎯", en: "deadline", th: "กำหนดส่งงานหรือสินค้า", ex: "meet the delivery deadline" }
+    ];
+
+    const MATCH_PAIRS = [
+      { id: "m1", en: "source raw materials", th: "จัดหาวัตถุดิบต้นน้ำ" },
+      { id: "m2", en: "conduct quality control (QC)", th: "ตรวจควบคุมคุณภาพอาหาร" },
+      { id: "m3", en: "monitor inventory", th: "ตรวจสต็อกสินค้าคงคลัง" },
+      { id: "m4", en: "coordinate with suppliers", th: "ประสานงานกับผู้จัดส่งวัตถุดิบ" },
+      { id: "m5", en: "purchase order (PO)", th: "ใบสั่งซื้อสินค้า" },
+      { id: "m6", en: "cold storage", th: "ห้องเย็นเก็บผลผลิต" }
+    ];
+
+    const MATCH_TH_SHUFFLED = [
+      MATCH_PAIRS[3], MATCH_PAIRS[0], MATCH_PAIRS[5],
+      MATCH_PAIRS[1], MATCH_PAIRS[4], MATCH_PAIRS[2]
+    ];
+
+    const S5_TIMELINE = [
+      { time: "08:00", step: "เริ่มงานช่วงเช้า", pattern: "I start work at [time] and [V.1]...", ex: "I start work at 8:00 a.m. and inspect fresh produce.", accent: "bg-agri-emerald text-white" },
+      { time: "10:00", step: "หน้าที่หลัก", pattern: "I am responsible for [N / V-ing].", ex: "I am responsible for conducting quality control.", accent: "bg-agri-terracotta text-white" },
+      { time: "13:30", step: "งานรับผิดชอบ", pattern: "I am in charge of [N / V-ing].", ex: "I am in charge of monitoring cold storage.", accent: "bg-amber-600 text-white" },
+      { time: "16:30", step: "สรุปงานช่วงเย็น", pattern: "My main duty is to [V.1]...", ex: "My main duty is to coordinate with suppliers.", accent: "bg-agri-emeraldDark text-white" }
+    ];
+
+    const SB_DUTY_ACTIONS = [
+      { ing: "conducting quality control in the packaging room", base: "conduct quality control in the packaging room" },
+      { ing: "monitoring cold storage temperature", base: "monitor cold storage temperature" },
+      { ing: "processing purchase orders on time", base: "process purchase orders on time" },
+      { ing: "coordinating with local organic suppliers", base: "coordinate with local organic suppliers" }
+    ];
+
+    const MODEL_SPEECH_TEXT =
+      "I work as a quality coordinator at a local fruit snack brand. I usually start work at 8:00 a.m. First, I inspect fresh produce from local farms. Next, I am responsible for conducting quality control in the packaging room. In the afternoon, I monitor inventory and coordinate with suppliers before finishing at 5:00 p.m.";
+
+    const S6_ASKING = [
+      { en: "What does a typical day look like?", th: "วันทำงานปกติของคุณเป็นอย่างไรบ้าง?" },
+      { en: "First of all, I ... / After that, I ...", th: "อันดับแรกฉัน... / หลังจากนั้นฉัน..." },
+      { en: "Before wrapping up, I check orders.", th: "ก่อนปิดงาน ฉันจะตรวจคำสั่งซื้อ" }
+    ];
+
+    const S6_ACTIVE = [
+      { en: "That sounds quite busy!", th: "ฟังดูยุ่งน่าดูเลยนะครับ!" },
+      { en: "Really? How do you manage that?", th: "จริงเหรอครับ? คุณจัดการยังไงล่ะ?" },
+      { en: "That makes sense. What about...?", th: "เข้าใจเลยครับ แล้วเรื่อง...ล่ะ?" }
+    ];
+
+    const ROLEPLAY_DATA = {
+      farm: {
+        id: "farm",
+        icon: "🌿",
+        title: "ผู้จัดการฟาร์มอินทรีย์",
+        enTitle: "Organic Farm Manager",
+        desc: "ดูแลการเก็บเกี่ยวผลผลิตสดและส่งมอบวัตถุดิบ",
+        turns: [
+          {
+            q: "Welcome! What does a typical day at your organic farm look like?",
+            qTh: "ยินดีต้อนรับครับ วันทำงานปกติที่ฟาร์มอินทรีย์ของคุณเป็นอย่างไรบ้าง?",
+            options: [
+              { text: "First of all, I usually start at 6:00 a.m. and supervise harvesting fresh produce.", correct: true, reaction: "That sounds quite busy! Early mornings must keep the produce super fresh." },
+              { text: "I am start work 6:00 a.m. always harvest fresh produce.", correct: false, hint: "ระวัง! ไม่ใช้ am + start และต้องวาง always หน้ากริยาแท้ครับ" },
+              { text: "Yes, the farm is organic very much.", correct: false, hint: "คำถามถามถึงตารางงานประจำวัน (typical day) ควรเล่าเวลาและกิจวัตรครับ" }
+            ]
+          },
+          {
+            q: "What are your main duties, and what are you responsible for?",
+            qTh: "หน้าที่หลักของคุณคืออะไร และคุณรับผิดชอบส่วนไหนบ้าง?",
+            options: [
+              { text: "I am responsible for inspect fresh produce and pack.", correct: false, hint: "หลัง responsible for ต้องตามด้วยคำนามหรือ V-ing (inspecting) ครับ" },
+              { text: "I am responsible for inspecting fresh produce, and my main duty is to deliver herbs on time.", correct: true, reaction: "Really? How do you manage that during rainy days?" },
+              { text: "My main duty is to delivering herbs to cafés.", correct: false, hint: "หลัง duty is to ต้องตามด้วยกริยารูปเดิม V.1 (deliver) ครับ" }
+            ]
+          },
+          {
+            q: "How often do you coordinate with buyers or ship orders on Sundays?",
+            qTh: "คุณประสานงานกับผู้ซื้อบ่อยแค่ไหน และส่งของวันอาทิตย์ไหม?",
+            options: [
+              { text: "I often coordinate with local cafés, and we rarely ship orders on Sundays.", correct: true, reaction: "That makes sense! Great job balancing quality and schedule. Interview complete!" },
+              { text: "We ship rarely on Sundays and coordinate never.", correct: false, hint: "วางคำบอกความถี่ rarely / never ไว้หน้ากริยาแท้ (rarely ship) ครับ" },
+              { text: "The farm supply organic herbs every Sundays.", correct: false, hint: "ประธาน The farm เอกพจน์ ต้องผันกริยาเป็น supplies ครับ" }
+            ]
+          }
+        ]
+      },
+      snack: {
+        id: "snack",
+        icon: "🍎",
+        title: "ผู้ประกอบการขนมสุขภาพ",
+        enTitle: "Healthy Snack Entrepreneur",
+        desc: "ควบคุมมาตรฐานการแปรรูปและตรวจ QC",
+        turns: [
+          {
+            q: "Hi! What does a typical day at your healthy snack brand look like?",
+            qTh: "สวัสดีครับ วันทำงานปกติที่แบรนด์ขนมสุขภาพของคุณเป็นอย่างไร?",
+            options: [
+              { text: "First of all, I start the morning shift at 8:00 a.m. and sanitize food equipment.", correct: true, reaction: "That sounds quite busy! Hygiene is so important in food business." },
+              { text: "I starting morning shift at 8:00 a.m. every day.", correct: false, hint: "เล่ากิจวัตรประจำวันใช้ Present Simple (I start) ไม่ใช่ I starting ครับ" },
+              { text: "Healthy snacks are very delicious and sweet.", correct: false, hint: "ตอบให้ตรงคำถามเรื่องตารางงานประจำวัน (typical day) นะครับ" }
+            ]
+          },
+          {
+            q: "What are you in charge of in the production room?",
+            qTh: "ในห้องผลิตคุณรับผิดชอบดูแลงานด้านไหนบ้าง?",
+            options: [
+              { text: "I am in charge of conduct quality control.", correct: false, hint: "หลัง in charge of ต้องตามด้วยคำนามหรือ V-ing (conducting) ครับ" },
+              { text: "I am in charge of conducting quality control and packaging healthy snacks.", correct: true, reaction: "Really? How do you manage that during peak hours?" },
+              { text: "My main duty is to checking food labels.", correct: false, hint: "หลัง duty is to ต้องตามด้วย V.1 (check) ครับ" }
+            ]
+          },
+          {
+            q: "How often do you source raw materials or test new recipes?",
+            qTh: "คุณจัดหาวัตถุดิบหรือทดลองสูตรใหม่บ่อยแค่ไหน?",
+            options: [
+              { text: "We always source raw materials from local farms, and we sometimes test new recipes.", correct: true, reaction: "That makes sense! Supporting local farms is wonderful. Interview complete!" },
+              { text: "We source always raw materials and test sometimes.", correct: false, hint: "วาง always และ sometimes หน้ากริยาแท้ครับ" },
+              { text: "She always test new recipes twice a week.", correct: false, hint: "ประธาน She เอกพจน์ กริยาต้องเติม -s เป็น tests ครับ" }
+            ]
+          }
+        ]
+      },
+      delivery: {
+        id: "delivery",
+        icon: "🚚",
+        title: "ผู้ประสานงานจัดส่ง",
+        enTitle: "Delivery Coordinator",
+        desc: "จัดการคำสั่งซื้อ ใบ PO และกำหนดส่งสินค้า",
+        turns: [
+          {
+            q: "Hello! What does a typical day look like for a delivery coordinator?",
+            qTh: "สวัสดีครับ วันทำงานปกติของผู้ประสานงานจัดส่งเป็นอย่างไรบ้าง?",
+            options: [
+              { text: "First of all, I check purchase orders at 8:30 a.m. After that, I plan delivery routes.", correct: true, reaction: "That sounds quite busy! Route planning saves so much time." },
+              { text: "I am check purchase order every morning.", correct: false, hint: "ไม่ต้องมี am หน้ากริยาแท้ check ใช้ I check ได้เลยครับ" },
+              { text: "Delivery trucks are very big and fast.", correct: false, hint: "ควรเล่าลำดับงานประจำวันด้วยคำเชื่อม First of all / After that ครับ" }
+            ]
+          },
+          {
+            q: "What are your main duties before the afternoon deadline?",
+            qTh: "หน้าที่หลักของคุณก่อนถึงกำหนดส่งสินค้าช่วงบ่ายคืออะไร?",
+            options: [
+              { text: "My main duty is to monitor inventory and meet the delivery deadline.", correct: true, reaction: "Really? How do you manage that when orders pile up?" },
+              { text: "My main duty is to monitoring inventory.", correct: false, hint: "หลัง duty is to ต้องใช้กริยารูปเดิม V.1 (monitor) ครับ" },
+              { text: "I am responsible for confirm a purchase order.", correct: false, hint: "หลัง responsible for ต้องใช้ V-ing (confirming) ครับ" }
+            ]
+          },
+          {
+            q: "How often do you check cold storage and coordinate with suppliers?",
+            qTh: "คุณตรวจห้องเย็นและประสานงานกับผู้จัดส่งบ่อยแค่ไหน?",
+            options: [
+              { text: "The cold storage is never messy, and I usually coordinate with suppliers before wrapping up.", correct: true, reaction: "That makes sense! You run a super smooth supply chain. Interview complete!" },
+              { text: "The cold storage never is messy.", correct: false, hint: "วาง never หลัง verb to be (is never messy) ครับ" },
+              { text: "Before wrapping up, I checks all orders.", correct: false, hint: "ประธาน I ไม่เติม -s ที่กริยา ใช้ I check ครับ" }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 5. RENDERERS FOR ALL 6 STAGES
+    // =========================================================================
+    function renderStage1() {
+      document.getElementById("s1-examples").innerHTML = S1_EXAMPLES.map((ex, i) => `
+        <div data-speak-target class="rounded-2xl border border-agri-border bg-agri-canvas p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-agri-emeraldDark text-agri-wheat font-en font-extrabold text-xs flex flex-col items-center justify-center shrink-0">
+              <span>${ex.emoji}</span>
+              <span>${ex.time}</span>
+            </div>
+            <div class="min-w-0">
+              <div class="font-en font-bold text-sm text-agri-emeraldDark truncate">${ex.name} — ${ex.act}</div>
+              <div class="text-xs text-slate-600">${ex.th}</div>
+            </div>
+          </div>
+          <button type="button" onclick="speakS1Example(${i}, this)" class="px-2.5 py-1.5 rounded-xl bg-white border border-agri-border hover:bg-agri-wheatSoft text-xs font-heading font-bold shrink-0">🔊</button>
+        </div>
+      `).join("");
+
+      if (state.s1Nick) document.getElementById("s1-nick").value = state.s1Nick;
+      if (state.s1Time) document.getElementById("s1-time").value = state.s1Time;
+      if (state.s1Act) document.getElementById("s1-act").value = state.s1Act;
+      if (state.s1Done) updateShiftCardVisual(false);
+    }
+
+    function speakS1Example(idx, btn) {
+      const ex = S1_EXAMPLES[idx];
+      speakText(`Hi, I'm ${ex.name}. At ${ex.time}, I ${ex.act}.`, btn);
+    }
+
+    function pickS1Activity(text) {
+      document.getElementById("s1-act").value = text;
+      playSfx("click");
+    }
+
+    function generateShiftCard() {
+      const nick = document.getElementById("s1-nick").value.trim();
+      const time = document.getElementById("s1-time").value;
+      const act = document.getElementById("s1-act").value.trim();
+
+      if (!nick || !act) {
+        playSfx("wrong");
+        showToast("กรุณากรอกชื่อเล่นและเลือก/พิมพ์กิจวัตร 1 อย่างก่อนครับ", 2500);
+        return;
+      }
+
+      const wasDone = state.s1Done;
+      state.s1Nick = nick;
+      state.s1Time = time;
+      state.s1Act = act;
+      state.s1Done = true;
+      saveState();
+
+      updateShiftCardVisual(true);
+      updateHUD();
+      if (!wasDone) playSfx("fanfare");
+      else playSfx("correct");
+    }
+
+    function updateShiftCardVisual(shouldSpeak) {
+      const sentence = `Hi, I'm ${state.s1Nick}. At ${state.s1Time}, I ${state.s1Act}.`;
+      document.getElementById("s1-card-time").textContent = state.s1Time;
+      document.getElementById("s1-card-name").textContent = state.s1Nick;
+      document.getElementById("s1-card-act").textContent = state.s1Act;
+      document.getElementById("s1-card-sentence").textContent = `"${sentence}"`;
+      document.getElementById("s1-card-listen-btn").classList.remove("hidden");
+      if (shouldSpeak) speakText(sentence, document.getElementById("s1-badge-card"));
+    }
+
+    function speakGeneratedShiftCard() {
+      if (!state.s1Done) return;
+      speakText(`Hi, I'm ${state.s1Nick}. At ${state.s1Time}, I ${state.s1Act}.`, document.getElementById("s1-badge-card"));
+    }
+
+    // ---- STAGE 2 ----
+    function renderStage2() {
+      const renderRows = (arr, id, prefix) => {
+        document.getElementById(id).innerHTML = arr.map((r, i) => `
+          <div data-speak-target class="rounded-xl bg-white border border-agri-border p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-en font-semibold text-sm text-agri-charcoal">“${r.en}”</div>
+              <div class="text-xs text-slate-500">${r.th}</div>
+            </div>
+            <button type="button" onclick="speakS2Sentence('${prefix}', ${i}, this)" class="px-2.5 py-1 rounded-lg bg-agri-wheatSoft hover:bg-agri-wheat text-xs font-bold shrink-0">🔊</button>
+          </div>
+        `).join("");
+      };
+      renderRows(S2_GROUP1, "s2-group1-list", "g1");
+      renderRows(S2_GROUP2, "s2-group2-list", "g2");
+
+      document.getElementById("s2-freq-bars").innerHTML = S2_FREQ.map((f, i) => `
+        <div data-speak-target onclick="speakS2Sentence('freq', ${i}, this)" class="cursor-pointer rounded-2xl border border-agri-border bg-agri-canvas hover:border-agri-emerald p-3 sm:p-3.5 transition-all">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+            <div class="md:col-span-2 flex items-center justify-between md:justify-start gap-2">
+              <span class="font-en font-extrabold text-sm text-agri-emeraldDark">${f.word}</span>
+              <span class="md:hidden font-heading font-bold text-xs text-agri-terracotta">${f.displayPct !== undefined ? f.displayPct : f.pct}%</span>
+            </div>
+            <div class="md:col-span-4 flex items-center gap-2.5">
+              <div class="flex-1 h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${f.color} rounded-full" style="width: ${f.pct}%"></div>
+              </div>
+              <span class="hidden md:inline font-heading font-bold text-xs text-slate-700 w-10 text-right">${f.displayPct !== undefined ? f.displayPct : f.pct}%</span>
+            </div>
+            <div class="md:col-span-6 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-en text-sm font-semibold text-agri-charcoal">${f.en}</div>
+                <div class="text-xs text-slate-500">${f.th}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-agri-border text-xs font-bold shrink-0">🔊</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      renderQCGame();
+    }
+
+    function speakS2Sentence(group, idx, el) {
+      const list = group === "g1" ? S2_GROUP1 : group === "g2" ? S2_GROUP2 : S2_FREQ;
+      speakText(list[idx].en, el);
+    }
+
+    function renderQCGame() {
+      let correctCount = 0;
+      document.getElementById("qc-game-list").innerHTML = QC_QUESTIONS.map((q) => {
+        const ans = state.qcAnswers[q.id];
+        const answered = ans !== undefined;
+        const isRight = answered && ans === q.isCorrect;
+        if (isRight) correctCount++;
+
+        return `
+          <div data-speak-target class="rounded-2xl border-2 ${answered ? (isRight ? "border-emerald-400 bg-emerald-50/70" : "border-rose-300 bg-rose-50/70") : "border-agri-border bg-white"} p-4 space-y-3 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-agri-emeraldDark text-agri-wheat font-heading font-extrabold text-xs flex items-center justify-center shrink-0">0${q.id + 1}</span>
+                <span class="font-en font-bold text-sm sm:text-base text-agri-charcoal">“${q.sentence}”</span>
+              </div>
+              <button type="button" onclick="speakText('${q.sentence.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-lg bg-agri-canvas border border-agri-border text-xs font-bold shrink-0">🔊</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="answerQC(${q.id}, true)" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-heading font-bold text-xs sm:text-sm border transition-all ${ans === true ? (q.isCorrect ? "bg-emerald-600 text-white border-emerald-700" : "bg-rose-600 text-white border-rose-700") : "bg-white text-emerald-800 border-emerald-300 hover:bg-emerald-50"}">
+                ✓ ผ่านมาตรฐาน (ถูกต้อง)
+              </button>
+              <button type="button" onclick="answerQC(${q.id}, false)" class="flex-1 sm:flex-none px-4 py-2 rounded-xl font-heading font-bold text-xs sm:text-sm border transition-all ${ans === false ? (!q.isCorrect ? "bg-emerald-600 text-white border-emerald-700" : "bg-rose-600 text-white border-rose-700") : "bg-white text-rose-800 border-rose-300 hover:bg-rose-50"}">
+                ✗ พบจุดบกพร่อง (ต้องแก้ไข)
+              </button>
+            </div>
+
+            ${answered ? `
+              <div class="rounded-xl p-3 text-xs sm:text-sm ${isRight ? "bg-emerald-100/80 text-emerald-950" : "bg-amber-100/80 text-amber-950"} space-y-1.5">
+                <div class="font-heading font-bold">${isRight ? "✅ QC ตรวจแม่นยำ! (+25 XP)" : "💡 ลองดูคำอธิบายและกดตอบใหม่เพื่อรับ 25 XP นะครับ"}</div>
+                <p>${q.explain}</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-black/10">
+                  <span class="font-en font-bold text-agri-emeraldDark">ประโยคที่ถูกต้อง: “${q.corrected}”</span>
+                  <button type="button" onclick="speakText('${q.corrected.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-lg bg-agri-emeraldDark text-agri-wheat font-heading font-bold text-xs">🔊 ฟังประโยคที่ถูก</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("qc-score-pill").textContent = `ตรวจผ่านแล้ว: ${correctCount} / 4 ข้อ`;
+    }
+
+    function answerQC(qId, userSaysCorrect) {
+      const q = QC_QUESTIONS.find((item) => item.id === qId);
+      state.qcAnswers[qId] = userSaysCorrect;
+      if (userSaysCorrect === q.isCorrect) playSfx("correct");
+      else playSfx("wrong");
+      saveState();
+      renderQCGame();
+      updateHUD();
+    }
+
+    // ---- STAGE 3 ----
+    function renderStage3() {
+      document.getElementById("s3-sound-pods").innerHTML = SOUND_PODS.map((pod) => `
+        <div class="rounded-2xl border-2 ${pod.bg} p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-xl font-en font-extrabold text-lg ${pod.badge}">${pod.symbol}</span>
+            <span class="font-heading font-bold text-xs text-slate-700">${pod.title}</span>
+          </div>
+          <p class="text-xs text-slate-600">${pod.tip}</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${pod.words.map((w) => `
+              <button type="button" onclick="speakText('${w}', this)" class="px-3 py-1.5 rounded-xl bg-white border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-xs sm:text-sm text-agri-emeraldDark transition-colors">
+                ${w} 🔊
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("s3-stress-cards").innerHTML = STRESS_WORDS.map((item) => `
+        <div data-speak-target class="rounded-2xl border border-agri-border bg-agri-canvas p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-en font-extrabold text-base text-agri-emeraldDark">${item.display}</span>
+            <button type="button" onclick="speakText('${item.speak}', this)" class="px-2.5 py-1 rounded-lg bg-white border border-agri-border hover:bg-agri-wheatSoft text-xs font-bold">🔊</button>
+          </div>
+          <div class="text-sm font-bold text-agri-terracotta tracking-widest">${item.dots}</div>
+          <div class="text-xs text-slate-600">${item.th}</div>
+        </div>
+      `).join("");
+
+      renderSoundSorter();
+      renderStressQuizState();
+    }
+
+    function renderSoundSorter() {
+      const remaining = SORTER_VERBS.filter((v) => !state.sorterPlaced[v.word]);
+      const bankEl = document.getElementById("sorter-bank");
+      if (remaining.length === 0) {
+        bankEl.innerHTML = `<span class="font-heading font-bold text-emerald-700 text-sm">🎉 แยกกล่องเสียงครบทั้ง 6 คำแล้ว! (+60 XP)</span>`;
+      } else {
+        bankEl.innerHTML = remaining.map((v) => {
+          const active = selectedSorterVerb === v.word;
+          return `
+            <div class="inline-flex items-center rounded-xl border-2 overflow-hidden transition-all ${active ? "border-agri-terracotta bg-agri-terraSoft scale-105 shadow" : "border-agri-border bg-agri-canvas"}">
+              <button type="button" onclick="selectSorterVerb('${v.word}')" class="px-3 py-1.5 font-en font-bold text-sm text-agri-emeraldDark">
+                ${v.word}
+              </button>
+              <button type="button" onclick="speakText('${v.word}')" class="px-2 py-1.5 bg-white/80 hover:bg-agri-wheatSoft text-xs border-l border-agri-border">🔊</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const buckets = ["/s/", "/z/", "/ɪz/"];
+      document.getElementById("sorter-buckets").innerHTML = buckets.map((b) => {
+        const placed = SORTER_VERBS.filter((v) => state.sorterPlaced[v.word] === b);
+        return `
+          <button type="button" onclick="dropIntoBucket('${b}')" class="text-left rounded-2xl border-2 border-dashed ${selectedSorterVerb ? "border-agri-terracotta bg-white hover:bg-agri-wheatSoft/60" : "border-agri-emerald/40 bg-white/80"} p-4 space-y-2.5 transition-all min-h-[108px]">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-lg bg-agri-emeraldDark text-agri-wheat font-en font-extrabold text-sm">${b}</span>
+              <span class="text-[11px] font-heading text-slate-500">${selectedSorterVerb ? "แตะเพื่อวางที่นี่" : "กล่องเสียง"}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${placed.length ? placed.map((p) => `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-en font-bold text-xs">✓ ${p.word}</span>`).join("") : `<span class="text-xs text-slate-400 italic">ยังไม่มีคำในกล่องนี้</span>`}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSorterVerb(word) {
+      selectedSorterVerb = word;
+      playSfx("click");
+      speakText(word);
+      renderSoundSorter();
+    }
+
+    function dropIntoBucket(bucketSymbol) {
+      if (!selectedSorterVerb) {
+        showToast("แตะเลือกคำกริยาด้านบนก่อน แล้วค่อยแตะกล่องเสียงครับ", 2000);
+        return;
+      }
+      const item = SORTER_VERBS.find((v) => v.word === selectedSorterVerb);
+      const fb = document.getElementById("sorter-feedback");
+      fb.classList.remove("hidden");
+
+      if (item.target === bucketSymbol) {
+        state.sorterPlaced[item.word] = bucketSymbol;
+        selectedSorterVerb = null;
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-heading font-semibold border border-emerald-400 bg-emerald-50 text-emerald-900";
+        fb.textContent = `✅ ถูกต้อง! "${item.word}" → ${item.reason} (+10 XP)`;
+        playSfx(Object.keys(state.sorterPlaced).length === 6 ? "fanfare" : "correct");
+      } else {
+        fb.className = "rounded-xl p-3 text-xs sm:text-sm font-heading font-semibold border border-rose-300 bg-rose-50 text-rose-900";
+        fb.textContent = `❌ ยังไม่ใช่กล่อง ${bucketSymbol} ครับ ลองออกเสียง "${item.word}" ช้าๆ แล้วสังเกตว่าลำคอสั่นหรือเป็นเสียงเสียดแทรกไหม`;
+        playSfx("wrong");
+      }
+      saveState();
+      renderSoundSorter();
+      updateHUD();
+    }
+
+    function resetSoundSorter() {
+      state.sorterPlaced = {};
+      selectedSorterVerb = null;
+      document.getElementById("sorter-feedback").classList.add("hidden");
+      playSfx("click");
+      saveState();
+      renderSoundSorter();
+      updateHUD();
+    }
+
+    function answerStressQuiz(qNum, choice) {
+      if (qNum === 1) {
+        const fb = document.getElementById("sq1-fb");
+        fb.classList.remove("hidden");
+        if (choice === "PRO-duce") {
+          state.stressQuiz[1] = true;
+          fb.className = "text-xs font-heading p-2.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold";
+          fb.textContent = "✅ ถูกต้อง! PRO-duce (● ○) เป็นคำนาม แปลว่า ผลผลิตเกษตร (+20 XP)";
+          speakText("fresh produce");
+          playSfx("correct");
+        } else {
+          fb.className = "text-xs font-heading p-2.5 rounded-xl bg-rose-100 text-rose-900";
+          fb.textContent = "❌ pro-DUCE (○ ●) เป็นคำกริยา แปลว่า ผลิตสินค้า ลองเลือกอีกตัวนะครับ";
+          playSfx("wrong");
+        }
+      } else if (qNum === 2) {
+        const fb = document.getElementById("sq2-fb");
+        fb.classList.remove("hidden");
+        if (choice === "spon") {
+          state.stressQuiz[2] = true;
+          fb.className = "text-xs font-heading p-2.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold";
+          fb.textContent = "✅ ถูกต้อง! re-SPON-si-ble (○ ● ○ ○) ลงน้ำหนักที่พยางค์ที่ 2 (+20 XP)";
+          speakText("responsible");
+          playSfx("correct");
+        } else {
+          fb.className = "text-xs font-heading p-2.5 rounded-xl bg-rose-100 text-rose-900";
+          fb.textContent = "❌ ยังไม่ใช่พยางค์นั้นครับ ลองกดฟังคำว่า re-SPON-si-ble แล้วแตะใหม่อีกครั้ง";
+          playSfx("wrong");
+        }
+      }
+      saveState();
+      renderStressQuizState();
+      updateHUD();
+    }
+
+    function renderStressQuizState() {
+      if (state.stressQuiz[1]) {
+        document.getElementById("sq1-a").className = "flex-1 px-3 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-en font-bold text-sm";
+        const fb = document.getElementById("sq1-fb");
+        fb.classList.remove("hidden");
+        fb.className = "text-xs font-heading p-2.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold";
+        fb.textContent = "✅ ถูกต้อง! PRO-duce (● ○) เป็นคำนาม แปลว่า ผลผลิตเกษตร (+20 XP)";
+      }
+      if (state.stressQuiz[2]) {
+        document.getElementById("sq2-spon").className = "py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-en font-bold text-sm";
+        const fb = document.getElementById("sq2-fb");
+        fb.classList.remove("hidden");
+        fb.className = "text-xs font-heading p-2.5 rounded-xl bg-emerald-100 text-emerald-900 font-bold";
+        fb.textContent = "✅ ถูกต้อง! re-SPON-si-ble (○ ● ○ ○) ลงน้ำหนักที่พยางค์ที่ 2 (+20 XP)";
+      }
+    }
+
+    // ---- STAGE 4 ----
+    function switchVocabTab(tab) {
+      const isColl = tab === "coll";
+      document.getElementById("vpanel-coll").classList.toggle("hidden", !isColl);
+      document.getElementById("vpanel-work").classList.toggle("hidden", isColl);
+      document.getElementById("vtab-coll").className = isColl
+        ? "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-emeraldDark text-white shadow-sm transition-colors"
+        : "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-canvas text-slate-700 border border-agri-border hover:bg-agri-wheatSoft transition-colors";
+      document.getElementById("vtab-work").className = !isColl
+        ? "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-emeraldDark text-white shadow-sm transition-colors"
+        : "px-4 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-agri-canvas text-slate-700 border border-agri-border hover:bg-agri-wheatSoft transition-colors";
+      playSfx("click");
+    }
+
+    function renderStage4() {
+      document.getElementById("vpanel-coll").innerHTML = CORE_COLLOCATIONS.map((c, i) => `
+        <div data-speak-target class="rounded-2xl border border-agri-border bg-agri-canvas hover:border-agri-emerald p-4 space-y-2 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-agri-emeraldDark text-agri-wheat font-heading font-bold text-[11px]">${c.icon} ${c.dept}</span>
+            <button type="button" onclick="speakVocab('coll', ${i}, this)" class="px-2.5 py-1 rounded-lg bg-white border border-agri-border hover:bg-agri-wheatSoft text-xs font-bold">🔊</button>
+          </div>
+          <div class="font-en font-extrabold text-base text-agri-emeraldDark">${c.en}</div>
+          <div class="text-xs sm:text-sm text-agri-terracotta font-heading font-medium">${c.th}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("vpanel-work").innerHTML = WORKPLACE_VOCAB.map((w, i) => `
+        <div data-speak-target class="rounded-2xl border border-agri-border bg-agri-canvas hover:border-agri-terracotta p-4 space-y-2 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xl">${w.icon}</span>
+            <button type="button" onclick="speakVocab('work', ${i}, this)" class="px-2.5 py-1 rounded-lg bg-white border border-agri-border hover:bg-agri-wheatSoft text-xs font-bold">🔊</button>
+          </div>
+          <div class="font-en font-extrabold text-base text-agri-emeraldDark">${w.en}</div>
+          <div class="text-xs sm:text-sm text-agri-terracotta font-heading font-semibold">${w.th}</div>
+          <div class="text-xs font-en text-slate-600 bg-white px-2.5 py-1.5 rounded-lg border border-agri-border">Ex: ${w.ex}</div>
+        </div>
+      `).join("");
+
+      renderMatchBlitz();
+    }
+
+    function speakVocab(kind, idx, el) {
+      if (kind === "coll") {
+        const txt = CORE_COLLOCATIONS[idx].en.replace(/\s*\/\s*/g, ", ");
+        speakText(txt, el);
+      } else {
+        const w = WORKPLACE_VOCAB[idx];
+        speakText(`${w.en}. ${w.ex}.`, el);
+      }
+    }
+
+    function renderMatchBlitz() {
+      document.getElementById("match-en-col").innerHTML = MATCH_PAIRS.map((p) => {
+        const solved = state.matchSolved.includes(p.id);
+        const active = selectedMatchEn === p.id;
+        return `
+          <button type="button" ${solved ? "disabled" : ""} onclick="selectMatchEn('${p.id}')" class="w-full text-left px-4 py-3 rounded-xl border-2 font-en font-bold text-sm transition-all flex items-center justify-between gap-2 ${solved ? "border-emerald-400 bg-emerald-100 text-emerald-900 opacity-75" : active ? "border-agri-terracotta bg-agri-terraSoft text-agri-emeraldDark shadow" : "border-agri-border bg-white hover:bg-agri-wheatSoft/60 text-agri-emeraldDark"}">
+            <span>${solved ? "✓ " : ""}${p.en}</span>
+            <span class="text-xs opacity-70">🔊</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("match-th-col").innerHTML = MATCH_TH_SHUFFLED.map((p) => {
+        const solved = state.matchSolved.includes(p.id);
+        return `
+          <button type="button" ${solved ? "disabled" : ""} onclick="selectMatchTh('${p.id}')" class="w-full text-left px-4 py-3 rounded-xl border-2 font-heading font-semibold text-sm transition-all ${solved ? "border-emerald-400 bg-emerald-100 text-emerald-900 opacity-75" : selectedMatchEn ? "border-agri-emerald/50 bg-white hover:bg-agri-mint/40 text-agri-charcoal" : "border-agri-border bg-white text-slate-600"}">
+            ${solved ? "✓ " : ""}${p.th}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("match-progress-pill").textContent = `จับคู่แล้ว: ${state.matchSolved.length} / 6`;
+      document.getElementById("match-streak-pill").textContent = `🔥 Streak: ${state.matchStreak}`;
+      document.getElementById("match-win-banner").classList.toggle("hidden", state.matchSolved.length < 6);
+    }
+
+    function selectMatchEn(id) {
+      selectedMatchEn = id;
+      const item = MATCH_PAIRS.find((p) => p.id === id);
+      playSfx("click");
+      if (item) speakText(item.en);
+      renderMatchBlitz();
+    }
+
+    function selectMatchTh(thId) {
+      if (!selectedMatchEn) {
+        showToast("แตะเลือกคำภาษาอังกฤษฝั่งซ้ายก่อนนะครับ", 1800);
+        return;
+      }
+      if (selectedMatchEn === thId) {
+        if (!state.matchSolved.includes(thId)) state.matchSolved.push(thId);
+        state.matchStreak++;
+        selectedMatchEn = null;
+        if (state.matchSolved.length === 6) {
+          playSfx("fanfare");
+          launchConfetti();
+        } else {
+          playSfx("correct");
+        }
+      } else {
+        state.matchStreak = 0;
+        playSfx("wrong");
+        showToast("ยังไม่ตรงคู่ครับ ลองสังเกตคำศัพท์หลักแล้วจับคู่อีกครั้ง!", 2000);
+      }
+      saveState();
+      renderMatchBlitz();
+      updateHUD();
+    }
+
+    function resetMatchBlitz() {
+      state.matchSolved = [];
+      state.matchStreak = 0;
+      selectedMatchEn = null;
+      playSfx("click");
+      saveState();
+      renderMatchBlitz();
+      updateHUD();
+    }
+
+    // ---- STAGE 5 ----
+    function renderStage5() {
+      document.getElementById("s5-timeline-cards").innerHTML = S5_TIMELINE.map((t, i) => `
+        <div data-speak-target class="rounded-2xl border border-agri-border bg-agri-canvas p-4 flex flex-col justify-between gap-2.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg font-en font-extrabold text-xs ${t.accent}">${t.time}</span>
+              <span class="font-heading font-bold text-xs text-slate-600">${t.step}</span>
+            </div>
+            <div class="font-en font-bold text-sm text-agri-emeraldDark">“${t.pattern}”</div>
+          </div>
+          <div class="pt-2 border-t border-agri-border flex items-center justify-between gap-2">
+            <span class="font-en text-xs text-slate-600">${t.ex}</span>
+            <button type="button" onclick="speakTimeline(${i}, this)" class="px-2 py-1 rounded-lg bg-white border border-agri-border hover:bg-agri-wheatSoft text-xs shrink-0">🔊</button>
+          </div>
+        </div>
+      `).join("");
+
+      updateSentenceBuilder();
+      if (state.modelPracticed) {
+        const btn = document.getElementById("btn-s5-practiced");
+        btn.textContent = "✅ ฝึกอ่านออกเสียง Model Speech แล้ว (+35 XP)";
+        btn.className = "px-4 py-2 rounded-xl bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm";
+      }
+    }
+
+    function speakTimeline(idx, el) {
+      speakText(S5_TIMELINE[idx].ex, el);
+    }
+
+    function buildCustomScriptText() {
+      const time = document.getElementById("sb-time").value;
+      const morning = document.getElementById("sb-morning").value;
+      const dtype = document.getElementById("sb-duty-type").value;
+      const actIdx = Number(document.getElementById("sb-duty-act").value);
+      const act = SB_DUTY_ACTIONS[actIdx];
+
+      let dutySentence = "";
+      if (dtype === "responsible") dutySentence = `Next, I am responsible for ${act.ing}.`;
+      else if (dtype === "incharge") dutySentence = `Next, I am in charge of ${act.ing}.`;
+      else dutySentence = `Next, my main duty is to ${act.base}.`;
+
+      return `I usually start work at ${time} and ${morning}. ${dutySentence} Before wrapping up, I check all daily reports.`;
+    }
+
+    function updateSentenceBuilder() {
+      document.getElementById("sb-output").textContent = `"${buildCustomScriptText()}"`;
+    }
+
+    function listenCustomScript() {
+      const txt = buildCustomScriptText();
+      const firstTime = !state.sbDone;
+      state.sbDone = true;
+      saveState();
+      updateHUD();
+      if (firstTime) playSfx("correct");
+      speakText(txt);
+    }
+
+    function copyCustomScript() {
+      const txt = buildCustomScriptText();
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("คัดลอกสคริปต์เรียบร้อยแล้ว!", 1800); } catch (e) {}
+      document.body.removeChild(ta);
+      playSfx("click");
+    }
+
+    function toggleAnatomy(key) {
+      const box = document.getElementById("model-speech-box");
+      const btn = document.getElementById("anat-" + key);
+      const cls = `hl-${key}-on`;
+      const isOn = box.classList.toggle(cls);
+      btn.style.opacity = isOn ? "1" : "0.45";
+      playSfx("click");
+    }
+
+    function playModelSpeech(rate) {
+      speakText(MODEL_SPEECH_TEXT, document.getElementById("model-speech-box"), rate);
+    }
+
+    function markModelSpeechPracticed() {
+      const wasDone = state.modelPracticed;
+      state.modelPracticed = true;
+      saveState();
+      renderStage5();
+      updateHUD();
+      if (!wasDone) playSfx("fanfare");
+      else playSfx("correct");
+      showToast("เยี่ยมมาก! รับ +35 XP จากการฝึกออกเสียง Model Speech ครับ", 2400);
+    }
+
+    // ---- STAGE 6 ----
+    function renderStage6() {
+      const renderExpr = (list, id, kind) => {
+        document.getElementById(id).innerHTML = list.map((e, i) => `
+          <div data-speak-target class="rounded-xl bg-white border border-agri-border p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-en font-bold text-sm text-agri-emeraldDark">“${e.en}”</div>
+              <div class="text-xs text-slate-600">${e.th}</div>
+            </div>
+            <button type="button" onclick="speakS6Expr('${kind}', ${i}, this)" class="px-2.5 py-1 rounded-lg bg-agri-wheatSoft hover:bg-agri-wheat text-xs font-bold shrink-0">🔊</button>
+          </div>
+        `).join("");
+      };
+      renderExpr(S6_ASKING, "s6-asking-list", "ask");
+      renderExpr(S6_ACTIVE, "s6-active-list", "act");
+
+      renderRolePicker();
+      renderRoleplayRoom();
+    }
+
+    function speakS6Expr(kind, idx, el) {
+      const txt = (kind === "ask" ? S6_ASKING : S6_ACTIVE)[idx].en.replace(/\.\.\./g, "");
+      speakText(txt, el);
+    }
+
+    function renderRolePicker() {
+      const roles = [ROLEPLAY_DATA.farm, ROLEPLAY_DATA.snack, ROLEPLAY_DATA.delivery];
+      document.getElementById("s6-role-picker").innerHTML = roles.map((r) => {
+        const active = state.rpRole === r.id;
+        return `
+          <button type="button" onclick="selectRole('${r.id}')" class="text-left rounded-2xl border-2 p-4 transition-all space-y-1 ${active ? "border-agri-emeraldDark bg-agri-emeraldDark text-white shadow-md" : "border-agri-border bg-white hover:border-agri-emerald text-agri-charcoal"}">
+            <div class="flex items-center justify-between">
+              <span class="text-2xl">${r.icon}</span>
+              ${active ? `<span class="px-2 py-0.5 rounded-full bg-agri-wheat text-agri-emeraldDark font-heading font-bold text-[10px]">กำลังสวมบท</span>` : ""}
+            </div>
+            <div class="font-heading font-bold text-sm">${r.title}</div>
+            <div class="font-en text-xs ${active ? "text-amber-200" : "text-agri-terracotta"} font-semibold">${r.enTitle}</div>
+            <div class="text-xs ${active ? "text-emerald-100" : "text-slate-500"}">${r.desc}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectRole(roleId) {
+      state.rpRole = roleId;
+      state.rpStep = 0;
+      playSfx("click");
+      saveState();
+      renderRolePicker();
+      renderRoleplayRoom();
+    }
+
+    function restartRoleplay() {
+      state.rpStep = 0;
+      playSfx("click");
+      saveState();
+      renderRoleplayRoom();
+    }
+
+    function renderRoleplayRoom() {
+      const role = ROLEPLAY_DATA[state.rpRole] || ROLEPLAY_DATA.farm;
+      document.getElementById("rp-header-title").textContent = `${role.icon} Interview: ${role.enTitle} (คำถามที่ ${Math.min(state.rpStep + 1, 3)} / 3)`;
+
+      let logHtml = "";
+      for (let i = 0; i <= Math.min(state.rpStep, role.turns.length - 1); i++) {
+        const turn = role.turns[i];
+        logHtml += `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-agri-emeraldDark text-agri-wheat flex items-center justify-center text-xs font-bold shrink-0">🎤</div>
+            <div data-speak-target class="max-w-[85%] rounded-2xl rounded-tl-sm bg-white border border-agri-border px-4 py-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-heading font-bold text-[11px] text-agri-emerald">Interviewer</span>
+                <button type="button" onclick="speakText('${turn.q.replace(/'/g, "\\'")}', this)" class="text-xs hover:scale-110">🔊</button>
+              </div>
+              <p class="font-en font-semibold text-sm text-agri-charcoal">${turn.q}</p>
+              <p class="text-xs text-slate-500">${turn.qTh}</p>
+            </div>
+          </div>
+        `;
+
+        if (i < state.rpStep) {
+          const correctOpt = turn.options.find((o) => o.correct);
+          logHtml += `
+            <div class="flex justify-end">
+              <div data-speak-target class="max-w-[85%] rounded-2xl rounded-tr-sm bg-agri-emerald text-white px-4 py-2.5 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-heading font-bold text-[11px] text-amber-200">You (${role.enTitle})</span>
+                  <button type="button" onclick="speakText('${correctOpt.text.replace(/'/g, "\\'")}', this)" class="text-xs">🔊</button>
+                </div>
+                <p class="font-en text-sm">${correctOpt.text}</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-agri-terracotta text-white flex items-center justify-center text-xs font-bold shrink-0">💬</div>
+              <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-agri-wheatSoft border border-agri-wheat/60 px-4 py-2 text-xs sm:text-sm font-en font-semibold text-agri-emeraldDark">
+                “${correctOpt.reaction}”
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const logEl = document.getElementById("rp-chat-log");
+      logEl.innerHTML = logHtml;
+      logEl.scrollTop = logEl.scrollHeight;
+
+      const choicesEl = document.getElementById("rp-choices-box");
+      if (state.rpStep >= role.turns.length) {
+        choicesEl.innerHTML = `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-center space-y-2">
+            <div class="font-heading font-bold text-emerald-900 text-sm sm:text-base">🎉 จบการสัมภาษณ์บทบาท ${role.title} ครบทั้ง 3 คำถามแล้ว! (+75 XP)</div>
+            <p class="text-xs text-emerald-800">สามารถเปลี่ยนไปลองสวมบทบาทอีก 2 อาชีพด้านบนเพื่อฝึกตอบคำถามเพิ่มได้ครับ</p>
+          </div>
+        `;
+      } else {
+        const curTurn = role.turns[state.rpStep];
+        choicesEl.innerHTML = `
+          <div class="text-xs font-heading font-bold text-slate-600 mb-1">เลือกคำตอบที่ถูกต้องตามไวยากรณ์และเป็นธรรมชาติที่สุด:</div>
+          <div id="rp-hint-box" class="hidden rounded-xl bg-rose-50 border border-rose-300 p-2.5 text-xs font-heading text-rose-900 mb-2"></div>
+          ${curTurn.options.map((opt, idx) => `
+            <button type="button" onclick="chooseRoleplayOption(${idx})" class="w-full text-left px-4 py-3 rounded-xl border border-agri-border hover:border-agri-emerald hover:bg-agri-mint/25 font-en text-sm text-agri-charcoal transition-all">
+              ${opt.text}
+            </button>
+          `).join("")}
+        `;
+      }
+    }
+
+    function chooseRoleplayOption(optIdx) {
+      const role = ROLEPLAY_DATA[state.rpRole] || ROLEPLAY_DATA.farm;
+      const curTurn = role.turns[state.rpStep];
+      const opt = curTurn.options[optIdx];
+      if (!opt) return;
+
+      if (opt.correct) {
+        state.rpStep++;
+        if (state.rpStep > state.rpCompletedSteps) {
+          state.rpCompletedSteps = Math.min(3, state.rpStep);
+        }
+        saveState();
+        renderRoleplayRoom();
+        updateHUD();
+        speakText(opt.reaction);
+        if (state.rpStep >= role.turns.length) {
+          playSfx("fanfare");
+          launchConfetti();
+        } else {
+          playSfx("correct");
+        }
+      } else {
+        const hintEl = document.getElementById("rp-hint-box");
+        hintEl.textContent = `❌ ${opt.hint}`;
+        hintEl.classList.remove("hidden");
+        playSfx("wrong");
+      }
+    }
+
+    // =========================================================================
+    // 6. XP ENGINE, RANK BADGE & STAGE TRACKER (MAX 500 XP)
+    // =========================================================================
+    function updateHUD() {
+      // S1: 50 XP
+      const xpS1 = state.s1Done ? 50 : 0;
+
+      // S2: 100 XP (4 QC questions * 25)
+      const qcRight = QC_QUESTIONS.filter((q) => state.qcAnswers[q.id] === q.isCorrect).length;
+      const xpS2 = qcRight * 25;
+
+      // S3: 100 XP (6 sorter verbs * 10 = 60 + 2 stress quiz * 20 = 40)
+      const sorterCount = Object.keys(state.sorterPlaced).length;
+      const stressCount = (state.stressQuiz[1] ? 1 : 0) + (state.stressQuiz[2] ? 1 : 0);
+      const xpS3 = Math.min(60, sorterCount * 10) + stressCount * 20;
+
+      // S4: 100 XP (Match Blitz 6 pairs)
+      const xpS4 = Math.round((state.matchSolved.length / 6) * 100);
+
+      // S5: 75 XP (40 Sentence Builder + 35 Model Shadowing)
+      const xpS5 = (state.sbDone ? 40 : 0) + (state.modelPracticed ? 35 : 0);
+
+      // S6: 75 XP (3 roleplay steps * 25)
+      const xpS6 = Math.min(3, state.rpCompletedSteps) * 25;
+
+      const totalXP = xpS1 + xpS2 + xpS3 + xpS4 + xpS5 + xpS6;
+      const pct = Math.min(100, Math.round((totalXP / 500) * 100));
+
+      // Rank tiers
+      let rankFull = "🌱 Seedling Trainee";
+      let rankShort = "🌱 Seedling";
+      if (totalXP >= 450) { rankFull = "🏆 Agribusiness Master"; rankShort = "🏆 Master"; }
+      else if (totalXP >= 350) { rankFull = "📦 Supply Chain Pro"; rankShort = "📦 Supply Pro"; }
+      else if (totalXP >= 220) { rankFull = "📋 QC Specialist"; rankShort = "📋 QC Spec"; }
+      else if (totalXP >= 100) { rankFull = "🚜 Farm Coordinator"; rankShort = "🚜 Farm Coord"; }
+
+      document.getElementById("hud-xp-label").textContent = `${totalXP} / 500 XP`;
+      document.getElementById("hud-xp-bar").style.width = pct + "%";
+      document.getElementById("hud-rank-pill").textContent = rankFull;
+      document.getElementById("hud-rank-mobile").textContent = rankShort;
+      document.getElementById("final-xp-display").textContent = `${totalXP} / 500 XP`;
+
+      document.getElementById("xp-s1-badge").textContent = `⚡ ${xpS1} / 50 XP`;
+      document.getElementById("xp-s2-badge").textContent = `⚡ ${xpS2} / 100 XP`;
+      document.getElementById("xp-s3-badge").textContent = `⚡ ${xpS3} / 100 XP`;
+      document.getElementById("xp-s4-badge").textContent = `⚡ ${xpS4} / 100 XP`;
+      document.getElementById("xp-s5-badge").textContent = `⚡ ${xpS5} / 75 XP`;
+      document.getElementById("xp-s6-badge").textContent = `⚡ ${xpS6} / 75 XP`;
+
+      const stageDone = [xpS1 >= 50, xpS2 >= 100, xpS3 >= 100, xpS4 >= 100, xpS5 >= 75, xpS6 >= 75];
+      stageDone.forEach((done, idx) => {
+        const n = idx + 1;
+        const dPill = document.getElementById(`pill-s${n}`);
+        const mPill = document.getElementById(`mpill-s${n}`);
+        if (dPill) {
+          dPill.textContent = done ? `✓ S${n}` : `S${n}`;
+          dPill.className = done
+            ? "px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-emerald-300 shadow transition-all"
+            : "px-2.5 py-1 rounded-lg bg-white/10 text-emerald-100 hover:bg-white/20 border border-white/15 transition-all";
+        }
+        if (mPill) {
+          mPill.textContent = done ? `✓S${n}` : `S${n}`;
+          mPill.className = done
+            ? "px-2 py-0.5 rounded-md bg-emerald-500 text-white shrink-0"
+            : "px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 shrink-0";
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. RESET MODAL & CONFETTI CELEBRATION
+    // =========================================================================
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmResetProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      selectedSorterVerb = null;
+      selectedMatchEn = null;
+      document.getElementById("s1-nick").value = "";
+      document.getElementById("s1-time").value = "07:00";
+      document.getElementById("s1-act").value = "";
+      document.getElementById("s1-card-name").textContent = "Your Name";
+      document.getElementById("s1-card-act").textContent = "Daily agribusiness routine";
+      document.getElementById("s1-card-time").textContent = "07:00";
+      document.getElementById("s1-card-sentence").textContent = `"กรอกชื่อและกิจวัตรแล้วกด Generate Card เพื่อสร้างประโยคแนะนำตัวและรับ 50 XP ครับ"`;
+      document.getElementById("s1-card-listen-btn").classList.add("hidden");
+      document.getElementById("sq1-fb").classList.add("hidden");
+      document.getElementById("sq2-fb").classList.add("hidden");
+      document.getElementById("sq1-a").className = "flex-1 px-3 py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors";
+      document.getElementById("sq2-spon").className = "py-2.5 rounded-xl border border-agri-border hover:bg-agri-wheatSoft font-en font-bold text-sm transition-colors";
+      document.getElementById("sorter-feedback").classList.add("hidden");
+      const s5Btn = document.getElementById("btn-s5-practiced");
+      s5Btn.textContent = "✅ ฉันฝึกอ่านออกเสียงตามแล้ว (+35 XP)";
+      s5Btn.className = "px-4 py-2 rounded-xl bg-agri-emerald hover:bg-agri-emeraldDark text-white font-heading font-bold text-xs sm:text-sm transition-colors";
+
+      updateAudioControlUI();
+      renderStage1();
+      renderStage2();
+      renderStage3();
+      renderStage4();
+      renderStage5();
+      renderStage6();
+      updateHUD();
+      closeResetModal();
+      showToast("รีเซ็ตความคืบหน้าและคะแนน XP เรียบร้อยแล้ว", 2000);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove("hidden");
+
+      const palette = ["#1B4332", "#52B788", "#E6A817", "#C85A17", "#FDE047", "#38BDF8"];
+      const pieces = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.4,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 7,
+        c: palette[Math.floor(Math.random() * palette.length)],
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 8
+      }));
+
+      let f = 0;
+      const loop = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        f++;
+        if (f < 135) requestAnimationFrame(loop);
+        else canvas.classList.add("hidden");
+      };
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      updateAudioControlUI();
+      renderStage1();
+      renderStage2();
+      renderStage3();
+      renderStage4();
+      renderStage5();
+      renderStage6();
+      updateHUD();
+      window.addEventListener("beforeunload", stopSpeechAndHideToast);
+    });
+  </script>
+</body>
+</html>
